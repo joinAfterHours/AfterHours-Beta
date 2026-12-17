@@ -391,7 +391,7 @@ function ahProfileEditor(){if(!ahUser)return;go('Settings');$('detail').innerHTM
 async function ahSaveProfile(){if(!ahUser||ahBusy)return;const username=$('ahUsername').value.trim().toLowerCase(),display_name=$('ahDisplay').value.trim(),bio=$('ahBio').value;if(!/^[a-z0-9_]{3,24}$/.test(username)||!display_name||display_name.length>60)return ahStatus('Use a 3–24 character username and a display name.');ahBusy=true;try{const {error}=await ahClient.from('profiles').upsert({id:ahUser.id,username,display_name,bio},{onConflict:'id'});if(error)throw error;s.name=display_name;s.bio=bio;save();ahStatus('Saved to your account.')}catch(e){ahStatus(e.message)}finally{ahBusy=false}}
 async function ahLogout(){if(!ahClient||ahBusy)return;const {error}=await ahClient.auth.signOut();if(error)return alert(error.message);ahUser=null;ahNeedsProfile=false;s=JSON.parse(ahSeed);step=0;page='Welcome';render()}
 async function ahInit(){try{const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');ahClient=createClient('https://uyfldzndgosfflpeavgr.supabase.co','sb_publishable_JDn013xGFBphcXufFziysg_hGSDG0MP');const {data,error}=await ahClient.auth.getUser();if(!error&&data.user)await ahEnter(data.user);ahClient.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'&&ahUser){ahUser=null;ahNeedsProfile=false;s=JSON.parse(ahSeed);step=0;page='Welcome';render()}})}catch(e){ahStatus('Connection unavailable. Refresh and try again.')}}
-render();ahInit();
+// Initial rendering is deferred until all beta extension scripts have loaded.
 </script><style id="rd-mobile-round1">.rdChatActive .rdheader>div{flex:1;min-width:0}.rdChatActive .rdheader button{min-width:44px;min-height:44px}.rdChatActive .rdthread{max-height:calc(100dvh - 280px);min-height:100px;overscroll-behavior:contain}.rdChatActive .rdbubble p{border-radius:16px 16px 16px 4px}.rdChatActive .rdbubble.mine p{border-radius:16px 16px 4px 16px}.rdChatActive .rdbubble small{display:block;margin-top:4px;color:#aaa;font-size:10px}.rdemojipanel{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;padding:8px;background:#171317;border:1px solid #45403a;border-radius:12px}.rdemojipanel button{padding:5px 0;min-height:36px;border:0;background:none;font-size:22px}.rdoptionsinline{display:flex;justify-content:flex-end;gap:8px;padding:8px 0}.rdoptionsinline button{font-size:13px;min-height:44px}body[data-page="Inbox"]:has(#rdText:focus) .rdthread{max-height:25dvh;min-height:70px}</style><style id="rd-clean-round2">
 body[data-page="Inbox"]:has(.rdChatActive){overflow:hidden}
 body[data-page="Inbox"]:has(.rdChatActive) header,body[data-page="Inbox"]:has(.rdChatActive) nav{display:none!important}
@@ -952,5 +952,9 @@ async function ahOpenWallActivity(x,uid){
  else if(x.event_type==='wall_reaction'){const details=el.querySelector('.ahSharedReactions details');if(details)details.open=true}
  }catch(e){if(uid===ahUser?.id&&page===origin){ahLatestError='This activity is no longer available or could not be loaded.';render()}}
 }
+</script>
+<script>
+render();
+ahInit();
 </script>
 </html>
