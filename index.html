@@ -390,7 +390,59 @@ async function ahEnter(user){fcResetMemberSearch();ahUser=user;fcTab=0;fcProfile
 function ahProfileEditor(){if(!ahUser)return;go('Settings');$('detail').innerHTML='<div class="panel"><h2>Account profile</h2><label>Username<input id="ahUsername" autocomplete="off" maxlength="24" placeholder="lowercase username"></label><label>Display name<input id="ahDisplay" maxlength="60"></label><label>Bio<textarea id="ahBio"></textarea></label><p id="ahStatus" role="status"></p>'+btn('Save account profile','ahSaveProfile()','primary wide')+'</div>';ahClient.from('profiles').select('username,display_name,bio').eq('id',ahUser.id).maybeSingle().then(({data,error})=>{if(error)return ahStatus(error.message);if(data&&$('ahUsername')){$('ahUsername').value=data.username;$('ahDisplay').value=data.display_name;$('ahBio').value=data.bio||''}})}
 async function ahSaveProfile(){if(!ahUser||ahBusy)return;const username=$('ahUsername').value.trim().toLowerCase(),display_name=$('ahDisplay').value.trim(),bio=$('ahBio').value;if(!/^[a-z0-9_]{3,24}$/.test(username)||!display_name||display_name.length>60)return ahStatus('Use a 3–24 character username and a display name.');ahBusy=true;try{const {error}=await ahClient.from('profiles').upsert({id:ahUser.id,username,display_name,bio},{onConflict:'id'});if(error)throw error;s.name=display_name;s.bio=bio;save();ahStatus('Saved to your account.')}catch(e){ahStatus(e.message)}finally{ahBusy=false}}
 async function ahLogout(){if(!ahClient||ahBusy)return;const {error}=await ahClient.auth.signOut();if(error)return alert(error.message);ahUser=null;ahNeedsProfile=false;s=JSON.parse(ahSeed);step=0;page='Welcome';render()}
-async function ahInit(){try{const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');ahClient=createClient('https://uyfldzndgosfflpeavgr.supabase.co','sb_publishable_JDn013xGFBphcXufFziysg_hGSDG0MP');const {data,error}=await ahClient.auth.getUser();if(!error&&data.user)await ahEnter(data.user);ahClient.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'&&ahUser){ahUser=null;ahNeedsProfile=false;s=JSON.parse(ahSeed);step=0;page='Welcome';render()}})}catch(e){ahStatus('Connection unavailable. Refresh and try again.')}}
+let ahRecoveryMode=false,ahRecoveryVerified=false,ahRecoverySaving=false;
+function ahRecoveryDialog(){
+ let d=$('ahRecoveryDialog');if(d)return d;
+ d=document.createElement('dialog');d.id='ahRecoveryDialog';d.className='dmrecipientdialog';
+ d.innerHTML='<div style="padding:8px 3px"><h2 style="margin:0 0 8px">reset your password<span class="sectiondot">.</span></h2><p id="ahRecoveryStatus" role="status">Checking your recovery link…</p><form id="ahRecoveryForm" hidden><label class="onfield">New password<input id="ahNewPassword" type="password" autocomplete="new-password" minlength="6" required></label><label class="onfield">Confirm new password<input id="ahConfirmPassword" type="password" autocomplete="new-password" minlength="6" required></label><button class="primary wide" id="ahRecoverySave" type="submit">Save new password</button></form><button class="wide secondary" id="ahRecoveryExit" type="button">Back to sign in</button></div>';
+ d.addEventListener('cancel',e=>e.preventDefault());document.body.append(d);
+ $('ahRecoveryForm').addEventListener('submit',e=>{e.preventDefault();ahSaveRecoveryPassword()});
+ $('ahRecoveryExit').onclick=ahRecoveryExit;
+ d.showModal();return d
+}
+function ahRecoveryMessage(t){ahRecoveryDialog();$('ahRecoveryStatus').textContent=t}
+function ahRecoveryReady(){
+ ahRecoveryMode=true;ahRecoveryVerified=true;ahRecoveryMessage('Choose a new password for your After Hours account.');$('ahRecoveryForm').hidden=false;
+}
+async function ahRecoveryExit(){
+ if(ahRecoverySaving)return;
+ if(ahRecoveryVerified&&ahClient){const {error}=await ahClient.auth.signOut({scope:'local'});if(error){ahRecoveryMessage('Unable to sign out. Please try again.');return}}
+ location.replace(location.pathname)
+}
+async function ahSaveRecoveryPassword(){
+ if(!ahRecoveryVerified||!ahClient||ahRecoverySaving)return;
+ const password=$('ahNewPassword').value,confirm=$('ahConfirmPassword').value;
+ if(password.length<6)return ahRecoveryMessage('Use at least 6 characters.');
+ if(password!==confirm)return ahRecoveryMessage('Your passwords do not match.');
+ ahRecoverySaving=true;$('ahRecoverySave').disabled=true;$('ahRecoveryExit').disabled=true;ahRecoveryMessage('Saving your new password…');
+ try{
+  const {error}=await ahClient.auth.updateUser({password});if(error)throw error;
+  $('ahNewPassword').value='';$('ahConfirmPassword').value='';$('ahRecoveryForm').hidden=true;
+  ahRecoveryMessage('Password updated. You can now sign in with your new password.');
+  $('ahRecoveryExit').textContent='Return to sign in';
+ }catch(e){ahRecoveryMessage(e.message||'Unable to update your password. Please try again.')}
+ finally{ahRecoverySaving=false;$('ahRecoverySave').disabled=false;$('ahRecoveryExit').disabled=false}
+}
+async function ahInit(){
+ const hash=new URLSearchParams(location.hash.slice(1)),query=new URLSearchParams(location.search);
+ ahRecoveryMode=hash.get('type')==='recovery'||query.get('type')==='recovery'||hash.has('error_code')||query.has('error_code');
+ if(ahRecoveryMode)ahRecoveryDialog();
+ try{
+ const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+ ahClient=createClient('https://uyfldzndgosfflpeavgr.supabase.co','sb_publishable_JDn013xGFBphcXufFziysg_hGSDG0MP');
+ ahClient.auth.onAuthStateChange((event,session)=>{
+  if(event==='PASSWORD_RECOVERY'&&session){ahRecoveryMode=true;setTimeout(ahRecoveryReady,0)}
+  if(event==='SIGNED_OUT'&&ahUser){ahUser=null;ahNeedsProfile=false;s=JSON.parse(ahSeed);step=0;page='Welcome';render()}
+ });
+ const {data,error}=await ahClient.auth.getUser();
+ if(ahRecoveryMode){
+  if(error&&!ahRecoveryVerified)ahRecoveryMessage('This recovery link is invalid or expired. Request a new password reset email.');
+  setTimeout(()=>{if(!ahRecoveryVerified)ahRecoveryMessage('This recovery link could not be verified. Request a new password reset email.')},6000);
+  return;
+ }
+ if(!error&&data.user)await ahEnter(data.user)
+ }catch(e){if(ahRecoveryMode)ahRecoveryMessage('Connection unavailable. Please try again.');else ahStatus('Connection unavailable. Refresh and try again.')}
+}
 // Initial rendering is deferred until all beta extension scripts have loaded.
 </script><style id="rd-mobile-round1">.rdChatActive .rdheader>div{flex:1;min-width:0}.rdChatActive .rdheader button{min-width:44px;min-height:44px}.rdChatActive .rdthread{max-height:calc(100dvh - 280px);min-height:100px;overscroll-behavior:contain}.rdChatActive .rdbubble p{border-radius:16px 16px 16px 4px}.rdChatActive .rdbubble.mine p{border-radius:16px 16px 4px 16px}.rdChatActive .rdbubble small{display:block;margin-top:4px;color:#aaa;font-size:10px}.rdemojipanel{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;padding:8px;background:#171317;border:1px solid #45403a;border-radius:12px}.rdemojipanel button{padding:5px 0;min-height:36px;border:0;background:none;font-size:22px}.rdoptionsinline{display:flex;justify-content:flex-end;gap:8px;padding:8px 0}.rdoptionsinline button{font-size:13px;min-height:44px}body[data-page="Inbox"]:has(#rdText:focus) .rdthread{max-height:25dvh;min-height:70px}</style><style id="rd-clean-round2">
 body[data-page="Inbox"]:has(.rdChatActive){overflow:hidden}
