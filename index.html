@@ -1043,4 +1043,8 @@ body:not([data-page="Welcome"]) .ahExploreEditorial .sectiondot{color:var(--acce
 </style><script>
 function ahApplyGlobalAccent(p){const a=ahAccentHex(p.accent),b=p.accentMode==='gradient'?ahAccentHex(p.accentSecond,'#df719a'):a,n=Number(p.accentAngle??45),angle=Number.isFinite(n)?Math.max(0,Math.min(360,n)):45;document.body.style.setProperty('--ah-user-accent',a);document.body.style.setProperty('--ah-user-gradient','linear-gradient('+angle+'deg,'+a+','+b+')')}
 if(typeof s!=='undefined')ahApplyGlobalAccent(s);
-</script>
+</script><style id="ah-gradient-surfaces-safe">
+body:not([data-page="Welcome"]) nav#nav button:nth-child(4) b,body:not([data-page="Welcome"]) .ahTea button.ahTeaSpill,body:not([data-page="Welcome"]) .ahTea .ahTeaFilters button.active,body:not([data-page="Welcome"]) .feedtabs button.active,body:not([data-page="Welcome"]) .ursAskBanner .ursAskButton,body:not([data-page="Welcome"]) #nfDialog [type=submit]{background:var(--ah-user-gradient,var(--accent))!important;color:#111!important}
+body:not([data-page="Welcome"]) .myprofile .ahEditPage{background:var(--profilegradient,var(--ah-user-gradient,var(--accent)))!important;color:#111!important}
+body:not([data-page="Welcome"]) input[type="range"]{accent-color:var(--accent)}
+</style>
