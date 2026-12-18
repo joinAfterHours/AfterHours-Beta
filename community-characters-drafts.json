@@ -1,0 +1,1847 @@
+{
+  "description": "Unpublished fictional character roster and discussion drafts for After Hours. These are not member accounts or real engagement; display the fictional character label on every public appearance. Do not publish until owner approval.",
+  "characters": [
+    {
+      "id": "c01",
+      "display_name": "Brianna K.",
+      "handle": "brianna.k",
+      "voice": "dry humor, introvert, keeps it short",
+      "identity_label": "Fictional character",
+      "avatar_style": "initials",
+      "is_fictional": true
+    },
+    {
+      "id": "c02",
+      "display_name": "Kayla M.",
+      "handle": "kayla.m",
+      "voice": "playful, direct, frequent lowercase",
+      "identity_label": "Fictional character",
+      "avatar_style": "initials",
+      "is_fictional": true
+    },
+    {
+      "id": "c03",
+      "display_name": "Jordyn Nicole",
+      "handle": "jordyn.n",
+      "voice": "observant, sarcastic, TV fan",
+      "identity_label": "Fictional character",
+      "avatar_style": "initials",
+      "is_fictional": true
+    },
+    {
+      "id": "c04",
+      "display_name": "Marcus J.",
+      "handle": "marcus.j",
+      "voice": "laid-back, dry one-liners",
+      "identity_label": "Fictional character",
+      "avatar_style": "initials",
+      "is_fictional": true
+    },
+    {
+      "id": "c05",
+      "display_name": "Tiana Marie",
+      "handle": "tiana.m",
+      "voice": "candid, thoughtful, relationship takes",
+      "identity_label": "Fictional character",
+      "avatar_style": "initials",
+      "is_fictional": true
+    },
+    {
+      "id": "c06",
+      "display_name": "Ash",
+      "handle": "ashh.r",
+      "voice": "chaotic humor, short reactions",
+      "identity_label": "Fictional character",
+      "avatar_style": "initials",
+      "is_fictional": true
+    },
+    {
+      "id": "c07",
+      "display_name": "Devin R.",
+      "handle": "devin.r",
+      "voice": "gaming, practical jokes",
+      "identity_label": "Fictional character",
+      "avatar_style": "initials",
+      "is_fictional": true
+    },
+    {
+      "id": "c08",
+      "display_name": "Kelsey M.",
+      "handle": "kelsey.m",
+      "voice": "parenting humor, animated",
+      "identity_label": "Fictional character",
+      "avatar_style": "initials",
+      "is_fictional": true
+    },
+    {
+      "id": "c09",
+      "display_name": "Jada Renee",
+      "handle": "jada.r",
+      "voice": "reflective, warm, blunt when needed",
+      "identity_label": "Fictional character",
+      "avatar_style": "initials",
+      "is_fictional": true
+    },
+    {
+      "id": "c10",
+      "display_name": "Anthony B.",
+      "handle": "ant.b",
+      "voice": "confident, playful debate",
+      "identity_label": "Fictional character",
+      "avatar_style": "initials",
+      "is_fictional": true
+    },
+    {
+      "id": "c11",
+      "display_name": "Maya L.",
+      "handle": "maya.l",
+      "voice": "warm, nostalgic, uses punctuation",
+      "identity_label": "Fictional character",
+      "avatar_style": "initials",
+      "is_fictional": true
+    },
+    {
+      "id": "c12",
+      "display_name": "Tyler C.",
+      "handle": "tyler.c",
+      "voice": "sports and comfort shows, deadpan",
+      "identity_label": "Fictional character",
+      "avatar_style": "initials",
+      "is_fictional": true
+    },
+    {
+      "id": "c13",
+      "display_name": "Morgan S.",
+      "handle": "morgan.s",
+      "voice": "overbooked, self-deprecating",
+      "identity_label": "Fictional character",
+      "avatar_style": "initials",
+      "is_fictional": true
+    },
+    {
+      "id": "c14",
+      "display_name": "Nia W.",
+      "handle": "nia.w",
+      "voice": "straightforward, friendship opinions",
+      "identity_label": "Fictional character",
+      "avatar_style": "initials",
+      "is_fictional": true
+    },
+    {
+      "id": "c15",
+      "display_name": "Chris D.",
+      "handle": "chris.d",
+      "voice": "dad jokes, practical",
+      "identity_label": "Fictional character",
+      "avatar_style": "initials",
+      "is_fictional": true
+    },
+    {
+      "id": "c16",
+      "display_name": "Lexi P.",
+      "handle": "lexi.p",
+      "voice": "loud laughter, casual slang",
+      "identity_label": "Fictional character",
+      "avatar_style": "initials",
+      "is_fictional": true
+    },
+    {
+      "id": "c17",
+      "display_name": "Jordan V.",
+      "handle": "jordan.v",
+      "voice": "creative, low-key",
+      "identity_label": "Fictional character",
+      "avatar_style": "initials",
+      "is_fictional": true
+    },
+    {
+      "id": "c18",
+      "display_name": "Renee A.",
+      "handle": "renee.a",
+      "voice": "parenting, realistic, caring",
+      "identity_label": "Fictional character",
+      "avatar_style": "initials",
+      "is_fictional": true
+    },
+    {
+      "id": "c19",
+      "display_name": "Dylan F.",
+      "handle": "dylan.f",
+      "voice": "wry, skeptical, concise",
+      "identity_label": "Fictional character",
+      "avatar_style": "initials",
+      "is_fictional": true
+    },
+    {
+      "id": "c20",
+      "display_name": "Alyssa G.",
+      "handle": "alyssa.g",
+      "voice": "holiday chaos, affectionate",
+      "identity_label": "Fictional character",
+      "avatar_style": "initials",
+      "is_fictional": true
+    },
+    {
+      "id": "c21",
+      "display_name": "Malik T.",
+      "handle": "malik.t",
+      "voice": "dry, confident, conversational",
+      "identity_label": "Fictional character",
+      "avatar_style": "initials",
+      "is_fictional": true
+    },
+    {
+      "id": "c22",
+      "display_name": "Nikki H.",
+      "handle": "nikki.h",
+      "voice": "reality television, playful commentary",
+      "identity_label": "Fictional character",
+      "avatar_style": "initials",
+      "is_fictional": true
+    },
+    {
+      "id": "c23",
+      "display_name": "Sam R.",
+      "handle": "sam.r",
+      "voice": "balanced, thoughtful, understated",
+      "identity_label": "Fictional character",
+      "avatar_style": "initials",
+      "is_fictional": true
+    },
+    {
+      "id": "c24",
+      "display_name": "Cam J.",
+      "handle": "cam.j",
+      "voice": "friendly, silly, occasional emojis",
+      "identity_label": "Fictional character",
+      "avatar_style": "initials",
+      "is_fictional": true
+    },
+    {
+      "id": "c25",
+      "display_name": "Kaylee S.",
+      "handle": "kaylee.s",
+      "voice": "dating humor, expressive",
+      "identity_label": "Fictional character",
+      "avatar_style": "initials",
+      "is_fictional": true
+    },
+    {
+      "id": "c26",
+      "display_name": "Isaiah M.",
+      "handle": "isaiah.m",
+      "voice": "self-aware, jokes at own expense",
+      "identity_label": "Fictional character",
+      "avatar_style": "initials",
+      "is_fictional": true
+    },
+    {
+      "id": "c27",
+      "display_name": "Tasha L.",
+      "handle": "tasha.l",
+      "voice": "candid mom, tired but funny",
+      "identity_label": "Fictional character",
+      "avatar_style": "initials",
+      "is_fictional": true
+    },
+    {
+      "id": "c28",
+      "display_name": "Noah P.",
+      "handle": "noah.p",
+      "voice": "nostalgia and games, concise",
+      "identity_label": "Fictional character",
+      "avatar_style": "initials",
+      "is_fictional": true
+    },
+    {
+      "id": "c29",
+      "display_name": "Monica B.",
+      "handle": "monica.b",
+      "voice": "measured, reflective, punctuated",
+      "identity_label": "Fictional character",
+      "avatar_style": "initials",
+      "is_fictional": true
+    },
+    {
+      "id": "c30",
+      "display_name": "Austin K.",
+      "handle": "austin.k",
+      "voice": "casual, straightforward",
+      "identity_label": "Fictional character",
+      "avatar_style": "initials",
+      "is_fictional": true
+    },
+    {
+      "id": "c31",
+      "display_name": "Ari D.",
+      "handle": "ari.d",
+      "voice": "pop culture, clever comments",
+      "identity_label": "Fictional character",
+      "avatar_style": "initials",
+      "is_fictional": true
+    },
+    {
+      "id": "c32",
+      "display_name": "Jasmine R.",
+      "handle": "jasmine.r",
+      "voice": "direct, thoughtful, teasing",
+      "identity_label": "Fictional character",
+      "avatar_style": "initials",
+      "is_fictional": true
+    },
+    {
+      "id": "c33",
+      "display_name": "Trey W.",
+      "handle": "trey.w",
+      "voice": "sarcastic, loves debate",
+      "identity_label": "Fictional character",
+      "avatar_style": "initials",
+      "is_fictional": true
+    },
+    {
+      "id": "c34",
+      "display_name": "Cassie N.",
+      "handle": "cassie.n",
+      "voice": "relatable, chaotic, emojis",
+      "identity_label": "Fictional character",
+      "avatar_style": "initials",
+      "is_fictional": true
+    },
+    {
+      "id": "c35",
+      "display_name": "Eli C.",
+      "handle": "eli.c",
+      "voice": "quiet, witty, concise",
+      "identity_label": "Fictional character",
+      "avatar_style": "initials",
+      "is_fictional": true
+    },
+    {
+      "id": "c36",
+      "display_name": "Bri S.",
+      "handle": "bri.s",
+      "voice": "supportive, honest, casual",
+      "identity_label": "Fictional character",
+      "avatar_style": "initials",
+      "is_fictional": true
+    },
+    {
+      "id": "c37",
+      "display_name": "Jo M.",
+      "handle": "jo.m",
+      "voice": "eclectic, nostalgic, blunt",
+      "identity_label": "Fictional character",
+      "avatar_style": "initials",
+      "is_fictional": true
+    },
+    {
+      "id": "c38",
+      "display_name": "Nate L.",
+      "handle": "nate.l",
+      "voice": "low-key dad humor",
+      "identity_label": "Fictional character",
+      "avatar_style": "initials",
+      "is_fictional": true
+    },
+    {
+      "id": "c39",
+      "display_name": "Sierra V.",
+      "handle": "sierra.v",
+      "voice": "warm, self-aware, reality TV",
+      "identity_label": "Fictional character",
+      "avatar_style": "initials",
+      "is_fictional": true
+    },
+    {
+      "id": "c40",
+      "display_name": "Dre H.",
+      "handle": "dre.h",
+      "voice": "playful, blunt, lowercase",
+      "identity_label": "Fictional character",
+      "avatar_style": "initials",
+      "is_fictional": true
+    }
+  ],
+  "comments": [
+    {
+      "id": "d01-1",
+      "post_seed_key": "studio-01",
+      "character_id": "c01",
+      "body": "mine died while we were making the plans tbh",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d01-2",
+      "post_seed_key": "studio-01",
+      "character_id": "c02",
+      "body": "@brianna.k you literally ask when we're leaving before we even get there 😂",
+      "reply_to": "d01-1",
+      "mentions": [
+        "c01"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "d01-3",
+      "post_seed_key": "studio-01",
+      "character_id": "c04",
+      "body": "i need to know the parking situation before i agree to anything",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d01-4",
+      "post_seed_key": "studio-01",
+      "character_id": "c16",
+      "body": "the way i immediately regret saying yes to shit 😭",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d02-1",
+      "post_seed_key": "studio-02",
+      "character_id": "c08",
+      "body": "bought all this stuff just for a cardboard box to be the favorite",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d02-2",
+      "post_seed_key": "studio-02",
+      "character_id": "c18",
+      "body": "and now nobody remembers whose toy it was first.",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d02-3",
+      "post_seed_key": "studio-02",
+      "character_id": "c27",
+      "body": "the one thing they both want is ALWAYS the one they ignored yesterday",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d02-4",
+      "post_seed_key": "studio-02",
+      "character_id": "c38",
+      "body": "the box has better replay value apparently",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d03-1",
+      "post_seed_key": "studio-03",
+      "character_id": "c06",
+      "body": "me answering like hello???? knowing damn well i could've let it ring",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d03-2",
+      "post_seed_key": "studio-03",
+      "character_id": "c13",
+      "body": "i hate when the phone is suddenly a phone",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d03-3",
+      "post_seed_key": "studio-03",
+      "character_id": "c35",
+      "body": "text me the question first",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d03-4",
+      "post_seed_key": "studio-03",
+      "character_id": "c24",
+      "body": "@eli.c i need a written agenda before answering",
+      "reply_to": "d03-3",
+      "mentions": [
+        "c35"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "d04-1",
+      "post_seed_key": "studio-04",
+      "character_id": "c13",
+      "body": "a vacation from my own calendar sounds incredible",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d04-2",
+      "post_seed_key": "studio-04",
+      "character_id": "c19",
+      "body": "the consequences of being too optimistic on monday",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d04-3",
+      "post_seed_key": "studio-04",
+      "character_id": "c36",
+      "body": "why did i tell everybody yes in the first place 😭",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d04-4",
+      "post_seed_key": "studio-04",
+      "character_id": "c04",
+      "body": "i'll be out of office from myself this weekend",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d05-1",
+      "post_seed_key": "studio-05",
+      "character_id": "c25",
+      "body": "matching pajamas and a disagreement over who was supposed to order them",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d05-2",
+      "post_seed_key": "studio-05",
+      "character_id": "c10",
+      "body": "not the annual festive argument 😂",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d05-3",
+      "post_seed_key": "studio-05",
+      "character_id": "c05",
+      "body": "the important part is that nobody starts assembling furniture at midnight",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d05-4",
+      "post_seed_key": "studio-05",
+      "character_id": "c20",
+      "body": "@tiana.m this is so specific and so accurate",
+      "reply_to": "d05-3",
+      "mentions": [
+        "c05"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "d06-1",
+      "post_seed_key": "studio-06",
+      "character_id": "c09",
+      "body": "the random flirting in the kitchen is elite",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d06-2",
+      "post_seed_key": "studio-06",
+      "character_id": "c21",
+      "body": "still gotta be funny after the honeymoon phase",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d06-3",
+      "post_seed_key": "studio-06",
+      "character_id": "c32",
+      "body": "i like when it doesn't feel like a performance.",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d06-4",
+      "post_seed_key": "studio-06",
+      "character_id": "c25",
+      "body": "exactly. flirt with me while we're doing absolutely nothing",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d07-1",
+      "post_seed_key": "studio-07",
+      "character_id": "c05",
+      "body": "sometimes it's not about explaining it better. they just gotta listen.",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d07-2",
+      "post_seed_key": "studio-07",
+      "character_id": "c10",
+      "body": "three times is a lot if we're being honest",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d07-3",
+      "post_seed_key": "studio-07",
+      "character_id": "c14",
+      "body": "if i have to make a powerpoint i'm done talking",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d07-4",
+      "post_seed_key": "studio-07",
+      "character_id": "c33",
+      "body": "the powerpoint got a slide titled 'as previously discussed' 😂",
+      "reply_to": "d07-3",
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d08-1",
+      "post_seed_key": "studio-08",
+      "character_id": "c18",
+      "body": "the ridiculous little songs he makes up about everything",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d08-2",
+      "post_seed_key": "studio-08",
+      "character_id": "c30",
+      "body": "stealing fries after saying she didn't want any",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d08-3",
+      "post_seed_key": "studio-08",
+      "character_id": "c02",
+      "body": "@austin.k that's a relationship tax actually",
+      "reply_to": "d08-2",
+      "mentions": [
+        "c30"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "d08-4",
+      "post_seed_key": "studio-08",
+      "character_id": "c29",
+      "body": "The way they tell the same story every time. I would miss it.",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d09-1",
+      "post_seed_key": "studio-09",
+      "character_id": "c12",
+      "body": "The Office. Don't make me defend myself.",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d09-2",
+      "post_seed_key": "studio-09",
+      "character_id": "c07",
+      "body": "Breaking Bad but i need snacks and a very good chair",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d09-3",
+      "post_seed_key": "studio-09",
+      "character_id": "c22",
+      "body": "Real Housewives. there is literally no shortage of problems",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d09-4",
+      "post_seed_key": "studio-09",
+      "character_id": "c28",
+      "body": "@tyler.c you knew there would be somebody who picked that",
+      "reply_to": "d09-1",
+      "mentions": [
+        "c12"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "d10-1",
+      "post_seed_key": "studio-10",
+      "character_id": "c15",
+      "body": "i fix the things people swear they didn't break",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d10-2",
+      "post_seed_key": "studio-10",
+      "character_id": "c17",
+      "body": "i move pixels around until somebody says make it pop",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d10-3",
+      "post_seed_key": "studio-10",
+      "character_id": "c26",
+      "body": "i send emails about emails",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d10-4",
+      "post_seed_key": "studio-10",
+      "character_id": "c16",
+      "body": "@isaiah.m this is the whole economy right here 😭",
+      "reply_to": "d10-3",
+      "mentions": [
+        "c26"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "d11-1",
+      "post_seed_key": "studio-11",
+      "character_id": "c36",
+      "body": "i finally stopped feeling guilty about saying no.",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d11-2",
+      "post_seed_key": "studio-11",
+      "character_id": "c11",
+      "body": "I kept showing up for myself even on the messy days.",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d11-3",
+      "post_seed_key": "studio-11",
+      "character_id": "c23",
+      "body": "Finished something I kept putting off for years.",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d11-4",
+      "post_seed_key": "studio-11",
+      "character_id": "c32",
+      "body": "we should be talking about these little wins more often",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d12-1",
+      "post_seed_key": "studio-12",
+      "character_id": "c20",
+      "body": "i got the paper out. that's progress right",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d12-2",
+      "post_seed_key": "studio-12",
+      "character_id": "c27",
+      "body": "if i don't wrap them tonight i'm gonna be mad as hell christmas eve",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d12-3",
+      "post_seed_key": "studio-12",
+      "character_id": "c08",
+      "body": "@alyssa.g the paper isn't gonna wrap itself though 😭",
+      "reply_to": "d12-1",
+      "mentions": [
+        "c20"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "d12-4",
+      "post_seed_key": "studio-12",
+      "character_id": "c38",
+      "body": "i have tape and optimism. dangerous combination",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d13-1",
+      "post_seed_key": "studio-13",
+      "character_id": "c14",
+      "body": "when you stop being the planner the whole friendship goes quiet.",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d13-2",
+      "post_seed_key": "studio-13",
+      "character_id": "c09",
+      "body": "i used to take that personally but not anymore.",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d13-3",
+      "post_seed_key": "studio-13",
+      "character_id": "c29",
+      "body": "Reciprocity isn't asking for too much.",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d13-4",
+      "post_seed_key": "studio-13",
+      "character_id": "c05",
+      "body": "sometimes people drift apart and that's okay too",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d14-1",
+      "post_seed_key": "studio-14",
+      "character_id": "c23",
+      "body": "peace felt boring until i realized i could finally breathe.",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d14-2",
+      "post_seed_key": "studio-14",
+      "character_id": "c36",
+      "body": "this one is making me put my phone down for a minute",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d14-3",
+      "post_seed_key": "studio-14",
+      "character_id": "c26",
+      "body": "learning to not respond to everything is a skill",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d14-4",
+      "post_seed_key": "studio-14",
+      "character_id": "c31",
+      "body": "i wish somebody had told me this earlier",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d15-1",
+      "post_seed_key": "studio-15",
+      "character_id": "c11",
+      "body": "little me would think my bookshelf was the coolest thing ever.",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d15-2",
+      "post_seed_key": "studio-15",
+      "character_id": "c32",
+      "body": "she would be proud that i didn't give up.",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d15-3",
+      "post_seed_key": "studio-15",
+      "character_id": "c29",
+      "body": "Being able to set boundaries without apologizing for them.",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d15-4",
+      "post_seed_key": "studio-15",
+      "character_id": "c20",
+      "body": "my younger self would be shocked i willingly go to bed early 😂",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d16-1",
+      "post_seed_key": "studio-16",
+      "character_id": "c22",
+      "body": "every single season of love is blind has me pacing",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d16-2",
+      "post_seed_key": "studio-16",
+      "character_id": "c39",
+      "body": "i yell like i am actually part of the reunion",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d16-3",
+      "post_seed_key": "studio-16",
+      "character_id": "c03",
+      "body": "@nikki.h the reunion is a whole separate sport",
+      "reply_to": "d16-1",
+      "mentions": [
+        "c22"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "d16-4",
+      "post_seed_key": "studio-16",
+      "character_id": "c31",
+      "body": "the producers know exactly what they're doing lol",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d17-1",
+      "post_seed_key": "studio-17",
+      "character_id": "c31",
+      "body": "I'd watch an updated version of MTV Cribs in a heartbeat.",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d17-2",
+      "post_seed_key": "studio-17",
+      "character_id": "c37",
+      "body": "i miss when shows were just somebody doing the most in their own house",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d17-3",
+      "post_seed_key": "studio-17",
+      "character_id": "c39",
+      "body": "a real behind the scenes tour, not an ad for six products",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d17-4",
+      "post_seed_key": "studio-17",
+      "character_id": "c12",
+      "body": "bring back the ridiculous game shows while we're at it",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d18-1",
+      "post_seed_key": "studio-18",
+      "character_id": "c22",
+      "body": "if nobody has screenshots i'm changing the channel",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d18-2",
+      "post_seed_key": "studio-18",
+      "character_id": "c03",
+      "body": "not a staff meeting 💀",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d18-3",
+      "post_seed_key": "studio-18",
+      "character_id": "c40",
+      "body": "then they all act like they forgot what they said on camera",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d18-4",
+      "post_seed_key": "studio-18",
+      "character_id": "c16",
+      "body": "@dre.h THE CAMERAS ARE RIGHT THERE",
+      "reply_to": "d18-3",
+      "mentions": [
+        "c40"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "d19-1",
+      "post_seed_key": "studio-19",
+      "character_id": "c06",
+      "body": "please leave a message after the beep",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d19-2",
+      "post_seed_key": "studio-19",
+      "character_id": "c19",
+      "body": "airplane mode with the wifi mysteriously back on",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d19-3",
+      "post_seed_key": "studio-19",
+      "character_id": "c13",
+      "body": "@dylan.f that's the only mode i have left",
+      "reply_to": "d19-2",
+      "mentions": [
+        "c19"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "d19-4",
+      "post_seed_key": "studio-19",
+      "character_id": "c34",
+      "body": "i've been on do not disturb emotionally since october honestly",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d20-1",
+      "post_seed_key": "studio-20",
+      "character_id": "c21",
+      "body": "being single is not a medical emergency",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d20-2",
+      "post_seed_key": "studio-20",
+      "character_id": "c25",
+      "body": "some people just want somebody there regardless of who it is",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d20-3",
+      "post_seed_key": "studio-20",
+      "character_id": "c32",
+      "body": "I'd rather take my time and actually like the person.",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d20-4",
+      "post_seed_key": "studio-20",
+      "character_id": "c10",
+      "body": "dating out of boredom gets expensive real quick",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d21-1",
+      "post_seed_key": "studio-21",
+      "character_id": "c02",
+      "body": "i have screenshots of screenshots. send help",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d21-2",
+      "post_seed_key": "studio-21",
+      "character_id": "c17",
+      "body": "a whole collection of recipes i've never once cooked",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d21-3",
+      "post_seed_key": "studio-21",
+      "character_id": "c35",
+      "body": "my camera roll is a search history",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d21-4",
+      "post_seed_key": "studio-21",
+      "character_id": "c34",
+      "body": "@jordan.v mine too and don't ask me to find a damn thing",
+      "reply_to": "d21-2",
+      "mentions": [
+        "c17"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "d22-1",
+      "post_seed_key": "studio-22",
+      "character_id": "c26",
+      "body": "new year new me has been rescheduled again",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d22-2",
+      "post_seed_key": "studio-22",
+      "character_id": "c13",
+      "body": "i put it on my to do list so technically it's acknowledged",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d22-3",
+      "post_seed_key": "studio-22",
+      "character_id": "c24",
+      "body": "@morgan.s that's basically step one 😂",
+      "reply_to": "d22-2",
+      "mentions": [
+        "c13"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "d22-4",
+      "post_seed_key": "studio-22",
+      "character_id": "c04",
+      "body": "i'm a professional at moving things to tomorrow",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d23-1",
+      "post_seed_key": "studio-23",
+      "character_id": "c27",
+      "body": "everybody's perfectly capable of surviving until i sit down",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d23-2",
+      "post_seed_key": "studio-23",
+      "character_id": "c08",
+      "body": "mom can you get me water from the cup i'm holding",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d23-3",
+      "post_seed_key": "studio-23",
+      "character_id": "c15",
+      "body": "as soon as the food gets warm somebody needs something",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d23-4",
+      "post_seed_key": "studio-23",
+      "character_id": "c38",
+      "body": "sometimes i eat standing up just to avoid the meeting",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d24-1",
+      "post_seed_key": "studio-24",
+      "character_id": "c25",
+      "body": "i do NOT want a second job where the paycheck is stress",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d24-2",
+      "post_seed_key": "studio-24",
+      "character_id": "c33",
+      "body": "a detective with no benefits",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d24-3",
+      "post_seed_key": "studio-24",
+      "character_id": "c09",
+      "body": "trust is supposed to make your life easier not harder.",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d24-4",
+      "post_seed_key": "studio-24",
+      "character_id": "c21",
+      "body": "if we're doing all that we're better off not doing this",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d25-1",
+      "post_seed_key": "studio-25",
+      "character_id": "c14",
+      "body": "how people act when it's inconvenient tells me everything",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d25-2",
+      "post_seed_key": "studio-25",
+      "character_id": "c29",
+      "body": "Consistency matters more than grand gestures.",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d25-3",
+      "post_seed_key": "studio-25",
+      "character_id": "c30",
+      "body": "calling when you said you would is not complicated",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d25-4",
+      "post_seed_key": "studio-25",
+      "character_id": "c05",
+      "body": "especially when nobody else is watching",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d26-1",
+      "post_seed_key": "studio-26",
+      "character_id": "c23",
+      "body": "depends on the situation. boundaries and transparency matter.",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d26-2",
+      "post_seed_key": "studio-26",
+      "character_id": "c02",
+      "body": "being friendly in public is different from hanging out every weekend",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d26-3",
+      "post_seed_key": "studio-26",
+      "character_id": "c10",
+      "body": "i'd want to know about it upfront, not find out later",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d26-4",
+      "post_seed_key": "studio-26",
+      "character_id": "c32",
+      "body": "@kayla.m exactly. that's the distinction for me",
+      "reply_to": "d26-2",
+      "mentions": [
+        "c02"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "d27-1",
+      "post_seed_key": "studio-27",
+      "character_id": "c28",
+      "body": "Kid Pix. the sound effects were unmatched",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d27-2",
+      "post_seed_key": "studio-27",
+      "character_id": "c37",
+      "body": "the little games on the cereal websites 😭",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d27-3",
+      "post_seed_key": "studio-27",
+      "character_id": "c07",
+      "body": "RollerCoaster Tycoon on the family computer",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d27-4",
+      "post_seed_key": "studio-27",
+      "character_id": "c11",
+      "body": "@devin.r and spending 45 minutes naming the park",
+      "reply_to": "d27-3",
+      "mentions": [
+        "c07"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "d28-1",
+      "post_seed_key": "studio-28",
+      "character_id": "c20",
+      "body": "a squishy. a SQUISHY. after i begged for a list",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d28-2",
+      "post_seed_key": "studio-28",
+      "character_id": "c08",
+      "body": "a toy that hasn't been stocked since november apparently",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d28-3",
+      "post_seed_key": "studio-28",
+      "character_id": "c18",
+      "body": "They watched one video and suddenly it's the only thing they want.",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d28-4",
+      "post_seed_key": "studio-28",
+      "character_id": "c27",
+      "body": "@kelsey.m the way these kids think i know the inventory at every store",
+      "reply_to": "d28-2",
+      "mentions": [
+        "c08"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "d29-1",
+      "post_seed_key": "studio-29",
+      "character_id": "c19",
+      "body": "those decorative pillows that you have to move before sitting down",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d29-2",
+      "post_seed_key": "studio-29",
+      "character_id": "c31",
+      "body": "overly elaborate coffee orders with no coffee flavor",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d29-3",
+      "post_seed_key": "studio-29",
+      "character_id": "c30",
+      "body": "voice notes longer than two minutes",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d29-4",
+      "post_seed_key": "studio-29",
+      "character_id": "c06",
+      "body": "@austin.k that's a podcast at that point lmao",
+      "reply_to": "d29-3",
+      "mentions": [
+        "c30"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "d30-1",
+      "post_seed_key": "studio-30",
+      "character_id": "c01",
+      "body": "sleeping with the fan on no matter what",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d30-2",
+      "post_seed_key": "studio-30",
+      "character_id": "c02",
+      "body": "@brianna.k and then complain about being cold all night 😂",
+      "reply_to": "d30-1",
+      "mentions": [
+        "c01"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "d30-3",
+      "post_seed_key": "studio-30",
+      "character_id": "c01",
+      "body": "LET ME LIVE",
+      "reply_to": "d30-2",
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d30-4",
+      "post_seed_key": "studio-30",
+      "character_id": "c33",
+      "body": "the corner brownie is superior and i'm done discussing it",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d31-1",
+      "post_seed_key": "studio-31",
+      "character_id": "c23",
+      "body": "Learning to enjoy my own company changed a lot.",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d31-2",
+      "post_seed_key": "studio-31",
+      "character_id": "c36",
+      "body": "i actually look forward to a quiet night now",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d31-3",
+      "post_seed_key": "studio-31",
+      "character_id": "c14",
+      "body": "you can be surrounded by people and still feel lonely.",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d31-4",
+      "post_seed_key": "studio-31",
+      "character_id": "c29",
+      "body": "That distinction is important.",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d32-1",
+      "post_seed_key": "studio-32",
+      "character_id": "c09",
+      "body": "sometimes that's enough to stop asking why.",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d32-2",
+      "post_seed_key": "studio-32",
+      "character_id": "c05",
+      "body": "it took me a minute to accept this.",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d32-3",
+      "post_seed_key": "studio-32",
+      "character_id": "c32",
+      "body": "not everybody shares your values and that's a lesson itself",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d32-4",
+      "post_seed_key": "studio-32",
+      "character_id": "c26",
+      "body": "trying to understand everything gets exhausting",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d33-1",
+      "post_seed_key": "studio-33",
+      "character_id": "c14",
+      "body": "it's not my job to make everybody understand me",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d33-2",
+      "post_seed_key": "studio-33",
+      "character_id": "c35",
+      "body": "some conversations don't need a sequel",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d33-3",
+      "post_seed_key": "studio-33",
+      "character_id": "c23",
+      "body": "I can be accountable without arguing about my entire character.",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d33-4",
+      "post_seed_key": "studio-33",
+      "character_id": "c36",
+      "body": "@sam.r that's a really good way to put it",
+      "reply_to": "d33-3",
+      "mentions": [
+        "c23"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "d34-1",
+      "post_seed_key": "studio-34",
+      "character_id": "c31",
+      "body": "the awkward award show interviews are the ones i remember",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d34-2",
+      "post_seed_key": "studio-34",
+      "character_id": "c22",
+      "body": "any interview where somebody gets asked a question they absolutely weren't ready for 😂",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d34-3",
+      "post_seed_key": "studio-34",
+      "character_id": "c03",
+      "body": "the ones with a completely silent interviewer are always gold",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d34-4",
+      "post_seed_key": "studio-34",
+      "character_id": "c39",
+      "body": "i always watch the reaction clips before the actual interview",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d35-1",
+      "post_seed_key": "studio-35",
+      "character_id": "c12",
+      "body": "Game of Thrones. i tried twice",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d35-2",
+      "post_seed_key": "studio-35",
+      "character_id": "c39",
+      "body": "i never made it past episode two of the walking dead",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d35-3",
+      "post_seed_key": "studio-35",
+      "character_id": "c28",
+      "body": "@tyler.c i respect the attempt 😂",
+      "reply_to": "d35-1",
+      "mentions": [
+        "c12"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "d35-4",
+      "post_seed_key": "studio-35",
+      "character_id": "c17",
+      "body": "sometimes a show just isn't your thing and that's alright",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d36-1",
+      "post_seed_key": "studio-36",
+      "character_id": "c03",
+      "body": "Ross and Rachel. there i said it",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d36-2",
+      "post_seed_key": "studio-36",
+      "character_id": "c22",
+      "body": "some couples need to stay broken up for the sake of the plot",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "d36-3",
+      "post_seed_key": "studio-36",
+      "character_id": "c31",
+      "body": "@jordyn.n we are not starting this argument again",
+      "reply_to": "d36-1",
+      "mentions": [
+        "c03"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "d36-4",
+      "post_seed_key": "studio-36",
+      "character_id": "c40",
+      "body": "half these reunions are just a convenient plot device",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "s01-1",
+      "post_seed_key": "starter-01",
+      "character_id": "c01",
+      "body": "the couch and i have a very serious commitment",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "s01-2",
+      "post_seed_key": "starter-01",
+      "character_id": "c13",
+      "body": "i can relate to both moods before noon",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "s02-1",
+      "post_seed_key": "starter-02",
+      "character_id": "c26",
+      "body": "one quick question somehow turns into a whole new assignment",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "s02-2",
+      "post_seed_key": "starter-02",
+      "character_id": "c35",
+      "body": "i was productive in theory",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "s03-1",
+      "post_seed_key": "starter-03",
+      "character_id": "c05",
+      "body": "when they remember the little things you mentioned once.",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "s03-2",
+      "post_seed_key": "starter-03",
+      "character_id": "c30",
+      "body": "being nice to people who can't do anything for them",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "s04-1",
+      "post_seed_key": "starter-04",
+      "character_id": "c32",
+      "body": "consistency over excitement every time.",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "s04-2",
+      "post_seed_key": "starter-04",
+      "character_id": "c25",
+      "body": "don't text me good morning and then disappear until next thursday 😭",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "s05-1",
+      "post_seed_key": "starter-05",
+      "character_id": "c29",
+      "body": "Having fewer responsibilities changes so much.",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "s05-2",
+      "post_seed_key": "starter-05",
+      "character_id": "c36",
+      "body": "sometimes i miss having a whole weekend with nothing planned",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "s06-1",
+      "post_seed_key": "starter-06",
+      "character_id": "c11",
+      "body": "You don't have to have it all figured out by 25.",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "s06-2",
+      "post_seed_key": "starter-06",
+      "character_id": "c23",
+      "body": "Don't confuse being needed with being loved.",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "s07-1",
+      "post_seed_key": "starter-07",
+      "character_id": "c33",
+      "body": "fries are better when you steal them off somebody else's plate",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "s07-2",
+      "post_seed_key": "starter-07",
+      "character_id": "c02",
+      "body": "i will defend a good nap with my entire chest",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "s08-1",
+      "post_seed_key": "starter-08",
+      "character_id": "c34",
+      "body": "everything everywhere all at once and i still have laundry",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    },
+    {
+      "id": "s08-2",
+      "post_seed_key": "starter-08",
+      "character_id": "c04",
+      "body": "the sequel to last week's problems",
+      "reply_to": null,
+      "mentions": [],
+      "status": "draft"
+    }
+  ]
+}
