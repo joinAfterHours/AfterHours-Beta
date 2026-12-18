@@ -1047,4 +1047,7 @@ if(typeof s!=='undefined')ahApplyGlobalAccent(s);
 body:not([data-page="Welcome"]) nav#nav button:nth-child(4) b,body:not([data-page="Welcome"]) .ahTea button.ahTeaSpill,body:not([data-page="Welcome"]) .ahTea .ahTeaFilters button.active,body:not([data-page="Welcome"]) .feedtabs button.active,body:not([data-page="Welcome"]) .ursAskBanner .ursAskButton,body:not([data-page="Welcome"]) #nfDialog [type=submit]{background:var(--ah-user-gradient,var(--accent))!important;color:#111!important}
 body:not([data-page="Welcome"]) .myprofile .ahEditPage{background:var(--profilegradient,var(--ah-user-gradient,var(--accent)))!important;color:#111!important}
 body:not([data-page="Welcome"]) input[type="range"]{accent-color:var(--accent)}
+</style><style id="ah-feed-tab-refine">
+body:not([data-page="Welcome"]) .feedtabs button.active{background:transparent!important;color:var(--accent)!important;border-color:transparent!important;position:relative;box-shadow:none!important}
+body:not([data-page="Welcome"]) .feedtabs button.active:after{content:"";position:absolute;bottom:0;left:12%;right:12%;height:3px;border-radius:3px;background:var(--ah-user-gradient,var(--accent))}
 </style>
