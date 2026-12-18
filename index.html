@@ -890,6 +890,14 @@ function ahSharedWall(owner,preview){
  return html;
 }
 function ahSharedName(id,owner){if(id===ahUser?.id)return s.name||'You';if(id===fcViewing?.id)return fcViewing.display_name||'Member';return fcMembers.find(m=>m.id===id)?.display_name||fcResults.find(m=>m.id===id)?.display_name||fcProfiles[id]?.display_name||'Member'}
+function ahSharedAuthorInfo(id){const profile=id===fcViewing?.id?fcViewing:fcProfiles[id];return {name:ahSharedName(id),avatar:id===ahUser?.id?s.avatar:profile?.images?.avatar||''}}
+function ahSharedAuthorAvatar(name,url){const safe=typeof url==='string'&&(/^https:\/\//i.test(url)||/^data:image\/(?:png|jpeg|webp|gif);base64,/i.test(url));return esc(Array.from(name||'?')[0])+(safe?'<img alt="" referrerpolicy="no-referrer" src="'+esc(url)+'" onerror="this.remove()">':'')}
+function ahSharedPostHeader(p,uid){const a=ahSharedAuthorInfo(p.author_id),stamp=nfHomeTime(p.created_at);return '<div class="ahWallPostHead" data-author="'+esc(p.author_id)+'"><span class="ahWallPostAvatar" aria-hidden="true">'+ahSharedAuthorAvatar(a.name,a.avatar)+'</span><div class="ahWallPostIdentity"><b>'+esc(a.name)+'</b><time datetime="'+esc(p.created_at)+'">'+esc(stamp)+'</time></div>'+((p.author_id===uid||p.wall_owner_id===uid)?'<details class="ahWallPostMenu"><summary aria-label="Post options">⋯</summary><button onclick="ahSharedDelete(this)" data-post="'+esc(p.id)+'">remove post.</button></details>':'')+'</div>'}
+async function ahSharedAuthorLoad(el,uid,seq){
+ const nodes=[...el.querySelectorAll('.ahWallPostHead[data-author]')],valid=()=>el.isConnected&&ahUser?.id===uid&&el.dataset.seq===seq;
+ const ids=[...new Set(nodes.map(n=>n.dataset.author))].filter(id=>id!==uid&&id!==fcViewing?.id&&!fcProfiles[id]);
+ await Promise.all(ids.map(async id=>{try{const p=await fcFetch(id);if(!p||!valid())return;for(const n of nodes){if(n.dataset.author!==id||!n.isConnected)continue;const a=ahSharedAuthorInfo(id),name=p.display_name||a.name,avatar=p.images?.avatar||a.avatar;n.querySelector('.ahWallPostIdentity b').textContent=name;n.querySelector('.ahWallPostAvatar').innerHTML=ahSharedAuthorAvatar(name,avatar)}}catch{}}));
+}
 async function ahSharedLoad(el){
  if(!el?.isConnected||!ahUser)return;
  el.ahCanWrite=false;const pendingComposer=el.querySelector('.ahFeedComposer');if(pendingComposer)pendingComposer.hidden=true;
@@ -898,7 +906,7 @@ async function ahSharedLoad(el){
  try{const [access,posting]=await Promise.all([ahClient.rpc('ah_wall_can_access',{target_owner:owner,require_posting:false}),ahClient.rpc('ah_wall_can_access',{target_owner:owner,require_posting:true})]);if(!el.isConnected||uid!==ahUser?.id||el.dataset.seq!==seq)return;if(access.error||posting.error)throw Error('Wall permissions unavailable');el.ahCanWrite=posting.data===true&&el.dataset.preview!=='1';const composer=el.querySelector('.ahFeedComposer');if(composer)composer.hidden=!el.ahCanWrite;if(!access.data){out.textContent='This wall is private.';return}let query=ahClient.from('ah_wall_posts').select('id,author_id,wall_owner_id,body,created_at,media_layout').eq('wall_owner_id',owner);if(el.dataset.focusPost)query=query.eq('id',el.dataset.focusPost);const r=await query.order('created_at',{ascending:false}).limit(50);
  if(!el.isConnected||uid!==ahUser?.id||el.dataset.seq!==seq)return;
  if(r.error)throw r.error;
- out.innerHTML=(r.data||[]).map(p=>'<article data-wall-post="'+esc(p.id)+'"><b>'+esc(ahSharedName(p.author_id,owner))+'</b><small> · '+esc(nfHomeTime(p.created_at))+'</small><p>'+esc(p.body)+'</p><div class="ahSharedMedia" data-post="'+esc(p.id)+'" data-layout="'+esc(p.media_layout)+'"></div><div class="ahSharedReactions" data-post="'+esc(p.id)+'"></div><div class="ahSharedComments" data-post="'+esc(p.id)+'" data-owner="'+esc(p.wall_owner_id)+'"></div>'+((p.author_id===uid||p.wall_owner_id===uid)?'<details class="ahWallPostMenu"><summary aria-label="Post options">⋯</summary><button onclick="ahSharedDelete(this)" data-post="'+esc(p.id)+'">remove post.</button></details>':'')+'</article>').join('')||'<p class="muted">No visible posts yet.</p>';await Promise.all([ahSharedMediaLoad(el,uid,seq),ahSharedReactionLoad(el,uid,seq),ahSharedCommentLoad(el,uid,seq)]);if(el.isConnected&&uid===ahUser?.id&&el.dataset.seq===seq&&!el.ahCanWrite){for(const b of el.querySelectorAll('.ahRxButtons button,.ahSharedComments textarea,.ahSharedComments button[onclick="ahSharedCommentSend(this)"],.ahSharedComments button[onclick="ahSharedReply(this)"]'))b.disabled=b.getAttribute('aria-pressed')!=='true';}
+ out.innerHTML=(r.data||[]).map(p=>'<article data-wall-post="'+esc(p.id)+'">'+ahSharedPostHeader(p,uid)+'<p>'+esc(p.body)+'</p><div class="ahSharedMedia" data-post="'+esc(p.id)+'" data-layout="'+esc(p.media_layout)+'"></div><div class="ahSharedReactions" data-post="'+esc(p.id)+'"></div><div class="ahSharedComments" data-post="'+esc(p.id)+'" data-owner="'+esc(p.wall_owner_id)+'"></div></article>').join('')||'<p class="muted">No visible posts yet.</p>';await Promise.all([ahSharedMediaLoad(el,uid,seq),ahSharedReactionLoad(el,uid,seq),ahSharedCommentLoad(el,uid,seq),ahSharedAuthorLoad(el,uid,seq)]);if(el.isConnected&&uid===ahUser?.id&&el.dataset.seq===seq&&!el.ahCanWrite){for(const b of el.querySelectorAll('.ahRxButtons button,.ahSharedComments textarea,.ahSharedComments button[onclick="ahSharedCommentSend(this)"],.ahSharedComments button[onclick="ahSharedReply(this)"]'))b.disabled=b.getAttribute('aria-pressed')!=='true';}
  }catch(e){if(el.isConnected&&uid===ahUser?.id&&el.dataset.seq===seq)out.textContent='Wall unavailable. Try refreshing.'}
 }
 async function ahSharedPublish(button){
@@ -1179,4 +1187,25 @@ body[data-page="Welcome"] .welcome.ahRulesScreen .age input{accent-color:#c4b5a1
 body[data-page="Welcome"] .welcome.ahRulesScreen button.primary{margin:13px 0 0!important}
 body[data-page="Welcome"] .welcome.ahRulesScreen button.onback{margin:0 auto!important}
 body[data-page="Welcome"] .welcome.ahRulesScreen .demo-note{margin:6px 0 0!important}
+</style>
+<style id="ah-login-autofill-wall-header">
+/* Keep saved credentials enabled, but cover browser-injected autofill backgrounds. */
+body[data-page="Welcome"] .welcome.ahLoginScreen :is(#ahEmail,#ahPassword){color-scheme:dark;caret-color:#f2eee7}
+body[data-page="Welcome"] .welcome.ahLoginScreen :is(#ahEmail,#ahPassword):-webkit-autofill,
+body[data-page="Welcome"] .welcome.ahLoginScreen :is(#ahEmail,#ahPassword):-webkit-autofill:hover,
+body[data-page="Welcome"] .welcome.ahLoginScreen :is(#ahEmail,#ahPassword):-webkit-autofill:focus,
+body[data-page="Welcome"] .welcome.ahLoginScreen :is(#ahEmail,#ahPassword):-webkit-autofill:active{-webkit-text-fill-color:#f2eee7!important;-webkit-box-shadow:0 0 0 1000px #1b1916 inset!important;box-shadow:0 0 0 1000px #1b1916 inset!important;caret-color:#f2eee7!important;border-color:#746b60!important}
+body[data-page="Welcome"] .welcome.ahLoginScreen :is(#ahEmail,#ahPassword):autofill{color:#f2eee7!important;-webkit-text-fill-color:#f2eee7!important;box-shadow:0 0 0 1000px #1b1916 inset!important;caret-color:#f2eee7!important}
+body[data-page="Welcome"] .welcome.ahLoginScreen :is(#ahEmail,#ahPassword):-webkit-autofill:focus{border-color:#d8cbbb!important}
+/* Shared profile wall: compact identity, timestamp and existing menu. */
+.ahSharedRows article>.ahWallPostHead{grid-column:1/-1;display:flex;align-items:center;gap:9px;min-width:0;position:relative;min-height:36px}
+.ahSharedRows .ahWallPostAvatar{position:relative;display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:50%;overflow:hidden;background:#292725;color:var(--accent,#c4b5a1);font-size:15px;font-weight:700}
+.ahSharedRows .ahWallPostAvatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.ahSharedRows .ahWallPostIdentity{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;line-height:1.15}
+.ahSharedRows .ahWallPostIdentity b{display:block;font-size:14px!important;font-weight:700!important;color:inherit;overflow-wrap:anywhere}
+.ahSharedRows .ahWallPostIdentity time{display:block;font-size:11px!important;font-weight:400;color:#aaa3a7;line-height:1.25}
+.ahSharedRows .ahWallPostIdentity time:empty{display:none}
+.ahSharedRows .ahWallPostHead .ahWallPostMenu{position:relative;top:auto;right:auto;flex:0 0 38px;margin:0!important;padding:0!important;border:0!important;background:none!important;align-self:center}
+.ahSharedRows .ahWallPostHead .ahWallPostMenu summary{height:36px;width:38px;min-height:36px;display:grid!important;place-items:center;padding:0!important;color:inherit;line-height:1!important}
+.ahSharedRows .ahWallPostHead .ahWallPostMenu>button{position:absolute;right:0;top:100%;min-width:120px;white-space:nowrap;z-index:3;border:1px solid #4b4545!important}
 </style>
