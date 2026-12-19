@@ -1984,9 +1984,15 @@ body[data-page="Home"] .ahLoungeSticky .circlecompose .shortcuts button.ahsignat
 </style>
 
 <style id="ah-home-lounge-type">
+@import url("https://fonts.googleapis.com/css2?family=Quicksand:wght@500&display=swap");
 /* Lowercase interface copy, not member names or post contents. */
-body[data-page="Home"] .ahLoungeSticky .circlecompose .composer button > span{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;font-size:20px;letter-spacing:-.35px;line-height:1.3;text-transform:lowercase}
+body[data-page="Home"] .ahLoungeSticky .circlecompose .composer button > span{font-family:Quicksand,system-ui,sans-serif;font-style:normal;font-weight:500;font-size:23px;letter-spacing:-.8px;line-height:1.3;text-transform:lowercase}
 body[data-page="Home"] :is(#nav,.ahLoungeHeading,.ahOPFeedHead,.circleempty,.circleactions,.circlecounts,.rxheading,.circlereact,.nfmini){text-transform:lowercase}
 body[data-page="Home"] :is(.posthead small,.ahOPIdentity small,.nfhomeidentitytext small,.ahOPRepost a,.ahOPRepost small,.ahOPFeedHead+small){text-transform:lowercase}
 body[data-page="Home"] :is(.circlethread,.nfcomments,.nfcommentcompose) textarea::placeholder{text-transform:lowercase}
+</style>
+
+<style id="ah-home-icon-only-post-actions">
+body[data-page="Home"] .circleactions button.ahsignature{position:relative;gap:0!important;min-height:44px!important}
+body[data-page="Home"] .circleactions button.ahsignature > span:last-child:not(.ahreactionemoji){position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0}
 </style>
