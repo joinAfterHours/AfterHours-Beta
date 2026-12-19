@@ -14,8 +14,9 @@ Deno.serve(async req => {
     const db = createClient(Deno.env.get("SUPABASE_URL")!,Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,{auth:{persistSession:false,autoRefreshToken:false}});
     const {data:{user},error:authError}=await db.auth.getUser(token);
     if(authError||!user) return reply(401,{error:"sign in required"});
-    const {data:admin,error:adminError}=await db.from("ah_official_admins").select("member_id").eq("member_id",user.id).maybeSingle();
-    if(adminError||!admin) return reply(403,{error:"admin testing only"});
+    const memberClient=createClient(Deno.env.get("SUPABASE_URL")!,Deno.env.get("SUPABASE_ANON_KEY")!,{global:{headers:{Authorization:"Bearer "+token}},auth:{persistSession:false,autoRefreshToken:false}});
+    const {data:admin,error:adminError}=await memberClient.rpc("ah_official_is_admin");
+    if(adminError||admin!==true) return reply(403,{error:"admin testing only"});
     const {count,error:countError}=await db.from("ah_local_media").select("id",{count:"exact",head:true}).eq("member_id",user.id).is("post_id",null).neq("status","removed");
     if(countError) return reply(503,{error:"upload unavailable"});
     if((count??0)>=10) return reply(429,{error:"too many unfinished attachments"});
