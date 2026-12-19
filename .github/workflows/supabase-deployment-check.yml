@@ -21,4 +21,4 @@ jobs:
           SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID }}
         run: |
           test -n "$SUPABASE_ACCESS_TOKEN" && test -n "$SUPABASE_PROJECT_ID" || exit 1
-          supabase functions deploy ah-deployment-check --project-ref "$SUPABASE_PROJECT_ID" --use-api
+          supabase functions deploy ah-deployment-check --project-ref "$SUPABASE_PROJECT_ID" --use-api --yes
