@@ -1962,3 +1962,21 @@ body[data-page="Home"] .ahLoungeSticky .ahHomeLatestDetails{max-height:24vh;over
  window.addEventListener('resize',measure,{passive:true});
 })();
 </script>
+
+<style id="ah-home-lounge-compact">
+/* Make the pinned Home controls shallower without removing actions or reducing their tap height. */
+body[data-page="Home"] > header{padding-block:2px!important;min-height:48px!important}
+body[data-page="Home"] > header button{min-height:44px}
+body[data-page="Home"] > header #ahMemberSearchButton{min-height:44px}
+body[data-page="Home"] > header #brand{font-size:clamp(20px,6.4vw,26px)!important}
+body[data-page="Home"] #app{padding-top:1px}
+body[data-page="Home"] .ahLoungeSticky .ahLoungeHeading{margin-bottom:0;padding-top:0}
+body[data-page="Home"] .ahLoungeSticky .ahLoungeHeading h2{font-size:clamp(24px,7vw,30px);letter-spacing:-1.2px}
+body[data-page="Home"] .ahLoungeSticky .circlecompose{margin:0;padding:0 0 4px}
+body[data-page="Home"] .ahLoungeSticky .circlecompose .composer{margin:0;gap:8px}
+body[data-page="Home"] .ahLoungeSticky .circlecompose .composer :is(.portrait,.initial){width:32px;height:32px}
+body[data-page="Home"] .ahLoungeSticky .circlecompose .composer button{min-height:44px;padding:2px!important;font-size:17px!important}
+body[data-page="Home"] .ahLoungeSticky .circlecompose .composer button svg{width:21px;height:21px}
+body[data-page="Home"] .ahLoungeSticky .circlecompose .shortcuts button.ahsignature{min-height:44px;gap:2px;padding:2px 0!important;font-size:clamp(10px,2.7vw,11px)}
+body[data-page="Home"] .ahLoungeSticky .circlecompose .shortcuts button.ahsignature svg{width:18px!important;height:18px!important}
+</style>
