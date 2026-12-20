@@ -275,7 +275,7 @@ let fcTab=0;
 function fcSlots(){if(Array.isArray(s.friendOrder)&&s.friendOrder.every(x=>typeof x==='string'&&/^[0-9a-f-]{36}$/i.test(x))){const accepted=(fcRows||[]).filter(x=>x.status==='accepted').map(fcOther);return Array.from({length:4},(_,i)=>accepted.includes(s.friendOrder[i])?s.friendOrder[i]:null)}const ids=(fcRows||[]).filter(x=>x.status==='accepted').map(fcOther);let saved;try{saved=JSON.parse(localStorage.getItem('ahTopFour:'+ahUser.id))}catch{}return Array.from({length:4},(_,i)=>Array.isArray(saved)?(ids.includes(saved[i])?saved[i]:null):(ids[i]||null))}
 function fcTop(includeEdit=true){const rows=(fcRows||[]).filter(x=>x.status==='accepted');return fcSlots().map((id,i)=>{const x=rows.find(x=>fcOther(x)===id);return '<div>'+(x?'<button class="fcplain fctop" onclick="fcOpen(\''+id+'\')">'+fcPortrait(fcName(x),id)+'<small>'+esc(fcName(x))+'</small></button>':'<button class="fcplain fctop" onclick="fcPickTop('+i+')"><span class="fcempty">+</span><small>Add</small></button>')+'</div>'}).join('')+(includeEdit?'<button class="fcplain fcedit" onclick="fcPickTop(0)">Edit Top Four</button>':'')}
 function fcPickTop(i){const rows=(fcRows||[]).filter(x=>x.status==='accepted'),slots=fcSlots();const d=document.createElement('dialog');d.className='fcpicker';const h=document.createElement('h3');h.textContent='Choose your Top Four';d.append(h);for(let j=0;j<4;j++){const label=document.createElement('label');label.textContent='Spot '+(j+1);const select=document.createElement('select');select.add(new Option('Empty',''));rows.forEach(x=>select.add(new Option(fcName(x),fcOther(x))));select.value=slots[j]||'';label.append(select);d.append(label)}const msg=document.createElement('p');d.append(msg);const saveBtn=document.createElement('button');saveBtn.textContent='Save';saveBtn.onclick=async()=>{const v=Array.from(d.querySelectorAll('select'),x=>x.value||null);if(new Set(v.filter(Boolean)).size!==v.filter(Boolean).length){msg.textContent='Choose each friend only once.';return}try{saveBtn.disabled=true;const uid=ahUser.id;const {data,error}=await ahClient.from('profiles').select('customization').eq('id',uid).single();if(error)throw error;const order=v.filter(Boolean);const result=await ahClient.from('profiles').update({customization:{...(data.customization||{}),friendOrder:order}}).eq('id',uid).select('id').single();if(result.error)throw result.error;if(ahUser?.id!==uid)return;s.friendOrder=order;save();}catch(e){msg.textContent='Unable to save: '+e.message;saveBtn.disabled=false;return}d.close();render()};const cancel=document.createElement('button');cancel.textContent='Cancel';cancel.onclick=()=>d.close();d.append(saveBtn,cancel);d.addEventListener('close',()=>d.remove());document.body.append(d);d.showModal();d.querySelectorAll('select')[i].focus()}
-function fcCard(x){const m=fcMember(x),incoming=x.recipient_id===ahUser.id,accepted=x.status==='accepted',id=fcOther(x);return '<div class="fcrow"><button class="fcplain fcidentity" '+(accepted?'onclick="fcOpen(\''+id+'\')"':'disabled')+'>'+fcPortrait(fcName(x),id)+'<span><b>'+esc(fcName(x))+'</b><small>'+esc(m?'@'+m.username:'')+'</small></span></button>'+(accepted?'<div class="fcactions profileactions"><details class="fcmenu"><summary aria-label="Friend options">'+ahActionIcon('more')+'</summary><div>'+btn('Remove friend',"if(confirm('Remove this friend?'))fcAction('remove_friendship','"+x.id+"')")+btn('Block',"fcBlock('"+id+"')")+'</div></details></div>':'<div class="fcactions profileactions">'+(incoming?ahAction('accept.',"fcAction('accept_friend_request','"+x.id+"')",ahActionIcon('accept')):'')+ahAction(incoming?'decline.':'cancel.',"fcAction('remove_friendship','"+x.id+"')",ahActionIcon('dismiss'))+'</div>')+'</div>'}
+function fcCard(x){const m=fcMember(x),incoming=x.recipient_id===ahUser.id,accepted=x.status==='accepted',id=fcOther(x);return '<div class="fcrow"><button class="fcplain fcidentity" '+(accepted?'onclick="fcOpen(\''+id+'\')"':'disabled')+'>'+fcPortrait(fcName(x),id)+'<span><b>'+esc(fcName(x))+'</b>'+(accepted?siFriendPresenceMarkup(m?.username):'')+'<small>'+esc(m?'@'+m.username:'')+'</small></span></button>'+(accepted?'<div class="fcactions profileactions"><details class="fcmenu"><summary aria-label="Friend options">'+ahActionIcon('more')+'</summary><div>'+btn('Remove friend',"if(confirm('Remove this friend?'))fcAction('remove_friendship','"+x.id+"')")+btn('Block',"fcBlock('"+id+"')")+'</div></details></div>':'<div class="fcactions profileactions">'+(incoming?ahAction('accept.',"fcAction('accept_friend_request','"+x.id+"')",ahActionIcon('accept')):'')+ahAction(incoming?'decline.':'cancel.',"fcAction('remove_friendship','"+x.id+"')",ahActionIcon('dismiss'))+'</div>')+'</div>'}
 function ahMemberSearchIcon(){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>'}
 function ahMemberSearchFields(){return '<form class="ahCircleSearch fcsearch" onsubmit="event.preventDefault();fcSearch()"><span class="ahCircleSearchIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></span><input aria-label="Find members" id="fcQuery" value="'+esc(fcQuery)+'" placeholder="Find a member" type="search" autocomplete="off" autocapitalize="none" oninput="if(!event.isComposing)fcQueueMemberSearch(this.value)" oncompositionend="fcQueueMemberSearch(this.value)"><button type="submit">Search</button></form><div id="ahMemberResults" aria-live="polite" aria-atomic="false">'+ahMemberResultsMarkup()+'</div>'}
 function ahMemberResultsMarkup(){const rows=fcRows||[];return ''+((fcSearchStatus||fcError)?'<p class="ahCircleStatus" role="status">'+esc(fcSearchStatus||fcError)+'</p>':(!fcQuery?'<p class="ahCircleStatus">Search by name or username.</p>':''))+(fcResults.length?'<div class="ahCircleResults"><div class="ahCircleSectionHead"><h2>search results.</h2><button class="fcplain ahCircleText" onclick="fcClearMemberSearch()">Clear</button></div>'+fcResults.map(m=>{const f=rows.find(x=>fcOther(x)===m.id);return '<div class="fcrow">'+(f?.status==='accepted'?'<button class="fcplain fcidentity" onclick="fcOpen(\''+esc(m.id)+'\')">':'<div class="fcidentity">')+fcPortrait(m.display_name,m.id)+'<span><b>'+esc(m.display_name)+'</b><small>@'+esc(m.username)+'</small></span>'+(f?.status==='accepted'?'</button>':'</div>')+(f?'<small>'+esc(f.status==='accepted'?'Friend':'Pending')+'</small>':'<div class="profileactions">'+ahAction('add.',"fcAction('send_friend_request','"+m.id+"')",ahActionIcon('add'))+'</div>')+'</div>'}).join('')+'</div>':'')}
@@ -354,7 +354,7 @@ function fcQueueMemberSearch(value){clearTimeout(fcSearchTimer);const seq=++fcSe
 function fcSearch(){clearTimeout(fcSearchTimer);const input=$('fcQuery');if(!input)return;const seq=++fcSearchSeq;fcQuery=input.value;const q=fcQuery.trim();fcResults=[];fcError='';fcSearchStatus=q.length>=2?'Searching…':'Type at least 2 characters.';fcPatchMemberResults();if(q.length>=2)fcRunMemberSearch(q,seq)}
 async function fcRunMemberSearch(q,seq){const uid=ahUser?.id;if(!uid||seq!==fcSearchSeq||!fcSearchPage())return;try{const {data,error}=await ahClient.rpc('search_members',{q});if(seq!==fcSearchSeq||uid!==ahUser?.id||!fcSearchPage())return;if(error)throw error;fcResults=Array.isArray(data)?data:[];fcSearchStatus=fcResults.length?'':'No matching members.'}catch(e){if(seq!==fcSearchSeq||uid!==ahUser?.id||!fcSearchPage())return;fcResults=[];fcSearchStatus='Search unavailable. Try again.'}fcPatchMemberResults()}
 
-async function fcAction(fn,id){if(fcBusy||!ahUser)return;fcBusy=true;try{const {error}=await ahClient.rpc(fn,fn==='send_friend_request'||fn==='block_member'?{target:id}:{request_id:id});if(error)throw error;fcError='Updated.';if(fn==='block_member')fcResults=fcResults.filter(m=>m.id!==id);await fcLoad();if(fn==='block_member'&&page==='Friend Profile'&&fcViewing?.id===id)go(fcReturnPage)}catch(e){fcError=e.message}finally{fcBusy=false;if(page==='Friend Profile'&&fn==='block_member'&&fcViewing?.id===id&&!fcError.startsWith('Updated.')){render()}else if(page==='Friend Profile'&&fn==='block_member'&&fcViewing?.id===id){go(fcReturnPage)}else if(page==='My Page'||page==='My Circle'||page==='Member Search'||page==='Friend Profile')render()}}
+async function fcAction(fn,id){if(fcBusy||!ahUser)return;fcBusy=true;try{const {error}=await ahClient.rpc(fn,fn==='send_friend_request'||fn==='block_member'?{target:id}:{request_id:id});if(error)throw error;fcError='Updated.';if(fn==='block_member')fcResults=fcResults.filter(m=>m.id!==id);siPresenceFriends.clear();siPresencePaint();await fcLoad();siPresenceRefresh();if(fn==='block_member'&&page==='Friend Profile'&&fcViewing?.id===id)go(fcReturnPage)}catch(e){fcError=e.message}finally{fcBusy=false;if(page==='Friend Profile'&&fn==='block_member'&&fcViewing?.id===id&&!fcError.startsWith('Updated.')){render()}else if(page==='Friend Profile'&&fn==='block_member'&&fcViewing?.id===id){go(fcReturnPage)}else if(page==='My Page'||page==='My Circle'||page==='Member Search'||page==='Friend Profile')render()}}
 function fcBlock(id){if(confirm('Block this member and remove any friendship?'))fcAction('block_member',id)}
 let amaBusy=false,amaOpen=false;
 function amaView(){return '<section class="mysection"><p>Choose whether members can send you anonymous questions.</p><label class="nfswitch"><input role="switch" type="checkbox" '+(s.amaEnabled?'checked':'')+' onchange="amaToggle(this.checked)"><span class="nftrack"></span> Allow anonymous questions</label>'+(s.amaEnabled?btn('Preview question box','amaOpen=!amaOpen;render()','wide'):'')+(s.amaEnabled&&amaOpen?'<label>Anonymous question<textarea maxlength="500" placeholder="Ask me anything…" id="amaPreview"></textarea></label>'+btn('Preview send','alert("Preview only. Real questions are not connected yet.")','primary wide'):'')+'<p class="muted">Manage incoming questions in Ask Me. You can answer privately or publicly, dismiss questions, report them or block senders. The preview above does not send a question.</p></section>'}
@@ -411,11 +411,11 @@ let mySection='wall';let latestTab='All',latestOpen=-1,latestExpanded=false;cons
 var rdOwner=null,rdRows=[],rdChat=null,rdMessages=[],rdDraft='',rdError='',rdBusy=false,rdSeq=0,rdListSeq=0;
 function realDMReset(){rdChat=null;rdMessages=[];rdDraft='';rdError='';rdBusy=false;rdSeq++;if(rdOwner!==ahUser?.id){rdRows=[];rdOwner=ahUser?.id}}
 async function rdRPC(name,args={}){const r=await ahClient.rpc(name,args);if(r.error)throw r.error;return r.data}
-async function realDMList(){const uid=ahUser?.id,seq=++rdListSeq;if(!uid)return;try{const rows=await rdRPC('ah_get_conversations');if(uid!==ahUser?.id||seq!==rdListSeq)return;rdOwner=uid;rdRows=rows||[];if(rdChat){const fresh=rdRows.find(x=>x.id===rdChat.id);if(fresh)rdChat=fresh}if(page==='Inbox'&&!rdChat)render()}catch(e){if(uid===ahUser?.id&&seq===rdListSeq){rdError='Unable to load conversations.';if(page==='Inbox'&&!rdChat)render()}}}
+async function realDMList(){const uid=ahUser?.id,seq=++rdListSeq;if(!uid)return;siPresenceRefresh();try{const rows=await rdRPC('ah_get_conversations');if(uid!==ahUser?.id||seq!==rdListSeq)return;rdOwner=uid;rdRows=rows||[];if(rdChat){const fresh=rdRows.find(x=>x.id===rdChat.id);if(fresh)rdChat=fresh}if(page==='Inbox'&&!rdChat)render()}catch(e){if(uid===ahUser?.id&&seq===rdListSeq){rdError='Unable to load conversations.';if(page==='Inbox'&&!rdChat)render()}}}
 function rdAvatar(n){return '<span class="rdavatar">'+esc((n||'M').slice(0,1).toUpperCase())+'</span>'}
 function rdRow(q){
  const label=[q.display_name,q.username,q.last_message].join(' '),unread=Number(q.unread_count)>0;
- return '<div class="rdrow'+(unread?' siUnread':'')+'" data-dm="'+esc(label)+'" '+(!label.toLowerCase().includes(dmSearch.toLowerCase())?'hidden':'')+'><button type="button" onclick="rdOpen(\''+q.id+'\')">'+rdAvatar(q.display_name)+'<span class="siInboxPerson"><b>'+esc(q.display_name)+'</b><small>'+esc(q.last_message||'')+'</small></span><span class="siInboxTime"><small>'+esc(nfHomeTime(q.last_message_at))+'</small>'+(unread?'<i aria-label="'+Number(q.unread_count)+' unread messages"></i>':'')+'</span></button></div>'
+ return '<div class="rdrow'+(unread?' siUnread':'')+'" data-dm="'+esc(label)+'" '+(!label.toLowerCase().includes(dmSearch.toLowerCase())?'hidden':'')+'><button type="button" onclick="rdOpen(\''+q.id+'\')">'+rdAvatar(q.display_name)+'<span class="siInboxPerson"><b>'+esc(q.display_name)+'</b>'+siFriendPresenceMarkup(q.username)+'<small>'+esc(q.last_message||'')+'</small></span><span class="siInboxTime"><small>'+esc(nfHomeTime(q.last_message_at))+'</small>'+(unread?'<i aria-label="'+Number(q.unread_count)+' unread messages"></i>':'')+'</span></button></div>'
 }
 function rdInboxSelect(tab){dmTab=tab;dmSearch='';render()}
 function rdApplyInboxSearch(value){
@@ -539,7 +539,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ahUser&&!
 function ahLatestView(){const rows=ahLatestOwner===ahUser?.id?ahLatestRows:[],n=rows.filter(x=>!x.is_read).length;return '<section class="ahlatest"><h1 class="ahPageTitle">the latest<span class="sectiondot">.</span></h1><div class="ahlatestintro"><b>'+ (n?['while you were away...','well, look who’s popular.','missed a little, didn’t you?'][new Date().getDate()%3]:'it’s quiet around here.')+'</b><small>'+n+' new '+(n===1?'thing':'things')+' waiting for you.</small></div><div class="ahLatestTools"><button onclick="ahLatestHistory=false;render()" aria-pressed="'+(!ahLatestHistory)+'">unread.</button><button onclick="ahLatestHistory=true;render()" aria-pressed="'+ahLatestHistory+'">all activity.</button></div><h2>you’ve got<span class="sectiondot">.</span></h2>'+ (ahLatestError?'<p role="status">'+esc(ahLatestError)+'</p>':'')+(ahLatestBusy?'<small>Checking activity…</small>':'')+ahLatestTypes.map(([type,label,art,desc])=>{const all=rows.filter(x=>x.event_type===type),count=all.filter(x=>!x.is_read).length,open=ahLatestCategory===type;if(!ahLatestHistory&&!count)return '';return '<button class="ahlatestrow '+(count?'':'quiet')+'" aria-expanded="'+open+'" onclick="ahLatestCategory=ahLatestCategory===\''+type+'\'?\'\':\''+type+'\';render()">'+ahActionIcon(art)+'<span>'+label+' <b>('+count+')</b></span><i>'+(open?'⌃':'⌄')+'</i></button>'+(open?'<div class="ahlatestdetail">'+(all.filter(x=>ahLatestHistory||!x.is_read).map(x=>'<button class="ahlatestitem" onclick="ahLatestOpen(\''+esc(x.id)+'\')">'+ahLatestAvatar(x)+'<span>'+(type==='nf_question'?'<b>'+esc(x.actor_name||'Anonymous')+'</b> asked you a question.':type==='nf_answer'&&x.actor_name?'<b>'+esc(x.actor_name)+'</b> answered your question.':type.startsWith('wall_')&&x.actor_name&&desc.startsWith('Someone')?'<b>'+esc(x.actor_name)+'</b>'+esc(desc.slice(7)):esc(type==='nf_question'?'You received an Ask Me question.':desc))+'<small>'+esc((x.answer_visibility==='private'?'Private answer · ':x.answer_visibility==='public'?'Public answer · ':'')+nfHomeTime(x.created_at))+'</small></span>'+(!x.is_read?'<i></i>':'')+'</button>').join('')||'<small>No '+(ahLatestHistory?'':'new ')+'activity.</small>')+'</div>':'')}).join('')+'<div class="ahlatestfoot">'+ahAction(ahLatestHistory?'new only.':'history.','ahLatestHistory=!ahLatestHistory;render()',ahActionIcon('eye'))+ahAction('read all.','ahLatestReadAll()',ahActionIcon('accept'))+ahAction('refresh.','ahLatestLoad()',ahActionIcon('more'))+'</div></section>'}
 async function ahLatestReadAll(){const uid=ahUser?.id;if(!uid)return;const r=await ahClient.rpc('ah_mark_all_notifications_read');if(uid!==ahUser?.id)return;if(r.error){ahLatestError='Could not mark activity read.';render();return}await ahLatestLoad()}
 async function ahLatestOpen(id){const uid=ahUser?.id,x=ahLatestOwner===uid&&ahLatestRows.find(y=>y.id===id);if(!uid||!x)return;const r=await ahClient.rpc('ah_mark_notification_read',{notification_id:id});if(uid!==ahUser?.id)return;if(r.error){ahLatestError='Could not mark activity read.';render();return}x.is_read=true;ahLatestBadge();if(x.event_type.startsWith('wall_')){await ahOpenWallActivity(x,uid);return}if(x.event_type==='nf_answer'){dmTab='Ask Me';chatOpen=false;go('Inbox');await nfInboxLoad();if(uid===ahUser?.id&&page==='Inbox')nfInboxOpen(x.reference_id)}else if(x.event_type==='nf_question'){askAwayTab='Received';go('Ask Me')}else if(x.event_type.startsWith('friend_')){go('My Circle');fcLoad()}else{askAwayTab='Answered';go('Ask Me')}}
-async function ahEnter(user){fcResetMemberSearch();ahUser=user;fcTab=0;fcProfiles={};fcViewing=null;fcMenu=null;fcMembers=[];fcRows=null;fcResults=[];fcQuery='';fcError='';try{s=JSON.parse(localStorage.getItem('ahv6:'+user.id)||ahSeed)}catch{s=JSON.parse(ahSeed)}s.name='Test member';s.bio='';s.avatar='';s.cover='';s.profileBackground='';ahImagePaths={};const {data,error}=await ahClient.from('profiles').select('username,display_name,bio,customization').eq('id',user.id).maybeSingle();if(error){await ahClient.auth.signOut();ahUser=null;page='Welcome';step=2;render();ahStatus('Profile access failed: '+error.message);return}if(data){s.name=data.display_name;s.username=data.username;s.bio=data.bio||'';for(const k of editKeys.filter(k=>!['name','bio','avatar','cover','profileBackground'].includes(k)))if(Object.prototype.hasOwnProperty.call(data.customization||{},k))s[k]=data.customization[k];for(const k of ahImageKeys){const p=data.customization?.imagePaths?.[k];if(typeof p==='string'&&p.startsWith(user.id+'/')){ahImagePaths[k]=p;try{s[k]=await ahSignImage(p)}catch{}}}}ahNeedsProfile=!data;await ahLocalLoadLocation(user);step=ahNeedsProfile?5:0;go(ahNeedsProfile?'Welcome':'Home');if(!ahNeedsProfile){ahStudioCheck();fcLoad();nfOpenSharedLink();ahOfficialOpenSharedLink()}}
+async function ahEnter(user){fcResetMemberSearch();ahUser=user;fcTab=0;fcProfiles={};fcViewing=null;fcMenu=null;fcMembers=[];fcRows=null;fcResults=[];fcQuery='';fcError='';try{s=JSON.parse(localStorage.getItem('ahv6:'+user.id)||ahSeed)}catch{s=JSON.parse(ahSeed)}s.name='Test member';s.bio='';s.avatar='';s.cover='';s.profileBackground='';ahImagePaths={};const {data,error}=await ahClient.from('profiles').select('username,display_name,bio,customization').eq('id',user.id).maybeSingle();if(error){await ahClient.auth.signOut();ahUser=null;page='Welcome';step=2;render();ahStatus('Profile access failed: '+error.message);return}if(data){s.name=data.display_name;s.username=data.username;s.bio=data.bio||'';for(const k of editKeys.filter(k=>!['name','bio','avatar','cover','profileBackground'].includes(k)))if(Object.prototype.hasOwnProperty.call(data.customization||{},k))s[k]=data.customization[k];for(const k of ahImageKeys){const p=data.customization?.imagePaths?.[k];if(typeof p==='string'&&p.startsWith(user.id+'/')){ahImagePaths[k]=p;try{s[k]=await ahSignImage(p)}catch{}}}}ahNeedsProfile=!data;await ahLocalLoadLocation(user);step=ahNeedsProfile?5:0;go(ahNeedsProfile?'Welcome':'Home');if(!ahNeedsProfile){ahStudioCheck();fcLoad();nfOpenSharedLink();ahOfficialOpenSharedLink();siPresenceRefresh()}}
 function ahProfileEditor(){if(!ahUser)return;go('Settings');$('detail').innerHTML='<div class="panel"><h2>Account profile</h2><label>Username<input id="ahUsername" autocomplete="off" maxlength="24" placeholder="lowercase username"></label><label>Display name<input id="ahDisplay" maxlength="60"></label><label>Bio<textarea id="ahBio"></textarea></label><p id="ahStatus" role="status"></p>'+btn('Save account profile','ahSaveProfile()','primary wide')+'</div>';ahClient.from('profiles').select('username,display_name,bio').eq('id',ahUser.id).maybeSingle().then(({data,error})=>{if(error)return ahStatus(error.message);if(data&&$('ahUsername')){$('ahUsername').value=data.username;$('ahDisplay').value=data.display_name;$('ahBio').value=data.bio||''}})}
 async function ahSaveProfile(){if(!ahUser||ahBusy)return;const username=$('ahUsername').value.trim().toLowerCase(),display_name=$('ahDisplay').value.trim(),bio=$('ahBio').value;if(!/^[a-z0-9_]{3,24}$/.test(username)||!display_name||display_name.length>60)return ahStatus('Use a 3–24 character username and a display name.');ahBusy=true;try{const {error}=await ahClient.from('profiles').upsert({id:ahUser.id,username,display_name,bio},{onConflict:'id'});if(error)throw error;s.name=display_name;s.bio=bio;save();ahStatus('Saved to your account.')}catch(e){ahStatus(e.message)}finally{ahBusy=false}}
 async function ahLogout(){if(!ahClient||ahBusy)return;const {error}=await ahClient.auth.signOut();if(error)return alert(error.message);ahUser=null;ahStudioAdmin={uid:null,allowed:false};document.getElementById('ahStudioDialog')?.remove();document.querySelectorAll('.ahDatingLiveDialog').forEach(d=>d.remove());ahNeedsProfile=false;s=JSON.parse(ahSeed);step=0;page='Welcome';render()}
@@ -975,32 +975,98 @@ body[data-page="Inbox"].siChatOpen:focus-within main#app{padding-bottom:4px}
 #ahInboxPresenceDialog label{display:block;margin:10px 0}#ahInboxPresenceDialog button{min-height:44px}
 </style><script>
 const siPresenceLabels={Online:'online.',Away:'away.','Do not disturb':'dnd.',Custom:'custom.',Invisible:'invisible.'},siPresenceColors={Online:'#80bd91',Away:'#e5ad73','Do not disturb':'#e06c75',Invisible:'#777',Custom:'var(--accent)'};
-function ahInboxPresenceRead(){
- let p={};try{p=JSON.parse(localStorage.getItem('ah-inbox-presence:'+ahUser.id))||{}}catch{}
+let siPresenceOwner=null,siPresenceConnected=false,siPresenceOwn=null,siPresenceFriends=new Map(),siPresenceTask=Promise.resolve(),siPresenceRefreshing=false,siPresenceSaving=false;
+function siPresenceAccount(){
+ const uid=ahUser?.id||null;
+ if(siPresenceOwner!==uid){siPresenceOwner=uid;siPresenceConnected=false;siPresenceOwn=null;siPresenceFriends=new Map()}
+ return uid;
+}
+function siPresenceNormalize(p={}){
  return {status:Object.prototype.hasOwnProperty.call(siPresenceLabels,p.status)?p.status:'Online',away:typeof p.away==='string'?p.away.slice(0,160):''}
 }
+function ahInboxPresenceRead(){
+ const uid=siPresenceAccount();if(siPresenceOwn)return siPresenceOwn;
+ let p={};try{p=JSON.parse(localStorage.getItem('ah-inbox-presence:'+uid))||{}}catch{}
+ return siPresenceNormalize(p)
+}
+function siPresenceCache(uid,p){
+ if(uid!==siPresenceAccount())return;
+ siPresenceOwn=siPresenceNormalize(p);
+ try{localStorage.setItem('ah-inbox-presence:'+uid,JSON.stringify(siPresenceOwn))}catch{}
+}
+function siFriendPresenceInner(username){
+ const p=siPresenceFriends.get(String(username||'').toLowerCase());if(!p)return '';
+ const name=p.status==='Offline'?'offline.':siPresenceLabels[p.status];
+ if(!name||p.status==='Invisible')return '';
+ const color=p.status==='Offline'?'#777':siPresenceColors[p.status];
+ return '<i style="background:'+color+'" aria-hidden="true"></i><span>'+esc(name+(p.message?' · '+p.message:''))+'</span>'
+}
+function siFriendPresenceMarkup(username){
+ siPresenceAccount();if(!username)return '';
+ const inner=siFriendPresenceInner(username);
+ return '<span class="siFriendPresence" data-si-presence-user="'+esc(username)+'" '+(inner?'':'hidden')+'>'+inner+'</span>'
+}
+function siPresencePaint(force=false){
+ if(!ahUser?.id)return;
+ document.querySelectorAll('[data-si-presence-user]').forEach(el=>{const html=siFriendPresenceInner(el.dataset.siPresenceUser);if(el.innerHTML!==html)el.innerHTML=html;el.hidden=!html});
+ if(page!=='Inbox'||rdChat||$('ahInboxPresenceDialog'))return;
+ const row=document.querySelector('.siPresenceRow');if(!row||(!force&&(row.contains(document.activeElement))))return;
+ const template=document.createElement('template');template.innerHTML=ahInboxPresence();const next=template.content.firstElementChild;
+ if(next&&row.outerHTML!==next.outerHTML)row.replaceWith(next);
+}
+function siPresenceSync(change=null){
+ const uid=siPresenceAccount();if(!uid||!ahClient||ahNeedsProfile)return Promise.resolve(false);
+ const run=async()=>{
+  if(uid!==siPresenceAccount())return false;
+  const p=ahInboxPresenceRead(),args={p_initial_status:p.status,p_initial_message:p.away};
+  if(change){args.p_status=change.status;args.p_message=change.away}
+  const {data,error}=await ahClient.rpc('si_sync_presence',args);
+  if(uid!==siPresenceAccount())return false;
+  if(error){
+   if(error.code==='PGRST202'||error.code==='42883'){
+    siPresenceConnected=false;siPresenceFriends.clear();
+    if(change){localStorage.setItem('ah-inbox-presence:'+uid,JSON.stringify(change));siPresenceOwn=siPresenceNormalize(change)}
+    siPresencePaint(!!change);return false
+   }
+   throw error
+  }
+  if(!data?.own||!Array.isArray(data.friends))throw Error('Unexpected status response');
+  siPresenceConnected=true;siPresenceCache(uid,data.own);
+  siPresenceFriends=new Map(data.friends.map(v=>[String(v.username||'').toLowerCase(),v]));
+  siPresencePaint(!!change);return true
+ };
+ const task=siPresenceTask.catch(()=>{}).then(run);siPresenceTask=task.catch(()=>{});return task
+}
+function siPresenceRefresh(){
+ if(siPresenceRefreshing||!ahUser?.id||ahNeedsProfile||document.hidden)return;
+ siPresenceRefreshing=true;siPresenceSync().catch(()=>{siPresenceFriends.clear();siPresencePaint()}).finally(()=>{siPresenceRefreshing=false})
+}
+setInterval(siPresenceRefresh,30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)siPresenceRefresh()});
 function ahInboxPresence(){
  const p=ahInboxPresenceRead(),choices=['Online','Away','Do not disturb','Custom',...(p.status==='Invisible'?['Invisible']:[])],showMessage=['Custom','Away'].includes(p.status);
  return '<div class="siPresenceRow"><span class="ahStatusDot" style="background:'+siPresenceColors[p.status]+'"></span><label class="siPresenceSelect"><select id="siInboxStatus" aria-label="My status" onchange="ahInboxPresenceChange(this.value)">'+choices.map(x=>'<option value="'+esc(x)+'" '+(x===p.status?'selected':'')+'>'+siPresenceLabels[x]+'</option>').join('')+'</select><span aria-hidden="true">⌄</span></label>'+(showMessage?'<button class="siPresenceMessage" type="button" aria-label="Edit status message" onclick="ahInboxPresenceOpen()">'+esc(p.away||'set status message.')+'</button>':'')+'</div>'
 }
-function ahInboxPresenceChange(status){
- if(!ahUser?.id||!Object.prototype.hasOwnProperty.call(siPresenceLabels,status))return;
+async function ahInboxPresenceChange(status){
+ if(!ahUser?.id||siPresenceSaving||!Object.prototype.hasOwnProperty.call(siPresenceLabels,status))return;
  if(status==='Custom'){ahInboxPresenceOpen('Custom');return}
- try{const p=ahInboxPresenceRead();localStorage.setItem('ah-inbox-presence:'+ahUser.id,JSON.stringify({...p,status}));if(page==='Inbox'&&!rdChat)render()}
- catch{alert('Unable to save your status on this device.');if(page==='Inbox'&&!rdChat)render()}
+ const uid=ahUser.id,select=$('siInboxStatus');if(select)select.disabled=true;siPresenceSaving=true;
+ try{await siPresenceSync({...ahInboxPresenceRead(),status})}
+ catch{if(uid===ahUser?.id)alert('Unable to save your status. Please try again.')}
+ finally{siPresenceSaving=false;if(uid===ahUser?.id){if(select)select.disabled=false;siPresencePaint(true)}}
 }
 function ahInboxPresenceOpen(initialStatus){
  if(!ahUser?.id||$('ahInboxPresenceDialog'))return;
  const uid=ahUser.id,p=ahInboxPresenceRead(),d=document.createElement('dialog'),selected=Object.prototype.hasOwnProperty.call(siPresenceLabels,initialStatus)?initialStatus:p.status;
  d.id='ahInboxPresenceDialog';d.className='ahSheet siPresenceDialog';
- d.innerHTML='<h2>my status<span class="sectiondot">.</span></h2><p class="muted">Saved on this device only. Friends cannot see your status yet.</p><label>Status<select id="ahInboxStatus">'+Object.keys(siPresenceLabels).map(x=>'<option value="'+esc(x)+'" '+(x===selected?'selected':'')+'>'+siPresenceLabels[x]+'</option>').join('')+'</select></label><label>Status message<textarea id="ahInboxAway" maxlength="160" placeholder="What’s your status?">'+esc(p.away)+'</textarea></label><div class="row" id="ahInboxPresets"></div><button class="primary wide" id="ahInboxPresenceSave">done.</button><button class="wide secondary" id="ahInboxPresenceCancel">cancel.</button><p role="status" id="ahInboxPresenceError"></p>';
- document.body.append(d);d.addEventListener('close',()=>{d.remove();if(page==='Inbox'&&!rdChat)render()},{once:true});
+ d.innerHTML='<h2>my status<span class="sectiondot">.</span></h2><p class="muted">'+(siPresenceConnected?'Your accepted friends can see your status. Invisible hides it.':'Saved on this device only until account sync is available.')+'</p><label>Status<select id="ahInboxStatus">'+Object.keys(siPresenceLabels).map(x=>'<option value="'+esc(x)+'" '+(x===selected?'selected':'')+'>'+siPresenceLabels[x]+'</option>').join('')+'</select></label><label>Status message<textarea id="ahInboxAway" maxlength="160" placeholder="What’s your status?">'+esc(p.away)+'</textarea></label><div class="row" id="ahInboxPresets"></div><button class="primary wide" id="ahInboxPresenceSave">done.</button><button class="wide secondary" id="ahInboxPresenceCancel">cancel.</button><p role="status" id="ahInboxPresenceError"></p>';
+ document.body.append(d);d.addEventListener('close',()=>{d.remove();siPresencePaint(true)},{once:true});
  for(const t of ['probably overthinking.','catch me later.','mentally elsewhere.','sleep is calling.']){const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{d.querySelector('#ahInboxAway').value=t;if(!['Away','Custom'].includes(d.querySelector('#ahInboxStatus').value))d.querySelector('#ahInboxStatus').value='Custom'};d.querySelector('#ahInboxPresets').append(b)}
  d.querySelector('#ahInboxPresenceCancel').onclick=()=>d.close();
- d.querySelector('#ahInboxPresenceSave').onclick=()=>{if(uid!==ahUser?.id){d.close();return}
+ d.querySelector('#ahInboxPresenceSave').onclick=async()=>{if(uid!==ahUser?.id){d.close();return}if(siPresenceSaving)return;
  const status=d.querySelector('#ahInboxStatus').value,away=d.querySelector('#ahInboxAway').value.trim();
  if(status==='Custom'&&!away){d.querySelector('#ahInboxPresenceError').textContent='Enter a custom status message.';return}
- try{localStorage.setItem('ah-inbox-presence:'+uid,JSON.stringify({status,away}));d.close()}catch{d.querySelector('#ahInboxPresenceError').textContent='Unable to save on this device.'}};
+ const saveButton=d.querySelector('#ahInboxPresenceSave');saveButton.disabled=true;siPresenceSaving=true;try{await siPresenceSync({status,away});if(d.open)d.close()}catch{d.querySelector('#ahInboxPresenceError').textContent='Unable to save your status. Try again.'}finally{siPresenceSaving=false;saveButton.disabled=false}};
  d.showModal()
 }
 </script><style>.ahTap{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:36px;padding:4px 8px!important;background:transparent!important;border:0!important;color:color-mix(in srgb,var(--accent) var(--ah-lt-accent-weight,100%),#211e1c)!important;font-size:13px;font-weight:600}.ahTap:focus-visible{outline:2px solid var(--accent)}</style><script>
@@ -2534,4 +2600,11 @@ body[data-page="Inbox"].siChatOpen #app .rdChatActive .rdcompose{padding-block:4
 #app .siInboxRefresh .siInboxLive[open] summary i{transform:rotate(180deg)}
 .siPresenceDialog #ahInboxStatus{font-size:16px}
 @media(max-width:350px){#app .siInboxRefresh .dmtabs button{font-size:11px!important}}
+</style>
+<style id="si-friend-presence">
+.siFriendPresence{display:flex;align-items:center;gap:5px;min-width:0;max-width:100%;font-size:11px;line-height:1.35;color:var(--ah-lt-muted,#aaa);margin-top:3px}
+.siFriendPresence[hidden]{display:none!important}
+.siFriendPresence i{display:inline-block;width:6px;height:6px;border:0;border-radius:50%;flex:none}
+.siFriendPresence span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#app .siInboxRefresh .siPresenceSelect select:focus:not(:focus-visible){outline:none!important;box-shadow:none!important}
 </style>
