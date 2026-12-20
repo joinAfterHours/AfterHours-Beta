@@ -436,7 +436,7 @@ function realDMView(){
  const hasRows=dmTab==='Ask Me'?nfInboxRows.length:subset.length;
  return '<section class="ahInbox rdInbox siInboxRefresh"><div class="dmheading"><div><h1 class="inboxheading dmEditorial">the inbox<span>.</span></h1></div><button type="button" class="siInboxNew" aria-label="New message" onclick="rdSearchOpen()">'+ahActionIcon('edit')+'</button></div>'+ahInboxPresence()+'<div class="dmsearchwrap">'+ahMemberSearchIcon()+'<input class="dmsearch" type="search" placeholder="'+(dmTab==='Ask Me'?'Search answers':'Search conversations')+'" aria-label="'+(dmTab==='Ask Me'?'Search answers':'Search conversations')+'" value="'+esc(dmSearch)+'" oninput="rdApplyInboxSearch(this.value)"></div><div class="pills dmtabs" role="group" aria-label="Inbox filters">'+tabs.map(([tab,label,count])=>'<button type="button" aria-pressed="'+(tab===dmTab)+'" class="'+(tab===dmTab?'active':'')+'" onclick="rdInboxSelect(\''+tab+'\')">'+label+(count?' <small class="siInboxCount">'+count+'</small>':'')+'</button>').join('')+'</div>'+(rdError?'<p role="status">'+esc(rdError)+'</p>':'')+'<div class="siInboxList">'+list+'<p class="siInboxEmpty" id="siInboxSearchEmpty" '+(!dmSearch.trim()||match||!hasRows?'hidden':'')+'>no matches.</p></div>'+(dmTab==='All'&&!dmSearch.trim()?'<details class="siInboxLive"><summary>'+glyph.fire+'<span>live discussions.</span><i>⌄</i></summary>'+btn(glyph.fire+' The Afterchat <span>›</span>',"openRoom(2)",'roomentry')+btn(glyph.chat+' Socialish Live <span>›</span>',"openRoom(0)",'roomentry')+'</details>':'')+'</section>'
 }
-function rdChatView(q){return '<div class="rdheader"><button aria-label="Back to inbox" onclick="realDMReset();render();realDMList()">‹</button>'+rdAvatar(q.display_name)+'<div><b>'+esc(rdVibeRead(q.id).nickname||q.display_name)+'<span class="sectiondot">.</span></b><small>@'+esc(q.username||'member')+'</small>'+siFriendPresenceMarkup(q.username)+'</div><button aria-label="Conversation options" onclick="rdOptions()">···</button></div><div class="rdthread" id="rdThread" '+rdVibeAttrs(q.id)+'>'+rdMessages.map(m=>'<div class="rdbubble '+(m.is_mine?'mine':'')+'">'+rdPhotoMessageContent(m)+'<small>'+esc(new Date(m.created_at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}))+'</small></div>').join('')+'</div>'+(q.member_status==='pending'?'<div class="rdcompose"><small>Accept this request to reply.</small><div class="rdactions">'+ahAction('accept.','rdRespond(true)',ahActionIcon('accept'))+ahAction('decline.','rdRespond(false)',ahActionIcon('dismiss'))+'</div></div>':q.recipient_status==='pending'&&rdMessages.length?'<p class="muted">Waiting for your message request to be accepted.</p>':'<div class="rdcompose"><textarea id="rdText" maxlength="5000" placeholder="Tell me everything..." oninput="rdDraft=this.value">'+esc(rdDraft)+'</textarea><div class="rdactions">'+ahAction('photo.','rdPhotoChoose()',ahActionIcon('photo'))+ahAction('emoji.','rdEmoji()',ahActionIcon('smile'))+ahAction('voice.','rdComingSoon()',ahActionIcon('mic'))+ahAction('vibing.','rdComingSoon()',ahActionIcon('music'))+ahAction('send.','rdSend()',ahActionIcon('send'))+'</div>'+((q.member_status==='accepted'&&q.recipient_status==='accepted')?'<button class="ahTap" onclick="rdTapPreview()">tap. <span>›</span></button>':'')+'</div>')}
+function rdChatView(q){return '<div class="rdheader"><button aria-label="Back to inbox" onclick="realDMReset();render();realDMList()">‹</button>'+rdAvatar(q.display_name)+'<div><b>'+esc(rdVibeRead(q.id).nickname||q.display_name)+'<span class="sectiondot">.</span></b><small>@'+esc(q.username||'member')+'</small>'+siFriendPresenceMarkup(q.username)+'</div><button aria-label="Conversation options" onclick="rdOptions()">···</button></div><div class="rdthread" id="rdThread" '+rdVibeAttrs(q.id)+'>'+rdMessages.map(m=>'<div class="rdbubble '+(m.is_mine?'mine':'')+'">'+rdPhotoMessageContent(m)+'<small>'+esc(new Date(m.created_at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}))+'</small></div>').join('')+'</div>'+(q.member_status==='pending'?'<div class="rdcompose"><small>Accept this request to reply.</small><div class="rdactions">'+ahAction('accept.','rdRespond(true)',ahActionIcon('accept'))+ahAction('decline.','rdRespond(false)',ahActionIcon('dismiss'))+'</div></div>':q.recipient_status==='pending'&&rdMessages.length?'<p class="muted">Waiting for your message request to be accepted.</p>':'<div class="rdcompose"><textarea id="rdText" maxlength="5000" placeholder="Tell me everything..." oninput="rdDraft=this.value">'+esc(rdDraft)+'</textarea><div class="rdactions">'+ahAction('photo.','rdPhotoChoose()',ahActionIcon('photo'))+ahAction('emoji.','rdEmoji()',ahActionIcon('smile'))+ahAction('voice.','rdVoiceOpen()',ahActionIcon('mic'))+ahAction('vibing.','rdComingSoon()',ahActionIcon('music'))+ahAction('send.','rdSend()',ahActionIcon('send'))+'</div>'+((q.member_status==='accepted'&&q.recipient_status==='accepted')?'<button class="ahTap" onclick="rdTapPreview()">tap. <span>›</span></button>':'')+'</div>')}
 function rdComingSoon(){alert('This messaging feature is not connected yet.')}
 function rdEmoji(){const t=$('rdText');if(!t)return;const old=$('rdEmojiPanel');if(old){old.remove();return}const p=document.createElement('div');p.id='rdEmojiPanel';p.className='rdemojipanel';p.setAttribute('aria-label','Choose an emoji');for(const e of ['😊','😂','❤️','😍','😭','🥹','😘','🙃','😏','🔥','💀','👀','🤍','🫶','🙌','👏','👍','😅','🤔','😬','😴','😡','🎉','✨','💯','💕','🥰','🤣','😎','🤭','😩','💋']){const b=document.createElement('button');b.type='button';b.textContent=e;b.onclick=()=>{const a=t.selectionStart,z=t.selectionEnd;if(t.value.length-(z-a)+e.length>5000)return;t.setRangeText(e,a,z,'end');rdDraft=t.value;p.remove();t.focus()};p.append(b)}t.parentElement.append(p)}
 function rdOptions(){const old=$('rdOptionsDialog');if(old){old.remove();return}const d=document.createElement('div');d.id='rdOptionsDialog';d.className='rdoptionsinline';const v=document.createElement('button');v.textContent='just our vibe.';v.onclick=()=>{d.remove();rdVibeOpen()};const close=document.createElement('button');close.textContent='done.';close.onclick=()=>d.remove();d.append(v,close);document.querySelector('.rdheader')?.after(d)}
@@ -2678,10 +2678,12 @@ async function rdPhotoMessages(id){
  catch(e){if(e.code==='PGRST202'||e.code==='42883')return rdRPC('ah_get_messages',{target_conversation:id});throw e}
 }
 function rdPhotoMessageContent(m){
+ if(m.voice_path)return rdVoiceMarkup(m);
  if(!m.photo_path)return '<p>'+esc(m.body)+'</p>';
  return '<button type="button" class="rdPhotoBubble" data-rd-photo="'+esc(m.photo_path)+'" aria-label="Open photo" onclick="rdPhotoView(this)"><img alt="Photo message" hidden><span>photo.</span></button>'+(m.photo_caption?'<p>'+esc(m.photo_caption)+'</p>':'');
 }
 function rdPhotoHydrate(){
+ if(typeof rdVoiceHydrate==='function')rdVoiceHydrate();
  const scope=rdPhotoContext(),thread=$('rdThread');
  if(rdPhotoScope!==scope){rdPhotoScope=scope;rdPhotoUrls.clear()}
  rdPhotoObserver?.disconnect();
@@ -2777,4 +2779,149 @@ dialog.rdPhotoPreview{width:min(340px,calc(100% - 28px))!important;max-height:ca
 dialog.rdPhotoViewer{width:min(100%,480px);max-height:100dvh;background:#050505!important;color:#fff!important;border:0!important;padding:8px}
 .rdPhotoViewer .rdPhotoClose{display:block;margin-left:auto}
 .rdPhotoViewer img{display:block;width:100%;max-height:78dvh;object-fit:contain}
+</style>
+<script id="si-dm-voice-client">
+const rdVoiceUrls=new Map();
+let rdVoiceScope='',rdVoiceObserver=null,rdVoicePlaying=null,rdVoiceCapture=null,rdVoicePlaySeq=0;
+function rdVoiceTime(seconds){const n=Math.max(0,Math.floor(Number(seconds)||0));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')}
+function rdVoiceMarkup(m){
+ const duration=Math.max(1,Math.min(60,Math.ceil(Number(m.voice_duration_ms||0)/1000)));
+ return '<div class="rdVoiceBubble" data-rd-voice="'+esc(m.voice_path)+'" data-duration="'+duration+'"><button type="button" class="rdVoicePlay" aria-label="Play voice message" onclick="rdVoiceToggle(this)">▶</button><progress value="0" max="100" aria-label="Playback progress"></progress><span class="rdVoiceDuration">'+rdVoiceTime(duration)+'</span><span class="rdVoiceStatus" role="status" hidden></span></div>'
+}
+function rdVoicePaint(){
+ document.querySelectorAll('[data-rd-voice]').forEach(el=>{
+  const p=rdVoicePlaying,active=p?.path===el.dataset.rdVoice,a=active?p.audio:null,button=el.querySelector('.rdVoicePlay'),bar=el.querySelector('progress'),duration=Number(el.dataset.duration)||1;
+  const playing=!!a&&!a.paused&&!a.ended;
+  button.textContent=playing?'Ⅱ':'▶';button.setAttribute('aria-label',playing?'Pause voice message':'Play voice message');
+  const total=a&&Number.isFinite(a.duration)&&a.duration>0?a.duration:duration;
+  bar.value=a?Math.min(100,100*(a.currentTime||0)/total):0;
+  el.querySelector('.rdVoiceDuration').textContent=rdVoiceTime(a&&a.currentTime>0&&!a.ended?Math.min(total,Math.floor(a.currentTime)):duration);
+ })
+}
+function rdVoiceStopPlayback(){
+ const p=rdVoicePlaying;rdVoicePlaying=null;if(p){p.audio.pause();p.audio.removeAttribute('src');p.audio.load()}rdVoicePaint()
+}
+function rdVoicePrepare(path,scope){
+ if(scope!==rdVoiceScope)return Promise.reject(Error('Conversation changed'));
+ let entry=rdVoiceUrls.get(path);
+ if(!entry||entry.expires<Date.now()){
+  entry={expires:Date.now()+240000,url:null};rdVoiceUrls.set(path,entry);
+  entry.promise=ahClient.storage.from('si-dm-voice').createSignedUrl(path,300).then(({data,error})=>{if(error||!data?.signedUrl)throw error||Error('Voice unavailable');entry.url=data.signedUrl;return entry.url}).catch(e=>{if(rdVoiceUrls.get(path)===entry)rdVoiceUrls.delete(path);throw e})
+ }
+ return entry.promise
+}
+function rdVoiceHydrate(){
+ const scope=rdPhotoContext(),thread=$('rdThread');
+ if(scope!==rdVoiceScope){rdVoicePlaySeq++;rdVoiceCapture?.abort();rdVoiceStopPlayback();rdVoiceUrls.clear();rdVoiceScope=scope}
+ rdVoiceObserver?.disconnect();if(!scope||!thread)return;
+ const rows=thread.querySelectorAll('[data-rd-voice]');
+ if(rdVoicePlaying&&!Array.from(rows).some(e=>e.dataset.rdVoice===rdVoicePlaying.path))rdVoiceStopPlayback();
+ const prep=el=>rdVoicePrepare(el.dataset.rdVoice,scope).catch(()=>{});
+ if(typeof IntersectionObserver==='function'){
+  const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){observer.unobserve(e.target);prep(e.target)}}),{root:thread,rootMargin:'160px'});rdVoiceObserver=observer;rows.forEach(el=>observer.observe(el))
+ }else rows.forEach(prep);
+ rdVoicePaint()
+}
+function rdVoiceToggle(button){
+ const el=button.closest('[data-rd-voice]'),path=el?.dataset.rdVoice,scope=rdPhotoContext();if(!path||!scope||scope!==rdVoiceScope)return;
+ const request=++rdVoicePlaySeq,status=el.querySelector('.rdVoiceStatus');
+ const notice=msg=>{if(el.isConnected){status.textContent=msg;status.hidden=!msg}};
+ if(rdVoicePlaying?.path===path){
+  const a=rdVoicePlaying.audio;
+  if(!a.paused){a.pause();return}
+  if(a.ended){try{a.currentTime=0}catch{}}
+  a.play().then(()=>notice('')).catch(()=>notice('tap to play again.'));return
+ }
+ rdVoiceStopPlayback();
+ const play=url=>{
+  if(request!==rdVoicePlaySeq||scope!==rdPhotoContext()||!el.isConnected)return;
+  rdVoiceStopPlayback();const audio=new Audio(url);audio.preload='metadata';const item={path,audio};rdVoicePlaying=item;
+  for(const event of ['timeupdate','play','pause','ended','loadedmetadata'])audio.addEventListener(event,()=>{if(rdVoicePlaying===item)rdVoicePaint()});
+  audio.addEventListener('error',()=>{if(rdVoicePlaying!==item)return;rdVoiceUrls.delete(path);rdVoiceStopPlayback();notice('voice message unavailable.')});
+  audio.play().then(()=>notice('')).catch(()=>notice('tap to play again.'));
+ };
+ const entry=rdVoiceUrls.get(path);if(entry?.url&&entry.expires>Date.now()){play(entry.url);return}
+ button.disabled=true;notice('loading…');rdVoicePrepare(path,scope).then(play).catch(()=>notice('unable to load. try again.')).finally(()=>{button.disabled=false})
+}
+function rdVoiceOpen(){
+ const scope=rdPhotoContext();if(!scope||rdBusy||rdVoiceCapture)return;
+ if(rdChat.member_status!=='accepted'||rdChat.recipient_status!=='accepted'){alert('You can send voice messages once the conversation has been accepted.');return}
+ if(!navigator.mediaDevices?.getUserMedia||typeof MediaRecorder!=='function'){alert('Voice recording isn’t available in this browser.');return}
+ rdVoiceStopPlayback();
+ const formats=['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus','audio/ogg'];
+ const mime=formats.find(x=>typeof MediaRecorder.isTypeSupported==='function'&&MediaRecorder.isTypeSupported(x));
+ if(!mime){alert('This browser doesn’t support voice recording.');return}
+ const uid=ahUser.id,id=rdChat.id,d=document.createElement('dialog');d.id='rdVoiceDialog';d.className='rdVoiceDialog';d.setAttribute('aria-labelledby','rdVoiceTitle');
+ d.innerHTML='<div class="rdVoiceHead"><h2 id="rdVoiceTitle">voice message<span class="sectiondot">.</span></h2><button type="button" class="rdVoiceClose" aria-label="Discard voice message">×</button></div><div class="rdVoiceRecord"><i aria-hidden="true"></i><strong id="rdVoiceTimer">0:00</strong><span id="rdVoiceHint">allow microphone access.</span></div><audio id="rdVoicePreview" controls hidden></audio><p id="rdVoiceError" role="status" hidden></p><div class="rdVoiceActions"><button type="button" id="rdVoiceDiscard">discard.</button><button type="button" id="rdVoiceStop" disabled>stop.</button><button type="button" id="rdVoiceSend" hidden>send.</button></div>';
+ const timer=d.querySelector('#rdVoiceTimer'),hint=d.querySelector('#rdVoiceHint'),preview=d.querySelector('#rdVoicePreview'),stop=d.querySelector('#rdVoiceStop'),send=d.querySelector('#rdVoiceSend'),err=d.querySelector('#rdVoiceError'),close=d.querySelector('.rdVoiceClose'),discard=d.querySelector('#rdVoiceDiscard');
+ let stream=null,rec=null,started=0,duration=0,tick=null,limit=null,chunks=[],blob=null,url='',cancelled=false,busy=false,uploaded=false,sent=false,path='';
+ const report=msg=>{err.hidden=false;err.textContent=msg};
+ const release=()=>{clearInterval(tick);clearTimeout(limit);stream?.getTracks().forEach(t=>t.stop());stream=null};
+ const safe=()=>!cancelled&&d.open&&scope===rdPhotoContext();
+ const cleanup=()=>{if(uploaded&&!sent&&ahUser?.id===uid&&path)ahClient.storage.from('si-dm-voice').remove([path]).catch(()=>{})};
+ const abort=()=>{cancelled=true;try{if(rec?.state==='recording')rec.stop()}catch{}release();preview.pause();if(d.open)d.close()};
+ const capture={abort,stop:()=>{if(!rec)abort();else finish()}};rdVoiceCapture=capture;
+ function finish(){
+  if(rec?.state!=='recording')return;
+  duration=Math.max(1,Math.min(60000,Math.round(performance.now()-started)));clearInterval(tick);clearTimeout(limit);stop.disabled=true;hint.textContent='preparing recording…';
+  try{rec.stop()}catch{release();report('Couldn’t finish recording.')}
+ }
+ close.onclick=discard.onclick=()=>{if(!busy)abort()};stop.onclick=finish;
+ d.addEventListener('cancel',e=>{e.preventDefault();if(!busy)abort()});
+ d.addEventListener('close',()=>{cancelled=true;release();preview.pause();if(url)URL.revokeObjectURL(url);if(rdVoiceCapture===capture)rdVoiceCapture=null;if(!busy)cleanup();d.remove()},{once:true});
+ document.body.append(d);d.showModal();
+ send.onclick=async()=>{
+  if(!safe()||busy||rdBusy||!blob)return;
+  busy=true;rdBusy=true;send.disabled=true;close.disabled=true;discard.disabled=true;err.hidden=true;send.textContent='sending…';preview.pause();
+  try{
+   if(!uploaded){const up=await ahClient.storage.from('si-dm-voice').upload(path,blob,{contentType:blob.type,upsert:false});if(up.error)throw up.error;uploaded=true}
+   if(!safe())throw Error('Conversation changed');
+   await rdRPC('si_send_dm_voice',{target_conversation:id,voice_path:path,voice_duration_ms:duration});sent=true;
+   if(safe()){d.close();await rdLoad();await realDMList()}
+  }catch(e){if(safe())report(e.code==='PGRST202'||e.code==='42883'?'Voice messaging is not connected yet.':'Couldn’t send the recording. Try again.')}
+  finally{busy=false;if(scope===rdPhotoContext())rdBusy=false;if(!d.open)cleanup();else{send.textContent='send.';send.disabled=false;close.disabled=false;discard.disabled=false}}
+ };
+ (async()=>{
+  try{
+   const acquired=await navigator.mediaDevices.getUserMedia({audio:true,video:false});
+   if(!safe()||document.hidden){acquired.getTracks().forEach(t=>t.stop());if(safe())abort();return}stream=acquired;
+   rec=new MediaRecorder(stream,{mimeType:mime,audioBitsPerSecond:64000});
+   rec.ondataavailable=e=>{if(e.data?.size)chunks.push(e.data)};
+   rec.onerror=()=>{release();if(safe()){stop.disabled=true;hint.textContent='recording stopped.';report('Couldn’t record audio. Discard and try again.')}};
+   rec.onstop=()=>{
+    release();if(!safe())return;
+    if(!duration)duration=Math.max(1,Math.min(60000,Math.round(performance.now()-started)));
+    const type=(rec.mimeType||chunks[0]?.type||mime).split(';')[0].toLowerCase();
+    const ext={'audio/mp4':'m4a','audio/webm':'webm','audio/ogg':'ogg'}[type];
+    blob=new Blob(chunks,{type});chunks=[];
+    if(!ext||!blob.size||blob.size>5242880){report('Recording is unavailable or too large.');hint.textContent='recording stopped.';return}
+    path=uid+'/'+id+'/'+crypto.randomUUID()+'.'+ext;url=URL.createObjectURL(blob);preview.src=url;preview.hidden=false;stop.hidden=true;send.hidden=false;hint.textContent='ready to preview.';timer.textContent=rdVoiceTime(Math.ceil(duration/1000));d.querySelector('.rdVoiceRecord i').hidden=true
+   };
+   started=performance.now();rec.start();stop.disabled=false;hint.textContent='recording…';
+   tick=setInterval(()=>{if(!safe()){abort();return}timer.textContent=rdVoiceTime(Math.min(60,(performance.now()-started)/1000))},200);
+   limit=setTimeout(finish,60000);
+  }catch(e){release();if(safe()){hint.textContent='microphone unavailable.';report(e.name==='NotAllowedError'?'Microphone access was denied. Allow it in Safari settings and try again.':'Couldn’t start recording. Try again.');stop.disabled=true}}
+ })()
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){rdVoiceCapture?.stop();rdVoicePlaying?.audio.pause()}});
+window.addEventListener('pagehide',()=>{rdVoiceCapture?.abort();rdVoiceStopPlayback()});
+</script>
+<style id="si-dm-voice-styles">
+#rdThread .rdVoiceBubble{display:flex;align-items:center;gap:9px;position:relative;width:min(210px,64vw);padding:4px 9px 4px 3px;border-radius:12px;background:var(--ah-lt-surface,#19171b)!important;color:var(--ah-lt-ink,#eee)}
+#rdThread .rdVoicePlay{display:grid!important;place-items:center;min-width:44px;min-height:44px;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;color:var(--ah-lt-ink,#eee)!important;font-size:16px}
+#rdThread .rdVoiceBubble progress{flex:1;width:0;height:4px;accent-color:var(--ah-user-accent,#b77d99)}
+#rdThread .rdVoiceDuration{font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#rdThread .rdVoiceStatus{position:absolute;top:100%;left:0;background:var(--ah-lt-bg,#080808);font-size:10px;z-index:1}
+dialog.rdVoiceDialog{width:min(310px,calc(100% - 36px))!important;max-height:calc(100dvh - 30px);overflow:auto;background:var(--ah-lt-surface,#171417)!important;color:var(--ah-lt-ink,#eee)!important;border:1px solid var(--ah-lt-line,#333);border-radius:16px;padding:14px 16px!important}
+.rdVoiceHead{display:flex;align-items:center;justify-content:space-between;gap:8px}.rdVoiceHead h2{font:700 20px/1.2 Outfit,sans-serif;margin:0}
+.rdVoiceDialog button{background:none!important;border:0!important;box-shadow:none!important;min-height:44px;padding:4px 8px!important}
+.rdVoiceClose{font-size:25px;min-width:44px}
+.rdVoiceRecord{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 0}
+.rdVoiceRecord i{background:#e06c75;width:10px;height:10px;border-radius:50%}
+.rdVoiceRecord strong{font-size:32px;font-variant-numeric:tabular-nums;line-height:1.1}
+.rdVoiceRecord span,.rdVoiceDialog #rdVoiceError{font-size:12px;color:var(--ah-lt-muted,#aaa)}
+.rdVoiceDialog audio{width:100%;height:40px}
+.rdVoiceActions{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.rdVoiceActions #rdVoiceStop,.rdVoiceActions #rdVoiceSend{color:var(--ah-user-accent,#b77d99)!important;font-weight:700}
+.rdVoiceDialog [hidden]{display:none!important}
 </style>
