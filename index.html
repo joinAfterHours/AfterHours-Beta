@@ -1044,29 +1044,38 @@ function siPresenceRefresh(){
 setInterval(siPresenceRefresh,30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)siPresenceRefresh()});
 function ahInboxPresence(){
- const p=ahInboxPresenceRead(),choices=['Online','Away','Do not disturb','Custom',...(p.status==='Invisible'?['Invisible']:[])],showMessage=['Custom','Away'].includes(p.status);
- return '<div class="siPresenceRow"><span class="ahStatusDot" style="background:'+siPresenceColors[p.status]+'"></span><label class="siPresenceSelect"><select id="siInboxStatus" aria-label="My status" onchange="ahInboxPresenceChange(this.value)">'+choices.map(x=>'<option value="'+esc(x)+'" '+(x===p.status?'selected':'')+'>'+siPresenceLabels[x]+'</option>').join('')+'</select><span aria-hidden="true">⌄</span></label>'+(showMessage?'<button class="siPresenceMessage" type="button" aria-label="Edit status message" onclick="ahInboxPresenceOpen()">'+esc(p.away||'set status message.')+'</button>':'')+'</div>'
-}
-async function ahInboxPresenceChange(status){
- if(!ahUser?.id||siPresenceSaving||!Object.prototype.hasOwnProperty.call(siPresenceLabels,status))return;
- if(status==='Custom'){ahInboxPresenceOpen('Custom');return}
- const uid=ahUser.id,select=$('siInboxStatus');if(select)select.disabled=true;siPresenceSaving=true;
- try{await siPresenceSync({...ahInboxPresenceRead(),status})}
- catch{if(uid===ahUser?.id)alert('Unable to save your status. Please try again.')}
- finally{siPresenceSaving=false;if(uid===ahUser?.id){if(select)select.disabled=false;siPresencePaint(true)}}
+ const p=ahInboxPresenceRead(),showMessage=['Custom','Away'].includes(p.status);
+ return '<div class="siPresenceRow"><button type="button" id="siInboxStatus" class="siPresenceTrigger" aria-label="My status: '+esc(siPresenceLabels[p.status])+'" aria-haspopup="dialog" onclick="ahInboxPresenceOpen()"><span class="ahStatusDot" style="background:'+siPresenceColors[p.status]+'"></span><span>'+siPresenceLabels[p.status]+'</span><span class="siPresenceChevron" aria-hidden="true">⌄</span></button>'+(showMessage?'<button class="siPresenceMessage" type="button" aria-label="Edit status message" onclick="ahInboxPresenceOpen(ahInboxPresenceRead().status)">'+esc(p.away||'set status message.')+'</button>':'')+'</div>'
 }
 function ahInboxPresenceOpen(initialStatus){
- if(!ahUser?.id||$('ahInboxPresenceDialog'))return;
- const uid=ahUser.id,p=ahInboxPresenceRead(),d=document.createElement('dialog'),selected=Object.prototype.hasOwnProperty.call(siPresenceLabels,initialStatus)?initialStatus:p.status;
- d.id='ahInboxPresenceDialog';d.className='ahSheet siPresenceDialog';
- d.innerHTML='<h2>my status<span class="sectiondot">.</span></h2><p class="muted">'+(siPresenceConnected?'Your accepted friends can see your status. Invisible hides it.':'Saved on this device only until account sync is available.')+'</p><label>Status<select id="ahInboxStatus">'+Object.keys(siPresenceLabels).map(x=>'<option value="'+esc(x)+'" '+(x===selected?'selected':'')+'>'+siPresenceLabels[x]+'</option>').join('')+'</select></label><label>Status message<textarea id="ahInboxAway" maxlength="160" placeholder="What’s your status?">'+esc(p.away)+'</textarea></label><div class="row" id="ahInboxPresets"></div><button class="primary wide" id="ahInboxPresenceSave">done.</button><button class="wide secondary" id="ahInboxPresenceCancel">cancel.</button><p role="status" id="ahInboxPresenceError"></p>';
+ if(!ahUser?.id||$('ahInboxPresenceDialog')||siPresenceSaving)return;
+ const uid=ahUser.id,p=ahInboxPresenceRead(),d=document.createElement('dialog');
+ d.id='ahInboxPresenceDialog';d.className='siPresenceDialog';d.setAttribute('aria-labelledby','siPresenceTitle');
+ let pending=false,draft=p.away;
+ const header=(title,back=false)=>'<div class="siPresenceHead">'+(back?'<button type="button" class="siPresenceBack" aria-label="Back to status options">‹</button>':'')+'<h2 id="siPresenceTitle">'+title+'<span class="sectiondot">.</span></h2><button type="button" class="siPresenceClose" aria-label="Close status picker" autofocus>×</button></div>';
+ const error='<p id="ahInboxPresenceError" role="status" hidden></p>';
+ function bindHead(){d.querySelector('.siPresenceClose').onclick=()=>{if(!pending)d.close()};const back=d.querySelector('.siPresenceBack');if(back)back.onclick=()=>{draft=d.querySelector('#ahInboxAway').value;menu()}}
+ function report(msg){const el=d.querySelector('#ahInboxPresenceError');if(el){el.hidden=false;el.textContent=msg}}
+ async function saveStatus(status,away){
+  if(pending||uid!==ahUser?.id)return;
+  if(status==='Custom'&&!away.trim()){report('enter a custom status message.');return}
+  pending=true;siPresenceSaving=true;d.querySelectorAll('button').forEach(x=>x.disabled=true);
+  try{const synced=await siPresenceSync({status,away:away.trim()});if(uid!==ahUser?.id){d.close();return}if(!synced){report('saved on this device only. account sync is unavailable.');return}if(d.open)d.close()}
+  catch{report('couldn’t save your status. try again.')}
+  finally{pending=false;siPresenceSaving=false;d.querySelectorAll('button').forEach(x=>x.disabled=false)}
+ }
+ function menu(){
+  d.innerHTML=header('my status')+'<div class="siPresenceOptions">'+Object.keys(siPresenceLabels).map(x=>'<button type="button" class="siPresenceOption" data-status="'+esc(x)+'" aria-pressed="'+(x===p.status)+'"><i style="background:'+siPresenceColors[x]+'" aria-hidden="true"></i><span>'+siPresenceLabels[x]+'</span>'+(x===p.status?'<b aria-hidden="true">✓</b>':'')+'</button>').join('')+'</div>'+error;
+  bindHead();d.querySelectorAll('[data-status]').forEach(btn=>btn.onclick=()=>{const status=btn.dataset.status;if(['Away','Custom'].includes(status))editor(status);else saveStatus(status,draft)})
+ }
+ function editor(status){
+  d.innerHTML=header(status==='Away'?'away message':'custom status',true)+'<label class="siPresenceEditorLabel" for="ahInboxAway">'+(status==='Away'?'message (optional)':'status message')+'</label><textarea id="ahInboxAway" rows="2" maxlength="160" placeholder="what’s your status?">'+esc(draft)+'</textarea><details class="siPresenceSuggestions"><summary>suggestions</summary><div>'+['probably overthinking.','catch me later.','mentally elsewhere.','sleep is calling.'].map(t=>'<button type="button" data-suggestion="'+esc(t)+'">'+esc(t)+'</button>').join('')+'</div></details><button type="button" class="siPresenceDone">done.</button>'+error;
+  bindHead();d.querySelectorAll('[data-suggestion]').forEach(btn=>btn.onclick=()=>{d.querySelector('#ahInboxAway').value=btn.dataset.suggestion});d.querySelector('.siPresenceDone').onclick=()=>saveStatus(status,d.querySelector('#ahInboxAway').value);
+ }
+ d.addEventListener('cancel',e=>{if(pending)e.preventDefault()});
+ d.addEventListener('click',e=>{if(e.target===d&&!pending){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}});
  document.body.append(d);d.addEventListener('close',()=>{d.remove();siPresencePaint(true)},{once:true});
- for(const t of ['probably overthinking.','catch me later.','mentally elsewhere.','sleep is calling.']){const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{d.querySelector('#ahInboxAway').value=t;if(!['Away','Custom'].includes(d.querySelector('#ahInboxStatus').value))d.querySelector('#ahInboxStatus').value='Custom'};d.querySelector('#ahInboxPresets').append(b)}
- d.querySelector('#ahInboxPresenceCancel').onclick=()=>d.close();
- d.querySelector('#ahInboxPresenceSave').onclick=async()=>{if(uid!==ahUser?.id){d.close();return}if(siPresenceSaving)return;
- const status=d.querySelector('#ahInboxStatus').value,away=d.querySelector('#ahInboxAway').value.trim();
- if(status==='Custom'&&!away){d.querySelector('#ahInboxPresenceError').textContent='Enter a custom status message.';return}
- const saveButton=d.querySelector('#ahInboxPresenceSave');saveButton.disabled=true;siPresenceSaving=true;try{await siPresenceSync({status,away});if(d.open)d.close()}catch{d.querySelector('#ahInboxPresenceError').textContent='Unable to save your status. Try again.'}finally{siPresenceSaving=false;saveButton.disabled=false}};
+ if(['Away','Custom'].includes(initialStatus))editor(initialStatus);else menu();
  d.showModal()
 }
 </script><style>.ahTap{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:36px;padding:4px 8px!important;background:transparent!important;border:0!important;color:color-mix(in srgb,var(--accent) var(--ah-lt-accent-weight,100%),#211e1c)!important;font-size:13px;font-weight:600}.ahTap:focus-visible{outline:2px solid var(--accent)}</style><script>
@@ -2611,4 +2620,36 @@ body[data-page="Inbox"].siChatOpen #app .rdChatActive .rdcompose{padding-block:4
 <style id="si-chat-status-header">
 #app .rdChatActive .rdheader .siFriendPresence{margin-top:3px;font-size:11px;line-height:1.25;max-width:100%}
 #app .rdChatActive .rdheader .siFriendPresence i{width:6px;height:6px;box-shadow:none;outline:none}
+</style>
+<style id="si-inbox-scroll-containment">
+html:has(body[data-page="Inbox"]),body[data-page="Inbox"]{overscroll-behavior-y:none!important}
+body[data-page="Inbox"]:not(.siChatOpen) #app{
+ height:calc(100vh - 50px);height:calc(100dvh - 50px);
+ min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:none;
+ padding-top:0!important;box-sizing:border-box;
+}
+body[data-page="Inbox"]:not(.siChatOpen) #app .siInboxRefresh>.dmheading{top:0!important}
+body[data-page="Inbox"].siChatOpen #app .rdChatActive #rdThread{overscroll-behavior-y:none}
+</style>
+<style id="si-status-picker-compact">
+#app .siPresenceRow .siPresenceTrigger{display:inline-flex!important;align-items:center;gap:7px;min-height:36px;padding:0 4px 0 0!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;color:var(--ah-lt-ink,#eee)!important;font:500 13px/1.2 Outfit,system-ui,sans-serif!important;white-space:nowrap}
+#app .siPresenceTrigger .siPresenceChevron{color:var(--ah-lt-muted,#999);margin-left:5px}
+dialog#ahInboxPresenceDialog{position:fixed!important;inset:0!important;margin:auto!important;width:min(315px,calc(100% - 36px))!important;height:fit-content!important;max-height:min(390px,calc(100dvh - 32px))!important;overflow-y:auto;overscroll-behavior:contain;padding:12px 16px 16px!important;background:var(--ah-lt-surface,#171417)!important;color:var(--ah-lt-ink,#eee)!important;border:1px solid var(--ah-lt-line,#333)!important;border-radius:16px!important;box-shadow:0 12px 40px #0004!important}
+dialog#ahInboxPresenceDialog::backdrop{background:#0007}
+#ahInboxPresenceDialog .siPresenceHead{display:flex;align-items:center;gap:5px;border-bottom:1px solid var(--ah-lt-line,#333);padding-bottom:5px;margin-bottom:4px}
+#ahInboxPresenceDialog .siPresenceHead h2{flex:1;font:700 20px/1.2 Outfit,sans-serif;margin:0!important;text-align:left}
+#ahInboxPresenceDialog button{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;margin:0!important;color:inherit!important}
+#ahInboxPresenceDialog .siPresenceHead button{min-width:44px;min-height:44px;padding:0!important;font-size:25px;line-height:1}
+#ahInboxPresenceDialog .siPresenceOption{display:flex!important;align-items:center;gap:11px;width:100%;min-height:44px;padding:6px 4px!important;font-size:14px;text-align:left}
+#ahInboxPresenceDialog .siPresenceOption i{width:8px;height:8px;border:0;border-radius:50%;flex:none}
+#ahInboxPresenceDialog .siPresenceOption span{flex:1}
+#ahInboxPresenceDialog .siPresenceOption b{font-weight:500;color:var(--ah-user-accent,#b77d99)}
+#ahInboxPresenceDialog .siPresenceEditorLabel{font-size:12px;color:var(--ah-lt-muted,#aaa);margin:8px 0 4px}
+#ahInboxPresenceDialog textarea{resize:none;min-height:65px!important;padding:9px!important;margin:0!important;background:var(--ah-lt-bg,#080808)!important;border:1px solid transparent!important;border-radius:9px!important;font-size:16px!important}
+#ahInboxPresenceDialog textarea:focus{outline:1px solid var(--ah-user-accent,#b77d99)!important;outline-offset:0!important}
+#ahInboxPresenceDialog .siPresenceSuggestions{font-size:12px;color:var(--ah-lt-muted,#aaa);margin:7px 0}
+#ahInboxPresenceDialog .siPresenceSuggestions summary{cursor:pointer;padding:6px 0}
+#ahInboxPresenceDialog .siPresenceSuggestions button{display:block;text-align:left;font-size:12px;min-height:32px;padding:5px 0!important}
+#ahInboxPresenceDialog button.siPresenceDone{width:100%;text-align:right;color:var(--ah-user-accent,#b77d99)!important;font-weight:700;min-height:44px;padding:7px 0!important;border-top:1px solid var(--ah-lt-line,#333)!important}
+#ahInboxPresenceError{font-size:12px;color:var(--ah-lt-muted,#aaa);margin:5px 0 0}
 </style>
