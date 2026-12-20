@@ -57,7 +57,14 @@ export async function openProfileStudio({client,userId,initial={},profile={},onA
      input.value=s[key];input.onchange=()=>set(key,type==='range'?Number(input.value):input.value);if(type==='range'||type==='color')input.oninput=input.onchange;
      l.append(input);fields.append(l);
    }
-   if(category==='layouts')for(const p of PRESETS)fields.append(button(p.name,()=>{state.replace({...state.settings,studioStyle:{...defaults,...p}});controls()}));
+   if(category==='layouts'){
+ for(const p of PRESETS)fields.append(button(p.name,()=>{state.replace({...state.settings,studioStyle:{...defaults,...p}});controls()}));
+ const savedBox=node('div');savedBox.append(node('h3','your saved layouts.'));
+ const name=node('input');name.placeholder='name your layout';name.maxLength=80;name.setAttribute('aria-label','layout name');
+ const list=node('div');
+ async function refresh(){try{const rows=await storage.listLayouts();list.replaceChildren();for(const row of rows){if(row.schema_version!==1)continue;const item=node('div');item.append(button(row.name,()=>{state.replace({...state.settings,studioStyle:{...defaults,...row.settings.studioStyle}});controls()}),button('delete',async()=>{if(!confirm('Delete this saved layout?'))return;try{await storage.deleteLayout(row.id);await refresh()}catch(e){status.textContent=e.message}}));list.append(item)}}catch(e){status.textContent=e.message}}
+ savedBox.append(name,button('save this layout',async()=>{try{await storage.saveLayout(name.value,state.settings);name.value='';await refresh();status.textContent='layout saved.'}catch(e){status.textContent=e.message}}),list);fields.append(savedBox);refresh();
+ }
    else if(category==='typography'){for(const [label,key] of [['name font','nameFont'],['heading font','headingFont'],['body font','bodyFont']])field(label,key,'select',fonts);field('text color','ink','color');const details=node('details');details.append(node('summary','the little details.'));fields.append(details);for(const k of ['name','heading','body']){for(const [suffix,min,max] of [['Size',k==='name'?16:12,k==='name'?64:k==='heading'?36:24],['Weight',100,900],['Spacing',-3,8]]){field(k+' '+suffix.toLowerCase(),k+suffix,'range',[min,max]);details.append(fields.lastElementChild)}const l=node('label',k+' shadow');const cb=node('input');cb.type='checkbox';cb.checked=!!s[k+'Shadow'];cb.onchange=()=>set(k+'Shadow',cb.checked);l.append(cb);details.append(l)}fields.append(node('p','Font availability is pending asset and license verification.'))}
    else if(category==='backgrounds'){field('outer background','outer','color');field('section background','panel','color');field('background type','backgroundMode','select',['solid','gradient','checker','dots']);field('second color','backgroundSecond','color');field('gradient angle','backgroundAngle','range',[0,360])}
    else if(category==='profile photo'){field('shape','photoShape','select',['circle','rounded','square','oval','arch']);field('size','photoSize','range',[64,180]);field('frame','photoFrame','select',['none','solid','double','dotted','dashed']);field('frame color','photoFrameColor','color');field('frame thickness','photoFrameWidth','range',[0,8]);field('zoom','photoZoom','range',[100,180]);field('position','photoPosition','select',['center','top','bottom','left','right']);field('rotation','photoRotation','range',[-15,15])}
@@ -91,7 +98,7 @@ export async function openProfileStudio({client,userId,initial={},profile={},onA
  }
  top.append(node('h2','make it yours.'),button('close',()=>close()));
  for(const c of categories)tabs.append(button(c,()=>{category=c;if(drawer.dataset.size==='collapsed')drawer.dataset.size='half';controls()}));
- actions.append(button('undo',()=>{state.undo();controls()}),button('redo',()=>{state.redo();controls()}),button('discard',()=>close(true)),button('save draft',async()=>{try{await state.flush();status.textContent='draft saved.'}catch(e){status.textContent=e.message}}));
+ actions.append(button('reset styling',()=>{if(confirm('Reset studio styling? Your existing profile content will not be deleted.')){state.replace({...state.settings,studioStyle:{...defaults}});controls()}}),button('undo',()=>{state.undo();controls()}),button('redo',()=>{state.redo();controls()}),button('discard',()=>close(true)),button('save draft',async()=>{try{await state.flush();status.textContent='draft saved.'}catch(e){status.textContent=e.message}}));
  d.addEventListener('cancel',e=>{e.preventDefault();close()});
  drawer.append(grip,tabs,fields,status,actions);body.append(preview,drawer);d.append(top,body);document.body.append(d);paint();controls();d.showModal();
 }
