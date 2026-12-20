@@ -23,6 +23,13 @@ Deno.serve(async req => {
       const {data:row,error}=await db.from("ah_local_media").select("storage_path").eq("id",attachment).eq("member_id",user.id).is("post_id",null).eq("status","pending").maybeSingle();
       if(error)return reply(503,{error:"retrieval unavailable"});
       if(!row)return reply(404,{error:"attachment not found"});
+      if(new URL(req.url).searchParams.get("action")==="discard"){
+        const {error:removeError}=await db.storage.from("ah-local-media").remove([row.storage_path]);
+        if(removeError)return reply(503,{error:"discard unavailable"});
+        const {error:updateError}=await db.from("ah_local_media").update({status:"removed"}).eq("id",attachment).eq("member_id",user.id).is("post_id",null).eq("status","pending");
+        if(updateError)return reply(503,{error:"discard registration failed; retry"});
+        return reply(200,{discarded:true});
+      }
       const {data:file,error:downloadError}=await db.storage.from("ah-local-media").download(row.storage_path);
       if(downloadError||!file)return reply(503,{error:"retrieval unavailable"});
       const bytes=new Uint8Array(await file.arrayBuffer());
