@@ -904,8 +904,8 @@ function rdTapPreview(){const q=rdChat,uid=ahUser?.id;if(!uid||!q||q.member_stat
 #rdThread[data-vibe-bg="glow"]{background:radial-gradient(ellipse at 50% 25%,color-mix(in srgb,var(--vibe-color) 13%,transparent),transparent 70%)}
 #rdThread[data-vibe-bg="stars"]{background-image:radial-gradient(var(--ah-lt-alphaSoft,#ffffff25) 1px,transparent 1px);background-size:29px 29px}
 #rdThread[data-vibe-bg="grid"]{background-image:linear-gradient(var(--ah-lt-alphaSoft,#ffffff09) 1px,transparent 1px),linear-gradient(90deg,var(--ah-lt-alphaSoft,#ffffff09) 1px,transparent 1px);background-size:24px 24px}
-#rdThread .rdbubble.mine{background:color-mix(in srgb,var(--vibe-color) 24%,var(--ah-lt-surface,#171517))!important;border-color:var(--vibe-color)!important}
-#rdThread[data-vibe-bubble="round"] .rdbubble{border-radius:22px!important}#rdThread[data-vibe-bubble="classic"] .rdbubble{border-radius:7px!important}
+#rdThread .rdbubble.mine p{background:color-mix(in srgb,var(--vibe-color) 24%,var(--ah-lt-surface,#171517))!important;border-color:var(--vibe-color)!important}
+#rdThread[data-vibe-bubble="round"] .rdbubble p{border-radius:22px!important}#rdThread[data-vibe-bubble="classic"] .rdbubble p{border-radius:7px!important}
 #rdVibeDialog label{margin:12px 0}#rdVibeDialog input[type=color]{height:44px;padding:4px}
 </style><script>
 function rdVibeRead(id){const base={color:'#e98269',bg:'plain',bubble:'soft',nickname:''};try{const v=JSON.parse(localStorage.getItem('ah-vibe:'+ahUser.id+':'+id))||{};return {color:/^#[0-9a-f]{6}$/i.test(v.color)?v.color:base.color,bg:['plain','glow','stars','grid'].includes(v.bg)?v.bg:base.bg,bubble:['soft','round','classic'].includes(v.bubble)?v.bubble:base.bubble,nickname:typeof v.nickname==='string'?v.nickname.slice(0,40):''}}catch{return base}}
@@ -2318,4 +2318,10 @@ body[data-page="Welcome"]:has(.siAuthApproved) #app{padding:0!important}
 .siRulesApproved .siAuthSubmit{margin-top:14px!important}
 .siRulesApproved .siAuthSubmit:disabled{background:#45433f!important;color:#999!important;opacity:1!important}
 .siRuleFooter{text-align:center;color:#888;font-size:11px;margin-top:32px}
-</style><style id="si-legacy-brand-cleanup">.siLegacyLogo{width:48px;height:48px;margin:12px auto 20px}.siLegacyLogo svg{display:block;width:100%;height:100%}</style>
+</style><style id="si-legacy-brand-cleanup">.siLegacyLogo{width:48px;height:48px;margin:12px auto 20px}.siLegacyLogo svg{display:block;width:100%;height:100%}</style><style id="si-walkthrough-fixes">
+.siAuthApproved .siAuthField input:focus,.siAuthApproved .siAuthField input:focus-visible,.ahCircleSearch input:focus,.ahCircleSearch input:focus-visible{outline:none!important;box-shadow:none!important;border:0!important}
+.siAuthApproved .siAuthField:focus-within{outline:none!important;border-color:#a78268!important}
+.ahCircleSearch:focus-within{outline:none!important;box-shadow:none!important;border-color:var(--accent)!important}
+#rdThread .rdbubble,#rdThread .rdbubble.mine{background:transparent!important;border:0!important;box-shadow:none!important}
+.rdChatActive .rdbubble small{background:transparent!important}
+</style>
