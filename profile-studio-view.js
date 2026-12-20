@@ -1,4 +1,5 @@
 import {FONT_CATALOG,TYPOGRAPHY_DEFAULTS} from './profile-studio-fonts.js';
+import {GRAPHICS_CATALOG,normalizeGraphic} from './profile-studio-graphics.js';
 import {PRESETS} from './profile-studio-presets.js';
 import {createStudioState} from './profile-studio-state.js';
 import {createStudioStorage} from './profile-studio-storage.js';
@@ -43,7 +44,7 @@ export async function openProfileStudio({client,userId,initial={},profile={},onA
      section.style.borderRadius=clamp(s.radius,0,36,12)+'px';section.style.boxShadow=({soft:'0 4px 14px #0002',offset:'4px 4px 0 '+hex(s.accent,defaults.accent),glow:'0 0 16px '+hex(s.accent,defaults.accent)+'88'})[s.shadow]||'none';
      if(s.shadow!=='none'){const c=hex(s.shadowColor,defaults.shadowColor)+Math.round(clamp(s.shadowStrength,0,100,20)*2.55).toString(16).padStart(2,'0');section.style.boxShadow=(s.shadow==='glow'?0:clamp(s.shadowX,-20,20,0))+'px '+(s.shadow==='glow'?0:clamp(s.shadowY,-20,20,4))+'px '+(s.shadow==='offset'?0:clamp(s.shadowBlur,0,40,14))+'px '+c;}section.append(h,node('p',content));mock.append(section);
    }
-   preview.append(mock);
+   for(const raw of (Array.isArray(s.graphics)?s.graphics.slice(0,30):[])){try{const g=normalizeGraphic(raw);const style=GRAPHICS_CATALOG.flatMap(c=>c.styles).find(x=>x.id===g.styleId);const placeholder=node('div','◇ '+style.name+' · artwork pending');placeholder.style.cssText='padding:6px;border:1px dashed currentColor;margin:6px 0';placeholder.style.textAlign=g.alignment;placeholder.style.opacity=g.opacity/100;placeholder.style.fontSize=({small:10,medium:12,large:16})[g.size]+'px';const sections=mock.querySelectorAll('section');if(g.placement==='under name')title.after(placeholder);else if(g.placement==='between sections')sections[0]?.after(placeholder);else (sections[Number(g.sectionId)]||sections[0])?.append(placeholder)}catch{}}preview.append(mock);
  }
  function controls(){
    fields.replaceChildren();for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.textContent===category));
@@ -61,7 +62,14 @@ export async function openProfileStudio({client,userId,initial={},profile={},onA
    else if(category==='borders'){field('style','borderStyle','select',['none','solid','dashed','dotted','double']);field('thickness','borderWidth','range',[0,8]);field('roundness','radius','range',[0,36]);field('color','accent','color')}
    else if(category==='shadows'){field('shadow','shadow','select',['none','soft','offset','glow']);field('color','shadowColor','color');field('blur','shadowBlur','range',[0,40]);field('intensity','shadowStrength','range',[0,100]);field('horizontal offset','shadowX','range',[-20,20]);field('vertical offset','shadowY','range',[-20,20])}
    else if(category==='opacity')field('section background opacity','opacity','range',[0,100]);
-   else fields.append(node('p','This category is not connected yet.'));
+   else if(category==='graphics'){
+ const search=node('input');search.type='search';search.placeholder='search graphics';search.setAttribute('aria-label','search graphics');
+ const results=node('div');const group=node('select');group.setAttribute('aria-label','collection');for(const c of GRAPHICS_CATALOG){const o=node('option',c.name);o.value=c.id;group.append(o)}
+ function list(){results.replaceChildren();const q=search.value.toLowerCase();const collection=GRAPHICS_CATALOG.find(c=>c.id===group.value);for(const item of collection.styles.filter(x=>x.name.includes(q)))results.append(button(item.name+' · preview placeholder',()=>{const items=Array.isArray(get().graphics)?get().graphics:[];if(items.length>=30)return;set('graphics',[...items,normalizeGraphic({styleId:item.id})]);controls()}))}
+ search.oninput=list;group.onchange=list;fields.append(node('p','Artwork is pending. These controls preview placement only.'),search,group,results);list();
+ const items=Array.isArray(s.graphics)?s.graphics:[];
+ items.forEach((item,i)=>{const wrap=node('fieldset');wrap.append(node('legend',GRAPHICS_CATALOG.flatMap(c=>c.styles).find(x=>x.id===item.styleId)?.name||'graphic'));for(const [key,opts] of [['placement',['under name','inside section','between sections']],['size',['small','medium','large']],['alignment',['left','center','right']],['sectionId',['0','1','2','3']]]){const label=node('label',key);const select=node('select');for(const v of opts){const o=node('option',v);o.value=v;select.append(o)}select.value=item[key]||opts[0];select.onchange=()=>set('graphics',items.map((g,j)=>j===i?normalizeGraphic({...g,[key]:select.value}):g));label.append(select);wrap.append(label)}wrap.append(button('remove',()=>{set('graphics',items.filter((_,j)=>j!==i));controls()}));fields.append(wrap)})
+ }else fields.append(node('p','This category is not connected yet.'));
  }
  async function close(discard=false){
    if(busy)return;if(discard&&!confirm('Discard your unfinished styling draft?'))return;busy=true;
