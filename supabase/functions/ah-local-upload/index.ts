@@ -17,6 +17,21 @@ Deno.serve(async req => {
     const memberClient=createClient(Deno.env.get("SUPABASE_URL")!,Deno.env.get("SUPABASE_ANON_KEY")!,{global:{headers:{Authorization:"Bearer "+token}},auth:{persistSession:false,autoRefreshToken:false}});
     const {data:admin,error:adminError}=await memberClient.rpc("ah_official_is_admin");
     if(adminError||admin!==true) return reply(403,{error:"admin testing only"});
+    const attachment=new URL(req.url).searchParams.get("attachment");
+    if(attachment!==null){
+      if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(attachment))return reply(400,{error:"invalid attachment"});
+      const {data:row,error}=await db.from("ah_local_media").select("storage_path").eq("id",attachment).eq("member_id",user.id).is("post_id",null).eq("status","pending").maybeSingle();
+      if(error)return reply(503,{error:"retrieval unavailable"});
+      if(!row)return reply(404,{error:"attachment not found"});
+      const {data:file,error:downloadError}=await db.storage.from("ah-local-media").download(row.storage_path);
+      if(downloadError||!file)return reply(503,{error:"retrieval unavailable"});
+      const bytes=new Uint8Array(await file.arrayBuffer());
+      const chunks:string[]=[];const view=new DataView(bytes.buffer);let pos=8,complete=false;
+      if(bytes.length>=8&&[137,80,78,71,13,10,26,10].every((b,i)=>bytes[i]===b)){
+        while(pos+12<=bytes.length){const n=view.getUint32(pos);if(n>bytes.length-pos-12)break;const kind=String.fromCharCode(...bytes.slice(pos+4,pos+8));chunks.push(kind);pos+=12+n;if(kind==="IEND"){complete=pos===bytes.length;break;}}
+      }
+      return new Response(bytes,{status:200,headers:{...headers,"Content-Type":"image/png","X-Content-Type-Options":"nosniff","Access-Control-Expose-Headers":"X-PNG-Chunks, X-PNG-Complete","X-PNG-Chunks":chunks.join(","),"X-PNG-Complete":String(complete)}});
+    }
     const {count,error:countError}=await db.from("ah_local_media").select("id",{count:"exact",head:true}).eq("member_id",user.id).is("post_id",null).neq("status","removed");
     if(countError) return reply(503,{error:"upload unavailable"});
     if((count??0)>=10) return reply(429,{error:"too many unfinished attachments"});
