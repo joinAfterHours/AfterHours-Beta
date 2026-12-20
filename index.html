@@ -1765,7 +1765,7 @@ body:not([data-page="Welcome"]) .feedtabs button.active:after{content:"";positio
 .ahCustomize .editimage input[type=file]::-webkit-file-upload-button{background:var(--ah-lt-surface,#191719);color:color-mix(in srgb,var(--accent) var(--ah-lt-accent-weight,100%),#211e1c);border:1px solid var(--accent);border-radius:8px;padding:10px;font:inherit;margin-right:8px}
 .ahEditSectionTitle{scroll-margin-top:110px}
 </style><script>
-function ahEditScrollSection(){if(page==='Edit Profile')$('app').scrollTop=0}
+function ahEditScrollSection(){if(page==='Edit Profile')window.scrollTo(0,0)}
 </script><script>
 function ahRealFriendIds(d){const rows=(fcRows||[]).filter(x=>x.status==='accepted'),ids=rows.map(fcOther);const order=Array.isArray(d.friendOrder)&&d.friendOrder.every(x=>typeof x==='string'&&/^[0-9a-f-]{36}$/i.test(x))?d.friendOrder:fcSlots().filter(Boolean);return [...new Set(order)].filter(x=>ids.includes(x)).slice(0,4)}
 function ahRealFriendPreview(d){return ahRealFriendIds(d).map(id=>{const x=fcRows.find(x=>fcOther(x)===id);return '<div>'+fcPortrait(fcName(x),id)+'<small>'+esc(fcName(x))+'</small></div>'}).join('')}
@@ -3532,18 +3532,27 @@ body[data-page="My Page"] #app .myprofile .siFlexibleHero.siShapeSquare .myavata
 </style>
 
 <style id="si-profile-scroll-containment">
-/* Keep the logo bar outside the scrolling profile body, matching Home/Inbox. */
-html:has(body:is([data-page="My Page"],[data-page="Edit Profile"])),
-body:is([data-page="My Page"],[data-page="Edit Profile"]){overscroll-behavior-y:none!important}
+/* Profile pages use document scrolling, avoiding nested viewport-height scrollers on iOS.
+   Keep the logo, page title and profile shortcuts sticky in the same scroll coordinate system. */
+html:has(body:is([data-page="My Page"],[data-page="Edit Profile"])){
+ overflow-y:auto!important;overscroll-behavior-y:auto!important;
+}
+body:is([data-page="My Page"],[data-page="Edit Profile"]){
+ height:auto!important;min-height:100vh;overflow-y:visible!important;overscroll-behavior-y:auto!important;
+}
 body:is([data-page="My Page"],[data-page="Edit Profile"]) #app{
- height:calc(100vh - var(--ah-home-header-height,50px));
- height:calc(100dvh - var(--ah-home-header-height,50px));
- box-sizing:border-box;min-height:0;padding-top:0!important;
- overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:none;overflow-anchor:none;
+ height:auto!important;max-height:none!important;min-height:0;
+ overflow:visible!important;box-sizing:border-box;padding-top:0!important;
+ padding-bottom:calc(100px + env(safe-area-inset-bottom))!important;
+}
+body:is([data-page="My Page"],[data-page="Edit Profile"]) > header{
+ position:sticky!important;top:0!important;z-index:8!important;
 }
 body[data-page="My Page"] #app>.mypageheading,
-body[data-page="Edit Profile"] #app .ahCustomize>.siPageHeading{top:0!important;z-index:5!important}
-body[data-page="My Page"] #app .myprofile .myshortcuts{top:50px!important}
+body[data-page="Edit Profile"] #app .ahCustomize>.siPageHeading{
+ position:sticky!important;top:var(--ah-home-header-height,50px)!important;z-index:5!important;
+}
+body[data-page="My Page"] #app .myprofile .myshortcuts{top:calc(var(--ah-home-header-height,50px) + 50px)!important}
 body[data-page="Edit Profile"] #app .ahCustomize>.siPageHeading{height:50px!important;min-height:50px!important;padding:2px 0!important}
-body[data-page="Edit Profile"] #app .ahEditSectionTitle{scroll-margin-top:50px}
+body[data-page="Edit Profile"] #app .ahEditSectionTitle{scroll-margin-top:calc(var(--ah-home-header-height,50px) + 50px)}
 </style>
