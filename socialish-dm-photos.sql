@@ -71,6 +71,23 @@ drop policy if exists si_dm_photo_cleanup on storage.objects;
 create policy si_dm_photo_cleanup on storage.objects for delete to authenticated
 using (bucket_id='si-dm-photos' and public.si_dm_photo_delete_allowed(name));
 
+-- Restrictive guards also protect this bucket if a broader old storage policy exists.
+drop policy if exists si_dm_photo_guard_read on storage.objects;
+create policy si_dm_photo_guard_read on storage.objects as restrictive for select to authenticated
+using (bucket_id <> 'si-dm-photos' or public.si_dm_photo_read_allowed(name));
+drop policy if exists si_dm_photo_guard_insert on storage.objects;
+create policy si_dm_photo_guard_insert on storage.objects as restrictive for insert to authenticated
+with check (bucket_id <> 'si-dm-photos' or public.si_dm_photo_upload_allowed(name));
+drop policy if exists si_dm_photo_guard_delete on storage.objects;
+create policy si_dm_photo_guard_delete on storage.objects as restrictive for delete to authenticated
+using (bucket_id <> 'si-dm-photos' or public.si_dm_photo_delete_allowed(name));
+drop policy if exists si_dm_photo_guard_update on storage.objects;
+create policy si_dm_photo_guard_update on storage.objects as restrictive for update to authenticated
+using (bucket_id <> 'si-dm-photos') with check (bucket_id <> 'si-dm-photos');
+drop policy if exists si_dm_photo_guard_anon on storage.objects;
+create policy si_dm_photo_guard_anon on storage.objects as restrictive for all to anon
+using (bucket_id <> 'si-dm-photos') with check (bucket_id <> 'si-dm-photos');
+
 -- Reuse the existing send RPC, including its message privacy rules and rate limit.
 -- A text fallback in the inbox is deliberate so old clients see "photo.".
 create or replace function public.si_send_dm_photo(target_conversation uuid, photo_path text, photo_caption text default '')
