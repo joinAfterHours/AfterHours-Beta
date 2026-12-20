@@ -1,0 +1,35 @@
+/* Scoped to the new studio; does not alter site navigation or existing editor. */
+.siStudioShell{--studio-bg:#f1ede5;--studio-ink:#282828;--studio-line:#d8d0c4;position:fixed;inset:0;z-index:1000;width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;background:var(--studio-bg);color:var(--studio-ink);font:14px Urbanist,system-ui,sans-serif;overflow:hidden}
+.siStudioShell[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+.siStudioShell::backdrop{background:#0008}
+.siStudioTop{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;border-bottom:1px solid var(--studio-line)}
+.siStudioTop h2{font-size:20px;margin:0;letter-spacing:-.6px}
+.siStudioShell button{font:inherit;color:inherit;background:transparent;border:1px solid var(--studio-line);border-radius:9px;min-height:44px;padding:8px 12px;box-shadow:none}
+.siStudioShell button[aria-pressed=true]{background:#282828;color:#fff}
+.siStudioBody{position:relative;min-height:0;display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr)}
+.siStudioPreview{grid-column:2;grid-row:1;min-height:0;overflow:auto;padding:24px;overscroll-behavior:contain}
+.siStudioDrawer{grid-column:1;grid-row:1;min-height:0;display:flex;flex-direction:column;border-right:1px solid var(--studio-line);background:var(--studio-bg)}
+.siStudioTabs{display:flex;gap:6px;overflow-x:auto;padding:10px;flex:none}
+.siStudioFields{overflow:auto;min-height:0;padding:12px 16px;overscroll-behavior:contain;flex:1}
+.siStudioFields label{display:grid;gap:6px;margin:12px 0}
+.siStudioFields input,.siStudioFields select{font-size:16px;color:inherit;background:#fff;border:1px solid var(--studio-line);border-radius:8px;padding:8px}
+.siStudioFields input[type=color]{width:52px;height:44px;padding:3px}
+.siStudioFields input[type=range]{width:100%}
+.siStudioActions{display:flex;gap:6px;flex-wrap:wrap;padding:10px 16px max(10px,env(safe-area-inset-bottom));border-top:1px solid var(--studio-line)}
+.siStudioGrip{display:none}
+.siStudioStatus{font-size:12px;min-height:18px;margin:0;padding:0 16px;color:#655b50}
+.siStudioMock{max-width:720px;margin:auto;padding:16px;overflow-wrap:anywhere}
+.siStudioMock section{padding:14px;margin:12px 0}
+@media(max-width:700px){
+ .siStudioBody{display:block}
+ .siStudioPreview{height:100%;padding:12px 12px 110px}
+ .siStudioDrawer{position:absolute;inset:auto 0 0;height:min(48%,420px);border:1px solid var(--studio-line);border-radius:18px 18px 0 0;box-shadow:0 -6px 24px #0002;overflow:hidden}
+ .siStudioDrawer[data-size=collapsed]{height:76px}
+ .siStudioDrawer[data-size=expanded]{height:92%}
+ .siStudioDrawer[data-size=collapsed] :is(.siStudioFields,.siStudioActions,.siStudioStatus){display:none}
+ .siStudioGrip{display:flex;justify-content:center;gap:8px;padding:4px;flex:none}
+ .siStudioGrip button{min-height:30px;padding:3px 10px;font-size:12px}
+ .siStudioDrawer[data-size=collapsed] .siStudioTabs{padding:0 8px 4px}
+}
+
+.siStudioSectionGrid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.siStudioSectionGrid section{margin:0;min-width:0}.siStudioSectionGrid[data-columns="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}.siStudioFields fieldset{min-width:0;margin:12px 0;padding:10px;border:1px solid var(--studio-line);border-radius:10px}.siStudioFields summary{cursor:pointer;padding:12px 0}.siStudioFields button{margin:3px}.siStudioActions{max-height:35%;overflow:auto;flex:none}.siStudioFields input:not([type=checkbox]){max-width:100%;min-width:0}.siStudioMusicMock progress{max-width:100%}@media(max-width:480px){.siStudioSectionGrid[data-columns="2"]{grid-template-columns:minmax(0,1fr)}}
