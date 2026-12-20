@@ -436,7 +436,7 @@ function realDMView(){
  const hasRows=dmTab==='Ask Me'?nfInboxRows.length:subset.length;
  return '<section class="ahInbox rdInbox siInboxRefresh"><div class="dmheading"><div><h1 class="inboxheading dmEditorial">the inbox<span>.</span></h1></div><button type="button" class="siInboxNew" aria-label="New message" onclick="rdSearchOpen()">'+ahActionIcon('edit')+'</button></div>'+ahInboxPresence()+'<div class="dmsearchwrap">'+ahMemberSearchIcon()+'<input class="dmsearch" type="search" placeholder="'+(dmTab==='Ask Me'?'Search answers':'Search conversations')+'" aria-label="'+(dmTab==='Ask Me'?'Search answers':'Search conversations')+'" value="'+esc(dmSearch)+'" oninput="rdApplyInboxSearch(this.value)"></div><div class="pills dmtabs" role="group" aria-label="Inbox filters">'+tabs.map(([tab,label,count])=>'<button type="button" aria-pressed="'+(tab===dmTab)+'" class="'+(tab===dmTab?'active':'')+'" onclick="rdInboxSelect(\''+tab+'\')">'+label+(count?' <small class="siInboxCount">'+count+'</small>':'')+'</button>').join('')+'</div>'+(rdError?'<p role="status">'+esc(rdError)+'</p>':'')+'<div class="siInboxList">'+list+'<p class="siInboxEmpty" id="siInboxSearchEmpty" '+(!dmSearch.trim()||match||!hasRows?'hidden':'')+'>no matches.</p></div>'+(dmTab==='All'&&!dmSearch.trim()?'<details class="siInboxLive"><summary>'+glyph.fire+'<span>live discussions.</span><i>⌄</i></summary>'+btn(glyph.fire+' The Afterchat <span>›</span>',"openRoom(2)",'roomentry')+btn(glyph.chat+' Socialish Live <span>›</span>',"openRoom(0)",'roomentry')+'</details>':'')+'</section>'
 }
-function rdChatView(q){const latestOwn=rdMessages.filter(m=>m.is_mine&&!m.is_tap).at(-1)?.id;return '<div class="rdheader"><button aria-label="Back to inbox" onclick="realDMReset();render();realDMList()">‹</button>'+rdAvatar(q.display_name)+'<div><b>'+esc(rdVibeRead(q.id).nickname||q.display_name)+'<span class="sectiondot">.</span></b><small>@'+esc(q.username||'member')+'</small>'+'<span class="siChatPresenceLine">'+siFriendPresenceMarkup(q.username)+'<span id="rdTyping" class="siTyping" role="status" '+(rdActivityTyping(q.id)?'':'hidden')+'>typing…</span></span>'+'</div><button aria-label="Conversation options" onclick="rdOptions()">···</button></div><div class="rdthread" id="rdThread" '+rdVibeAttrs(q.id)+'>'+rdMessages.map(m=>'<div data-rd-message="'+esc(m.id)+'" class="rdbubble '+(m.is_mine?'mine':'')+(m.is_tap?' siTapEvent':'')+'">'+rdActionQuote(m)+rdPhotoMessageContent(m)+rdActionReactions(m)+'<small>'+esc(new Date(m.created_at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}))+(m.edited_at?' · edited.':'')+(m.id===latestOwn&&q.member_status==='accepted'&&q.recipient_status==='accepted'?' <span id="rdReceipt" data-message-id="'+esc(m.id)+'" class="siReceipt">· '+(rdActivitySeen(q.id,m.id)?'seen.':'sent.')+'</span>':'')+rdActionTrigger(m,q)+'</small></div>').join('')+'</div>'+(q.member_status==='pending'?'<div class="rdcompose"><small>Accept this request to reply.</small><div class="rdactions">'+ahAction('accept.','rdRespond(true)',ahActionIcon('accept'))+ahAction('decline.','rdRespond(false)',ahActionIcon('dismiss'))+'</div></div>':q.recipient_status==='pending'&&rdMessages.length?'<p class="muted">Waiting for your message request to be accepted.</p>':'<div class="rdcompose"><div id="rdReplyBar" '+(rdReplyFor(q.id)?'':'hidden')+'>'+rdReplyMarkup(q.id)+'</div><textarea id="rdText" maxlength="5000" placeholder="Tell me everything..." oninput="rdDraft=this.value;rdActivityInput()" onblur="rdActivityStop()">'+esc(rdDraft)+'</textarea><div class="rdactions">'+ahAction('photo.','rdPhotoChoose()',ahActionIcon('photo'))+ahAction('emoji.','rdEmoji()',ahActionIcon('smile'))+ahAction('voice.','rdVoiceOpen()',ahActionIcon('mic'))+ahAction('vibing.','rdMusicOpen()',ahActionIcon('music'))+ahAction('send.','rdSend()',ahActionIcon('send'))+'</div>'+((q.member_status==='accepted'&&q.recipient_status==='accepted')?'<button id="rdTapButton" class="ahTap" onclick="rdTapPreview()">'+rdTapLabel()+' <span>›</span></button><small id="rdTapFeedback" class="siTapFeedback" role="status" hidden></small>':'')+'</div>')}
+function rdChatView(q){const latestOwn=rdMessages.filter(m=>m.is_mine&&!m.is_tap).at(-1)?.id;return '<div class="rdheader"><button aria-label="Back to inbox" onclick="realDMReset();render();realDMList()">‹</button>'+rdAvatar(q.display_name)+'<div><b>'+esc(rdVibeRead(q.id).nickname||q.display_name)+'<span class="sectiondot">.</span></b><small>@'+esc(q.username||'member')+'</small>'+'<span class="siChatPresenceLine">'+siFriendPresenceMarkup(q.username)+'<span id="rdTyping" class="siTyping" role="status" '+(rdActivityTyping(q.id)?'':'hidden')+'>typing…</span></span>'+'</div><button aria-label="Conversation options" onclick="rdOptions()">···</button></div><div class="rdthread" id="rdThread" '+rdVibeAttrs(q.id)+'>'+rdMessages.map(m=>'<div data-rd-message="'+esc(m.id)+'" class="rdbubble '+(m.is_mine?'mine':'')+(m.is_tap?' siTapEvent':'')+'"'+rdActionAttributes(m,q)+'>'+rdActionQuote(m)+rdPhotoMessageContent(m)+rdActionReactions(m)+'<small>'+esc(new Date(m.created_at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}))+(m.edited_at?' · edited.':'')+(m.id===latestOwn&&q.member_status==='accepted'&&q.recipient_status==='accepted'?' <span id="rdReceipt" data-message-id="'+esc(m.id)+'" class="siReceipt">· '+(rdActivitySeen(q.id,m.id)?'seen.':'sent.')+'</span>':'')+'</small></div>').join('')+'</div>'+(q.member_status==='pending'?'<div class="rdcompose"><small>Accept this request to reply.</small><div class="rdactions">'+ahAction('accept.','rdRespond(true)',ahActionIcon('accept'))+ahAction('decline.','rdRespond(false)',ahActionIcon('dismiss'))+'</div></div>':q.recipient_status==='pending'&&rdMessages.length?'<p class="muted">Waiting for your message request to be accepted.</p>':'<div class="rdcompose"><div id="rdReplyBar" '+(rdReplyFor(q.id)?'':'hidden')+'>'+rdReplyMarkup(q.id)+'</div><textarea id="rdText" maxlength="5000" placeholder="Tell me everything..." oninput="rdDraft=this.value;rdActivityInput()" onblur="rdActivityStop()">'+esc(rdDraft)+'</textarea><div class="rdactions">'+ahAction('photo.','rdPhotoChoose()',ahActionIcon('photo'))+ahAction('emoji.','rdEmoji()',ahActionIcon('smile'))+ahAction('voice.','rdVoiceOpen()',ahActionIcon('mic'))+ahAction('vibing.','rdMusicOpen()',ahActionIcon('music'))+ahAction('send.','rdSend()',ahActionIcon('send'))+'</div>'+((q.member_status==='accepted'&&q.recipient_status==='accepted')?'<button id="rdTapButton" class="ahTap" onclick="rdTapPreview()">'+rdTapLabel()+' <span>›</span></button><small id="rdTapFeedback" class="siTapFeedback" role="status" hidden></small>':'')+'</div>')}
 function rdComingSoon(){alert('This messaging feature is not connected yet.')}
 function rdEmoji(){const t=$('rdText');if(!t)return;const old=$('rdEmojiPanel');if(old){old.remove();return}const p=document.createElement('div');p.id='rdEmojiPanel';p.className='rdemojipanel';p.setAttribute('aria-label','Choose an emoji');for(const e of ['😊','😂','❤️','😍','😭','🥹','😘','🙃','😏','🔥','💀','👀','🤍','🫶','🙌','👏','👍','😅','🤔','😬','😴','😡','🎉','✨','💯','💕','🥰','🤣','😎','🤭','😩','💋']){const b=document.createElement('button');b.type='button';b.textContent=e;b.onclick=()=>{const a=t.selectionStart,z=t.selectionEnd;if(t.value.length-(z-a)+e.length>5000)return;t.setRangeText(e,a,z,'end');rdDraft=t.value;p.remove();t.focus();rdActivityInput()};p.append(b)}t.parentElement.append(p)}
 function rdOptions(){const old=$('rdOptionsDialog');if(old){old.remove();return}const d=document.createElement('div');d.id='rdOptionsDialog';d.className='rdoptionsinline';const v=document.createElement('button');v.textContent='just our vibe.';v.onclick=()=>{d.remove();rdVibeOpen()};const close=document.createElement('button');close.textContent='done.';close.onclick=()=>d.remove();d.append(v,close);document.querySelector('.rdheader')?.after(d)}
@@ -493,7 +493,7 @@ function rdActionsAllowed(q=rdChat){return !!q&&q.member_status==='accepted'&&q.
 function rdActionText(m){return !m.is_tap&&!m.photo_path&&!m.voice_path&&!m.music_track&&(!m.message_type||m.message_type==='text')}
 function rdActionSummary(m){return m.photo_path?'photo.':m.voice_path?'voice message.':m.music_track?'vibing. · '+m.music_track.title:String(m.body||'').slice(0,180)}
 function rdActionQuote(m){if(!m.reply)return '';return '<div class="siReplyQuote"><b>'+esc(m.reply.name||'original message')+'</b><span>'+esc(m.reply.body||'message unavailable.')+'</span></div>'}
-function rdActionTrigger(m,q){return !m.is_tap&&rdActionsAllowed(q)?' <button type="button" class="siMsgActionTrigger" aria-label="Message actions" data-si-msg-action="'+esc(m.id)+'">···</button>':''}
+function rdActionAttributes(m,q){return !m.is_tap&&rdActionsAllowed(q)?' data-si-actionable="true" tabindex="0" aria-description="Hold or press Enter for message actions"':''}
 function rdActionReactions(m){return Array.isArray(m.reactions)&&m.reactions.length?'<div class="siMsgReactions">'+m.reactions.filter(r=>rdReactionChoices.includes(r.emoji)).map(r=>'<button type="button" class="'+(r.mine?'mine':'')+'" data-si-msg-reaction="'+esc(r.emoji)+'" data-si-msg-target="'+esc(m.id)+'" aria-label="React '+esc(r.emoji)+'" aria-pressed="'+!!r.mine+'">'+esc(r.emoji)+(Number(r.count)>1?' '+Number(r.count):'')+'</button>').join('')+'</div>':''}
 function rdReplyFor(id){return rdReplySelection?.scope===rdActivityKey(id)?rdReplySelection:null}
 function rdReplyMarkup(id){const r=rdReplyFor(id);return r?'<div class="siReplyDraft"><div><b>replying to '+esc(r.name)+'. · text reply</b><span>'+esc(r.summary)+'</span></div><button type="button" onclick="rdReplyClear()" aria-label="Cancel reply">×</button></div>':''}
@@ -505,7 +505,7 @@ function rdActionCancelHold(){if(rdActionHold){clearTimeout(rdActionHold.timer);
 function rdActionMessage(id){return rdActionsAllowed()?rdMessages.find(m=>m.id===id&&!m.is_tap):null}
 function rdActionOpen(id){
  const m=rdActionMessage(id);if(!m||rdBusy||$('siMsgActions'))return;
- const scope=rdActivityKey(),d=document.createElement('dialog');d.id='siMsgActions';d.className='siMessageActionsDialog';d.setAttribute('aria-labelledby','siMsgActionsHeading');
+ const scope=rdActivityKey(),d=document.createElement('dialog');window.getSelection()?.removeAllRanges();d.tabIndex=-1;d.id='siMsgActions';d.className='siMessageActionsDialog';d.setAttribute('aria-labelledby','siMsgActionsHeading');
  const valid=()=>scope===rdActivityKey()&&page==='Inbox'&&d.isConnected;
  const close=()=>{if(d.open)d.close()};
  const title=document.createElement('div');title.className='siMsgMenuHead';
@@ -524,7 +524,7 @@ function rdActionOpen(id){
   if(m.is_mine){options.append(control('delete.',()=>{heading.textContent='delete message.';const p=document.createElement('p');p.textContent='Remove this message from both conversations?';content.replaceChildren(p,control('delete for everyone.',()=>run('delete'),'siMsgDanger'),control('cancel.',main))},'siMsgDanger'))}
   content.append(reactions,options);
  };
- d.append(title,content,status);main();document.body.append(d);d.addEventListener('close',()=>d.remove(),{once:true});d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()}});d.showModal();
+ d.append(title,content,status);main();document.body.append(d);d.addEventListener('close',()=>d.remove(),{once:true});d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()}});d.showModal();d.focus({preventScroll:true});
 }
 async function rdActionApply(id,action,value){
  const q=rdChat,scope=rdActivityKey();if(!rdActionMessage(id)||rdBusy)throw Error('Message unavailable');
@@ -539,17 +539,31 @@ async function rdActionApply(id,action,value){
  }finally{if(scope===rdActivityKey())rdBusy=false}
 }
 document.addEventListener('pointerdown',e=>{
- if(e.button!==0||e.target.closest('[data-si-msg-action],[data-si-msg-reaction],.siTapBack,audio,textarea,input'))return;
- const node=e.target.closest('#rdThread [data-rd-message]');if(!node||!rdActionMessage(node.dataset.rdMessage))return;
- rdActionCancelHold();const hold={id:node.dataset.rdMessage,pointer:e.pointerId,x:e.clientX,y:e.clientY};
- hold.timer=setTimeout(()=>{if(rdActionHold!==hold||!node.isConnected)return;rdActionHold=null;rdActionSuppress={id:hold.id,until:Date.now()+1200};rdActionOpen(hold.id)},550);rdActionHold=hold;
+ if(!e.isPrimary||e.button!==0||e.target.closest('[data-si-msg-reaction],.siTapBack,audio,textarea,input'))return;
+ const node=e.target.closest('#rdThread [data-si-actionable]');if(!node||!rdActionMessage(node.dataset.rdMessage))return;
+ rdActionCancelHold();rdActionHold={id:node.dataset.rdMessage,pointer:e.pointerId,type:e.pointerType,x:e.clientX,y:e.clientY,started:performance.now()};
 },{passive:true});
 document.addEventListener('pointermove',e=>{const h=rdActionHold;if(h&&e.pointerId===h.pointer&&Math.hypot(e.clientX-h.x,e.clientY-h.y)>10)rdActionCancelHold()},{passive:true});
-for(const type of ['pointerup','pointercancel','scroll'])document.addEventListener(type,rdActionCancelHold,{capture:true,passive:true});
-document.addEventListener('contextmenu',e=>{const node=e.target.closest('#rdThread [data-rd-message]');if(node&&rdActionMessage(node.dataset.rdMessage)){e.preventDefault();rdActionCancelHold();rdActionSuppress={id:node.dataset.rdMessage,until:Date.now()+1200};rdActionOpen(node.dataset.rdMessage)}});
+document.addEventListener('pointerup',e=>{
+ const h=rdActionHold;if(!h||e.pointerId!==h.pointer)return;rdActionCancelHold();
+ if((h.context||performance.now()-h.started>=480)&&Math.hypot(e.clientX-h.x,e.clientY-h.y)<=10){
+  rdActionSuppress={id:h.id,until:Date.now()+750};const scope=rdActivityKey();
+  setTimeout(()=>{if(scope===rdActivityKey()&&page==='Inbox')rdActionOpen(h.id)},0)
+ }
+},{capture:true,passive:true});
+for(const type of ['pointercancel','scroll'])document.addEventListener(type,rdActionCancelHold,{capture:true,passive:true});
+document.addEventListener('contextmenu',e=>{
+ const node=e.target.closest('#rdThread [data-si-actionable]');if(!node||!rdActionMessage(node.dataset.rdMessage)||e.target.closest('audio,[data-si-msg-reaction]'))return;
+ e.preventDefault();window.getSelection()?.removeAllRanges();
+ const h=rdActionHold;if(h&&h.id===node.dataset.rdMessage&&h.type==='touch'){h.context=true;return}
+ rdActionCancelHold();rdActionSuppress={id:node.dataset.rdMessage,until:Date.now()+750};rdActionOpen(node.dataset.rdMessage);
+});
+document.addEventListener('keydown',e=>{
+ const node=e.target.closest('#rdThread [data-si-actionable]');if(node!==e.target)return;
+ if(['Enter',' ','ContextMenu'].includes(e.key)||(e.shiftKey&&e.key==='F10')){e.preventDefault();rdActionOpen(node.dataset.rdMessage)}
+});
 document.addEventListener('click',e=>{
  const node=e.target.closest('#rdThread [data-rd-message]');if(node&&rdActionSuppress?.id===node.dataset.rdMessage&&Date.now()<rdActionSuppress.until){e.preventDefault();e.stopImmediatePropagation();rdActionSuppress=null;return}
- const trigger=e.target.closest('[data-si-msg-action]');if(trigger){e.preventDefault();rdActionOpen(trigger.dataset.siMsgAction);return}
  const reaction=e.target.closest('[data-si-msg-reaction]');if(reaction){e.preventDefault();rdActionApply(reaction.dataset.siMsgTarget,'react',reaction.dataset.siMsgReaction).catch(()=>rdActionOpen(reaction.dataset.siMsgTarget))}
 },true);
 let rdPolling=false;
@@ -3252,4 +3266,12 @@ dialog.rdMusicDialog{width:min(340px,calc(100% - 28px))!important;max-height:min
 #rdReplyBar[hidden]{display:none!important}
 .siReplyDraft{display:flex;align-items:center;gap:8px;border-left:2px solid var(--accent);padding:4px 8px;margin:0 0 6px;background:var(--ah-lt-panel,#252127);border-radius:5px}
 .siReplyDraft>div{flex:1;min-width:0}.siReplyDraft button{background:none!important;border:0!important;color:var(--ah-lt-muted,#aaa);font-size:21px;min-height:36px;min-width:36px}
+</style><style>
+#rdThread [data-si-actionable],#rdThread [data-si-actionable] *,.siMessageActionsDialog,.siMessageActionsDialog *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none}
+.siMessageActionsDialog textarea,.siMessageActionsDialog input{-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default}
+#rdThread [data-si-actionable]:focus:not(:focus-visible){outline:none!important}
+#rdThread [data-si-actionable]:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:10px}
+.siMessageActionsDialog .siMsgMenuHead>button{border:0!important;box-shadow:none!important;background:transparent!important;outline:none!important;padding:0!important;min-width:44px!important;width:44px!important;height:44px!important;min-height:44px!important;border-radius:0!important}
+.siMessageActionsDialog .siMsgMenuHead>button:focus-visible{outline:2px solid var(--accent)!important;outline-offset:2px}
+.siMessageActionsDialog:focus{outline:none!important}
 </style>
