@@ -409,14 +409,14 @@ function comingSoon(g,n){return ["The Gift Lab","Group Chat"].includes(g)||(g===
 function experienceView(){if(comingSoon(game,experience))return btn('‹ Explore',"go('Explore')")+'<div class="panel"><h2>Coming Soon</h2></div>';let items=exploreCatalog[game]||[],h='<div class="exheading">'+btn('‹ Explore',"go('Explore')",'exback')+'<h1 class="script ahPageTitle">'+esc(game)+'<span class="sectiondot">.</span></h1></div>';if(!experience){let descriptions={"Truth or Dare":"Choose a question or challenge.","Never Have I Ever":"Reveal what you have and haven't done.","Would You Rather":"Choose between tricky options.","Most Likely To":"Vote for the friend who fits each prompt.","Spin the Chaos":"Spin for a surprise challenge.","Plead the Fifth":"Answer or pass.","The Unsaid":"Start conversations you rarely have.","Same Page?":"Compare answers with your partner.","Red Flag or Reach?":"Debate relationship scenarios.","Be For Real":"Get candid about expectations.","Chemistry Check":"Explore your connection.","Remember When":"Revisit shared memories.","What If We…":"Imagine your future together.","After Dark":"Private intimate conversation prompts.","The Last Text":"Investigate a mysterious message.","The Other Woman":"Unravel conflicting relationship stories.","The Missing Hour":"Reconstruct a missing hour.","The Group Chat":"Find who manipulated the conversation.","The Perfect Alibi":"Compare conflicting alibis.","Making Headlines":"Create a fictional celebrity magazine.","Starring You":"Star in a personalized movie poster.","Unscripted":"Imagine your own fictional reality show.","Another Life":"Explore an alternate version of your life.","Rumor Has It":"Create fictional celebrity satire.","Personalized Magazine":"Create a personalized digital magazine.","Movie Poster":"Turn your story into a digital movie poster.","Memory Book":"Collect photos and memories in a digital keepsake.","Custom Game Deck":"Personalize questions and challenges.","Greeting Card":"Create a personalized digital greeting.","Group Chat Confessions":"Share voluntary confessions with friends.","Who Said That?":"Match submitted quotes to their authors.","Friendship Check":"See how well you know each other."},idx=Object.keys(exploreCatalog).indexOf(game);if(game==='The Gift Lab')items=['Custom Game Deck','Memory Book','Personalized Magazine','Movie Poster','Greeting Card'];let art={0:'dare-room.webp',4:'gift-lab.webp',5:'group-chat.webp'}[idx];let hero=idx===1?artCrop('between-us.webp',1199,1312,0,65,1199,245):idx===2?artCrop('everybody-lies.webp',1000,1500,0,60,1000,305):idx===3?artCrop('main-character.webp',1200,1200,8,8,386,580):'';if(idx===0||idx===3){h+='<div class="newExploreBanner"><img src="'+(idx===0?'dare-preview.png':'main-preview.png')+'" alt="'+esc(game)+'"></div>';} return h+((idx===0||idx===3)?'':hero?'<div class="exart exheroart exheroart'+idx+'">'+hero+'</div>':art?'<div class="exart exart'+idx+'"><img src="'+art+'" alt="'+esc(game)+' artwork"></div>':'<section class="exhero ex'+idx+'"><small>Socialish / EXPLORE</small><h2>'+esc(game)+'</h2></section>')+'<div class="exgrid exgrid'+idx+'">'+items.map((n,i)=>btn((gameArt(idx,i)||'<div class="excover ex'+idx+'"><small>'+(game==='Everybody Lies'?'CASE FILE '+String(i+1).padStart(3,'0'):'Socialish')+'</small><strong>'+esc(n)+'</strong></div>')+'<div class="exbody">'+(gameArt(idx,i)?'<b>'+esc(n)+'</b>':'')+'<p>'+esc(descriptions[n]||'')+'</p><small>'+(comingSoon(game,n)?'Coming Soon':game==='Main Character'?'Create your cover':exploreCards[n]||game==='Everybody Lies'||game==='The Dare Room'||game==='Between Us'?'Play free sample':'Coming Soon')+' ›</small></div>',"openExperience("+JSON.stringify(game).replace(/"/g,'&quot;')+","+JSON.stringify(n).replace(/"/g,'&quot;')+")",comingSoon(game,n)?'exitem mhsoon':'exitem')).join('')+'</div>'}h+=btn('‹ All experiences','experience="";render()')+'<h2>'+esc(experience)+'</h2>'+btn((s.exploreSaved||[]).includes(game+'|'+experience)?'Remove from Collection':'Save to Collection','saveExperience()');let cards=exploreCards[experience];if(game==='The Dare Room'&&dareDecks[experience]){h+=dareView()}else if(game==='Between Us'&&['The Unsaid','Same Page?'].includes(experience)){h+=coupleView()}else if(game==='Main Character'&&experience==='Making Headlines'){h+=mhView();requestAnimationFrame(mhDraw)}else if(game==='Everybody Lies'&&mxData()){h+=mxView()}else if(cards){h+='<div class="hero experienceplay"><small>FREE SAMPLE · '+(experienceRound+1)+' / '+cards.length+'</small><h2>'+esc(cards[experienceRound%cards.length])+'</h2>'+btn('Next card','advanceExperience('+cards.length+')')+btn('Skip','advanceExperience('+cards.length+')')+'</div>'}else if(experience==='The Last Text'){h+=caseView()}else h+='<div class="panel"><p>This experience is in development. Save it to your collection to explore later.</p><small>No purchase or personal photo upload is available yet.</small></div>';return h}
 let mySection='wall';let latestTab='All',latestOpen=-1,latestExpanded=false;const latestRows=[['New Messages',1,'Both','chat','Bree sent a fictional message.'],['New Friend Requests',2,'My Circle','people','Two fictional friend requests.'],['New Comments',2,'My Circle','chat','Two demo comments on your posts.'],['New Reactions',3,'My Circle','heart','Three demo reactions.'],['New Mentions',0,'Both','bell',''],['Afterchat Invitations',1,'Local Tea','fire','A fictional discussion invitation.'],['Local Tea Updates',1,'Local Tea','flag','A demo discussion you follow has an update.']];function readLatest(i){s.latestRead??=[];if(!s.latestRead.includes(i))s.latestRead.push(i);save();render()}let newDM=false,dmRecipients=[],dmAttach=false,dmAsset='',dmDraft='';function toggleRecipient(n,on){dmRecipients=on?[...new Set([...dmRecipients,n])]:dmRecipients.filter(x=>x!==n)}function startDM(){if(!dmRecipients.length)return alert('Choose a recipient.');let n=dmRecipients.join(' + ');s.dmThreads??={};s.dmThreads[n]??=[];newDM=false;dmRecipients=[];save();openDM(n)}function chooseDMAsset(n){dmAsset=n+' (placeholder only)';dmAttach=false;render()}let dmName='Bree',dmTab='All',dmSearch='',dmRequests=false,dmOptions=false,roomId=0;const dmSamples={'Bree':'Hey! Have you checked out Local Tea?','Rae':'We need a game night soon!','Jay':'That conversation was hilarious.','The Group Chat':'Who is bringing snacks?','Lexx':'Hey! Nice to meet you.'};
 var rdOwner=null,rdRows=[],rdChat=null,rdMessages=[],rdDraft='',rdError='',rdBusy=false,rdSeq=0,rdListSeq=0;
-function realDMReset(){rdOptionsClose();rdActionReset();rdActivityStop();rdChat=null;rdMessages=[];rdDraft='';rdError='';rdBusy=false;rdSeq++;if(rdOwner!==ahUser?.id){rdRows=[];rdOwner=ahUser?.id}}
+function realDMReset(){rdChatSearchClose();rdOptionsClose();rdActionReset();rdActivityStop();rdChat=null;rdMessages=[];rdDraft='';rdError='';rdBusy=false;rdSeq++;if(rdOwner!==ahUser?.id){rdRows=[];rdOwner=ahUser?.id}}
 async function rdRPC(name,args={}){const r=await ahClient.rpc(name,args);if(r.error)throw r.error;return r.data}
 async function realDMList(){const uid=ahUser?.id,seq=++rdListSeq;if(!uid)return;siPresenceRefresh();try{let rows;try{rows=await rdRPC('si_get_inbox_rows')}catch(e){if(!['PGRST202','42883'].includes(e.code))throw e;rows=await rdRPC('ah_get_conversations')}if(uid!==ahUser?.id||seq!==rdListSeq)return;rdOwner=uid;rdRows=rows||[];if(rdChat){const fresh=rdRows.find(x=>x.id===rdChat.id);if(fresh)rdChat=fresh}if(page==='Inbox'&&!rdChat)render()}catch(e){if(uid===ahUser?.id&&seq===rdListSeq){rdError='Unable to load conversations.';if(page==='Inbox'&&!rdChat)render()}}}
 function rdAvatar(n){return '<span class="rdavatar">'+esc((n||'M').slice(0,1).toUpperCase())+'</span>'}
 function rdInboxFlags(q){return q.is_pinned||q.is_muted?'<small class="siInboxFlags">'+(q.is_pinned?'pinned.':'')+(q.is_pinned&&q.is_muted?' · ':'')+(q.is_muted?'muted.':'')+'</small>':''}
 function rdRow(q){
  const label=[q.display_name,q.username,q.last_message].join(' '),unread=Number(q.unread_count)>0;
- return '<div class="rdrow'+(unread?' siUnread':'')+'" data-dm="'+esc(label)+'" '+(!label.toLowerCase().includes(dmSearch.toLowerCase())?'hidden':'')+'><button type="button" onclick="rdOpen(\''+q.id+'\')">'+rdAvatar(q.display_name)+'<span class="siInboxPerson"><b>'+esc(q.display_name)+'</b>'+siFriendPresenceMarkup(q.username)+'<small>'+esc(q.last_message||'')+'</small></span><span class="siInboxTime">'+rdInboxFlags(q)+'<small>'+esc(nfHomeTime(q.last_message_at))+'</small>'+(unread?'<i aria-label="'+Number(q.unread_count)+' unread messages"></i>':'')+'</span></button></div>'
+ return '<div class="rdrow'+(unread?' siUnread':'')+'" data-dm="'+esc(label)+'" '+(!label.toLowerCase().includes(dmSearch.toLowerCase())?'hidden':'')+'><button type="button" onclick="rdOpen(\''+q.id+'\')">'+rdAvatar(q.display_name)+'<span class="siInboxPerson"><b>'+esc(q.display_name)+'</b>'+siFriendPresenceMarkup(q.username)+'<small>'+esc(q.last_message||'')+'</small></span><span class="siInboxTime">'+rdInboxFlags(q)+'<small>'+esc(nfHomeTime(q.last_message_at))+'</small>'+(unread?'<small class="siUnreadLabel" aria-label="'+Number(q.unread_count)+' unread messages">'+(Number(q.unread_count)>99?'99+':Number(q.unread_count))+' new.</small>':'')+'</span></button></div>'
 }
 function rdInboxSelect(tab){dmTab=tab;dmSearch='';render()}
 function rdApplyInboxSearch(value){
@@ -464,6 +464,7 @@ function rdOptions(){
  };
  body.append(button('just our vibe.',()=>{d.close();rdVibeOpen()}));
  if(rdActionsAllowed(q)){
+  body.append(button('search conversation.',()=>{d.close();rdChatSearchOpen()}));
   body.append(button(q.is_pinned?'unpin conversation.':'pin conversation.',()=>set('pin',!q.is_pinned)));
   body.append(button(q.is_muted?'unmute conversation.':'mute conversation.',()=>set('mute',!q.is_muted)));
   body.append(button(q.is_archived?'restore to inbox.':'archive conversation.',()=>set('archive',!q.is_archived)));
@@ -471,6 +472,56 @@ function rdOptions(){
  d.append(head,body,status);document.body.append(d);d.addEventListener('close',()=>d.remove(),{once:true});d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}});d.showModal();d.focus({preventScroll:true});
 }
 
+
+function rdChatSearchClose(){const d=$('rdChatSearchDialog');if(d?.open)d.close();else d?.remove()}
+function rdChatSearchNode(id){return [...($('rdThread')?.querySelectorAll('[data-rd-message]')||[])].find(n=>n.dataset.rdMessage===id)}
+function rdChatSearchJump(id,scope){
+ requestAnimationFrame(()=>{if(scope!==rdActivityKey()||page!=='Inbox')return;const thread=$('rdThread'),node=rdChatSearchNode(id);if(!thread||!node)return;
+ const t=thread.getBoundingClientRect(),n=node.getBoundingClientRect();thread.scrollTop+=n.top-t.top-(thread.clientHeight-n.height)/2;
+ node.classList.add('siSearchHit');setTimeout(()=>node.classList.remove('siSearchHit'),1800)
+ });
+}
+function rdChatSearchOpen(){
+ if($('rdChatSearchDialog')||!rdActionsAllowed())return;
+ const scope=rdActivityKey(),id=rdChat.id,d=document.createElement('dialog');d.id='rdChatSearchDialog';d.className='siMessageActionsDialog siChatSearchDialog';d.tabIndex=-1;
+ const head=document.createElement('div');head.className='siMsgMenuHead';const h=document.createElement('h2');h.id='siChatSearchHeading';h.textContent='find a message.';d.setAttribute('aria-labelledby',h.id);
+ const x=document.createElement('button');x.textContent='×';x.type='button';x.setAttribute('aria-label','Close message search');x.onclick=()=>d.close();head.append(h,x);
+ const input=document.createElement('input');input.type='search';input.placeholder='Search this conversation';input.maxLength=120;input.setAttribute('aria-label','Search this conversation');input.enterKeyHint='search';
+ const state=document.createElement('small');state.className='siMsgMenuStatus';state.setAttribute('role','status');state.textContent='Enter at least two characters.';
+ const list=document.createElement('div');list.className='siChatSearchResults';const more=document.createElement('button');more.type='button';more.className='siChatSearchMore';more.textContent='more results.';more.hidden=true;
+ let seq=0,timer,cursor=null,term='',busy=false,total=0;
+ const active=()=>d.isConnected&&d.open&&scope===rdActivityKey()&&page==='Inbox';
+ function addResult(row){
+  const b=document.createElement('button');b.type='button';b.className='siChatSearchResult';
+  const head=document.createElement('span');head.className='siSearchResultMeta';
+  const name=document.createElement('b');name.textContent=row.is_mine?'you':row.sender_name||'member';
+  const timestamp=document.createElement('small');timestamp.textContent=new Date(row.created_at).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});head.append(name,timestamp);
+  const text=document.createElement('span');text.className='siSearchResultText';
+  const full=String(row.body||''),pos=full.toLowerCase().indexOf(term.toLowerCase()),start=Math.max(0,pos-45);
+  text.textContent=(start?'…':'')+full.slice(start,start+150)+(full.length>start+150?'…':'');
+  const hint=document.createElement('small');hint.textContent=rdChatSearchNode(row.id)?'view in chat.':'older message · preview.';
+  b.append(head,text,hint);
+  b.onclick=()=>{if(!active())return;if(rdChatSearchNode(row.id)){d.close();rdChatSearchJump(row.id,scope)}else{text.textContent=full;hint.textContent='older message.';b.classList.add('expanded')}};
+  list.append(b);
+ }
+ async function search(append=false){
+  if(!active()||append&&busy)return;const mySeq=++seq;busy=true;more.hidden=true;const query=term;
+  if(!append){list.replaceChildren();cursor=null;total=0}
+  if(query.length<2){busy=false;state.textContent='Enter at least two characters.';return}
+  state.textContent='Searching…';
+  try{
+   const args={target_conversation:id,search_text:query};if(append&&cursor){args.before_time=cursor.created_at;args.before_id=cursor.id}
+   const result=await rdRPC('si_search_dm_messages',args);if(!active()||mySeq!==seq)return;
+   const matches=Array.isArray(result?.matches)?result.matches:[];matches.forEach(addResult);total+=matches.length;
+   cursor=matches.at(-1)||cursor;state.textContent=total?total+' '+(total===1?'match':'matches')+(result.has_more?' shown.':'.'):'no matches.';more.hidden=!result.has_more||!cursor;
+  }catch(e){if(active()&&mySeq===seq){state.textContent=e.code==='PGRST202'||e.code==='42883'?'Search isn’t connected yet.':'Could not search. Try again.';more.hidden=!cursor}}
+  finally{if(mySeq===seq)busy=false}
+ }
+ input.oninput=()=>{term=input.value.trim();clearTimeout(timer);seq++;busy=false;cursor=null;total=0;list.replaceChildren();more.hidden=true;state.textContent=term.length<2?'Enter at least two characters.':'Searching…';timer=setTimeout(()=>search(),280)};
+ input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();clearTimeout(timer);search()}};
+ more.onclick=()=>search(true);
+ d.append(head,input,state,list,more);document.body.append(d);d.addEventListener('close',()=>{clearTimeout(timer);seq++;d.remove()},{once:true});d.showModal();d.focus({preventScroll:true});
+}
 let rdActivityScope='',rdActivityResult={},rdActivityInputAt=0,rdActivityPulse=0,rdActivityLastTyping=false,rdActivityViewed='',rdActivityLastPoll=0,rdActivityInFlight=false,rdActivityRetry=false,rdActivityUnavailableUntil=0;
 function rdActivityKey(id=rdChat?.id){return ahUser?.id&&id?ahUser.id+':'+id:''}
 function rdActivityTyping(id){return rdActivityScope===rdActivityKey(id)&&rdActivityResult.typing===true}
@@ -600,7 +651,7 @@ let rdPolling=false;
 async function rdAutoUpdate(){if(rdPolling||rdBusy||document.hidden||page!=='Inbox'||!ahUser||!rdChat||rdOwner!==ahUser.id)return;const uid=ahUser.id,id=rdChat.id,seq=rdSeq;rdPolling=true;try{const rows=await rdPhotoMessages(id);if(uid!==ahUser?.id||id!==rdChat?.id||seq!==rdSeq||rdBusy||page!=='Inbox')return;const next=rows||[];if(JSON.stringify(next)===JSON.stringify(rdMessages))return;rdPaintMessages(next,false);if(rdChat.member_status==='accepted'&&next.length)await rdRPC('ah_mark_messages_read',{target_conversation:id,last_seen_message:next.at(-1).id});}catch(e){/* keep existing messages on temporary network failure */}finally{rdPolling=false}}
 setInterval(rdAutoUpdate,4000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)rdAutoUpdate()});
-async function rdOpen(id){rdActionReset();rdActivityStop();const q=rdRows.find(x=>x.id===id);if(!q||rdOwner!==ahUser?.id)return;rdChat=q;rdMessages=[];rdDraft='';rdError='';rdSeq++;render();window.scrollTo(0,0);await rdLoad()}
+async function rdOpen(id){rdChatSearchClose();rdActionReset();rdActivityStop();const q=rdRows.find(x=>x.id===id);if(!q||rdOwner!==ahUser?.id)return;rdChat=q;rdMessages=[];rdDraft='';rdError='';rdSeq++;render();window.scrollTo(0,0);await rdLoad()}
 function rdPaintMessages(next,forceBottom){
  const t=$('rdThread'),existingComposer=!!$('rdText');
  const near=!!t&&t.scrollHeight-t.scrollTop-t.clientHeight<90;
@@ -3311,4 +3362,18 @@ dialog.rdMusicDialog{width:min(340px,calc(100% - 28px))!important;max-height:min
 .siArchiveHeading button{border:0!important;background:none!important;color:var(--accent)!important;min-height:36px;box-shadow:none!important;padding:4px 0!important}
 .siInboxTime .siInboxFlags{color:var(--accent)!important;font-size:10px!important;line-height:1.25;white-space:nowrap}
 .siConversationDialog .siMsgMenuOptions button{min-height:44px;border:0!important;background:none!important;text-align:left;box-shadow:none!important}
+</style><style>
+.siInboxTime .siUnreadLabel{color:var(--accent)!important;font-size:11px!important;font-weight:750;line-height:1.2}
+.siUnread .siInboxPerson>small{font-weight:650}
+.siChatSearchDialog{width:min(92vw,440px)!important;max-height:min(80dvh,680px)!important}
+.siChatSearchDialog input{width:100%;background:var(--ah-lt-panel,#252127)!important;color:inherit;border:0!important;outline:none!important;box-shadow:none!important;border-radius:12px;padding:12px;box-sizing:border-box;font:inherit;font-size:16px}
+.siChatSearchResults{display:grid;margin-top:6px}
+.siChatSearchDialog .siChatSearchResult{display:grid;gap:4px;text-align:left;padding:12px 2px!important;border:0!important;border-bottom:1px solid var(--ah-lt-line,#333)!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;width:100%;min-width:0}
+.siSearchResultMeta{display:flex;justify-content:space-between;gap:6px;align-items:center;font-size:13px}
+.siSearchResultMeta small{font-size:11px;color:var(--ah-lt-muted,#aaa);white-space:nowrap}
+.siSearchResultText{font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.siChatSearchResult>small,.siChatSearchMore{color:var(--accent)!important;font-size:11px}
+.siChatSearchDialog .siChatSearchMore{width:100%;min-height:44px;text-align:center;background:none!important;border:0!important;box-shadow:none!important;font-weight:700}
+.siChatSearchMore[hidden]{display:none!important}
+#rdThread .siSearchHit{outline:2px solid var(--accent);outline-offset:4px;border-radius:10px}
 </style>
