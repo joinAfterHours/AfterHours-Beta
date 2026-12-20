@@ -495,11 +495,11 @@ async function ahEnter(user){fcResetMemberSearch();ahUser=user;fcTab=0;fcProfile
 function ahProfileEditor(){if(!ahUser)return;go('Settings');$('detail').innerHTML='<div class="panel"><h2>Account profile</h2><label>Username<input id="ahUsername" autocomplete="off" maxlength="24" placeholder="lowercase username"></label><label>Display name<input id="ahDisplay" maxlength="60"></label><label>Bio<textarea id="ahBio"></textarea></label><p id="ahStatus" role="status"></p>'+btn('Save account profile','ahSaveProfile()','primary wide')+'</div>';ahClient.from('profiles').select('username,display_name,bio').eq('id',ahUser.id).maybeSingle().then(({data,error})=>{if(error)return ahStatus(error.message);if(data&&$('ahUsername')){$('ahUsername').value=data.username;$('ahDisplay').value=data.display_name;$('ahBio').value=data.bio||''}})}
 async function ahSaveProfile(){if(!ahUser||ahBusy)return;const username=$('ahUsername').value.trim().toLowerCase(),display_name=$('ahDisplay').value.trim(),bio=$('ahBio').value;if(!/^[a-z0-9_]{3,24}$/.test(username)||!display_name||display_name.length>60)return ahStatus('Use a 3–24 character username and a display name.');ahBusy=true;try{const {error}=await ahClient.from('profiles').upsert({id:ahUser.id,username,display_name,bio},{onConflict:'id'});if(error)throw error;s.name=display_name;s.bio=bio;save();ahStatus('Saved to your account.')}catch(e){ahStatus(e.message)}finally{ahBusy=false}}
 async function ahLogout(){if(!ahClient||ahBusy)return;const {error}=await ahClient.auth.signOut();if(error)return alert(error.message);ahUser=null;ahStudioAdmin={uid:null,allowed:false};document.getElementById('ahStudioDialog')?.remove();document.querySelectorAll('.ahDatingLiveDialog').forEach(d=>d.remove());ahNeedsProfile=false;s=JSON.parse(ahSeed);step=0;page='Welcome';render()}
-let ahRecoveryMode=false,ahRecoveryVerified=false,ahRecoverySaving=false;
+let ahRecoveryMode=false,ahRecoveryVerified=false,ahRecoverySaving=false,ahInviteMode=false;
 function ahRecoveryDialog(){
  let d=$('ahRecoveryDialog');if(d)return d;
  d=document.createElement('dialog');d.id='ahRecoveryDialog';d.className='dmrecipientdialog';
- d.innerHTML='<div style="padding:8px 3px"><h2 style="margin:0 0 8px">reset your password<span class="sectiondot">.</span></h2><p id="ahRecoveryStatus" role="status">Checking your recovery link…</p><form id="ahRecoveryForm" hidden><label class="onfield">New password<input id="ahNewPassword" type="password" autocomplete="new-password" minlength="6" required></label><label class="onfield">Confirm new password<input id="ahConfirmPassword" type="password" autocomplete="new-password" minlength="6" required></label><button class="primary wide" id="ahRecoverySave" type="submit">Save new password</button></form><button class="wide secondary" id="ahRecoveryExit" type="button">Back to sign in</button></div>';
+ d.innerHTML='<div style="padding:8px 3px"><h2 style="margin:0 0 8px">'+(ahInviteMode?'set up your account':'reset your password')+'<span class="sectiondot">.</span></h2><p id="ahRecoveryStatus" role="status">Checking your recovery link…</p><form id="ahRecoveryForm" hidden><label class="onfield">New password<input id="ahNewPassword" type="password" autocomplete="new-password" minlength="6" required></label><label class="onfield">Confirm new password<input id="ahConfirmPassword" type="password" autocomplete="new-password" minlength="6" required></label><button class="primary wide" id="ahRecoverySave" type="submit">Save new password</button></form><button class="wide secondary" id="ahRecoveryExit" type="button">Back to sign in</button></div>';
  d.addEventListener('cancel',e=>e.preventDefault());document.body.append(d);
  $('ahRecoveryForm').addEventListener('submit',e=>{e.preventDefault();ahSaveRecoveryPassword()});
  $('ahRecoveryExit').onclick=ahRecoveryExit;
@@ -507,7 +507,7 @@ function ahRecoveryDialog(){
 }
 function ahRecoveryMessage(t){ahRecoveryDialog();$('ahRecoveryStatus').textContent=t}
 function ahRecoveryReady(){
- ahRecoveryMode=true;ahRecoveryVerified=true;ahRecoveryMessage('Choose a new password for your After Hours account.');$('ahRecoveryForm').hidden=false;
+ ahRecoveryMode=true;ahRecoveryVerified=true;ahRecoveryMessage(ahInviteMode?'Welcome to After Hours! Choose your password to continue.':'Choose a new password for your After Hours account.');$('ahRecoveryForm').hidden=false;
 }
 async function ahRecoveryExit(){
  if(ahRecoverySaving)return;
@@ -530,19 +530,20 @@ async function ahSaveRecoveryPassword(){
 }
 async function ahInit(){
  const hash=new URLSearchParams(location.hash.slice(1)),query=new URLSearchParams(location.search);
- ahRecoveryMode=hash.get('type')==='recovery'||query.get('type')==='recovery'||hash.has('error_code')||query.has('error_code');
+ ahInviteMode=hash.get('type')==='invite'||query.get('type')==='invite';
+ ahRecoveryMode=ahInviteMode||hash.get('type')==='recovery'||query.get('type')==='recovery'||hash.has('error_code')||query.has('error_code');
  if(ahRecoveryMode)ahRecoveryDialog();
  try{
  const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
  ahClient=createClient('https://uyfldzndgosfflpeavgr.supabase.co','sb_publishable_JDn013xGFBphcXufFziysg_hGSDG0MP');
  ahClient.auth.onAuthStateChange((event,session)=>{
-  if(event==='PASSWORD_RECOVERY'&&session){ahRecoveryMode=true;setTimeout(ahRecoveryReady,0)}
+  if((event==='PASSWORD_RECOVERY'||(ahInviteMode&&event==='SIGNED_IN'&&hash.has('access_token')&&!hash.has('error_code')&&!query.has('error_code')))&&session){ahRecoveryMode=true;setTimeout(ahRecoveryReady,0)}
   if(event==='SIGNED_OUT'&&ahUser){ahUser=null;ahStudioAdmin={uid:null,allowed:false};document.getElementById('ahStudioDialog')?.remove();ahNeedsProfile=false;s=JSON.parse(ahSeed);step=0;page='Welcome';render()}
  });
  const {data,error}=await ahClient.auth.getUser();
  if(ahRecoveryMode){
-  if(error&&!ahRecoveryVerified)ahRecoveryMessage('This recovery link is invalid or expired. Request a new password reset email.');
-  setTimeout(()=>{if(!ahRecoveryVerified)ahRecoveryMessage('This recovery link could not be verified. Request a new password reset email.')},6000);
+  if(error&&!ahRecoveryVerified)ahRecoveryMessage(ahInviteMode?'This invitation is invalid or expired. Ask for a fresh invitation.':'This recovery link is invalid or expired. Request a new password reset email.');
+  setTimeout(()=>{if(!ahRecoveryVerified)ahRecoveryMessage(ahInviteMode?'This invitation could not be verified. Ask for a fresh invitation.':'This recovery link could not be verified. Request a new password reset email.')},6000);
   return;
  }
  if(!error&&data.user)await ahEnter(data.user)
