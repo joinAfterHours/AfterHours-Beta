@@ -31,3 +31,5 @@
  .siStudioGrip button{min-height:30px;padding:3px 10px;font-size:12px}
  .siStudioDrawer[data-size=collapsed] .siStudioTabs{padding:0 8px 4px}
 }
+
+.siStudioSectionGrid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.siStudioSectionGrid section{margin:0;min-width:0}.siStudioSectionGrid[data-columns="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}.siStudioFields fieldset{min-width:0;margin:12px 0;padding:10px;border:1px solid var(--studio-line);border-radius:10px}.siStudioFields summary{cursor:pointer;padding:12px 0}.siStudioFields button{margin:3px}.siStudioActions{max-height:35%;overflow:auto;flex:none}.siStudioFields input:not([type=checkbox]){max-width:100%;min-width:0}.siStudioMusicMock progress{max-width:100%}@media(max-width:480px){.siStudioSectionGrid[data-columns="2"]{grid-template-columns:minmax(0,1fr)}}
