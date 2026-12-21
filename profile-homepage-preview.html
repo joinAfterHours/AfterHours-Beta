@@ -189,6 +189,28 @@ body[data-mode=light]{color-scheme:light;--bg:#faf9f7;--panel:#fff;--raised:#f0e
 .dialog-content select{background:var(--raised);border:1px solid var(--line);color:var(--ink);border-radius:8px;font:inherit;padding:8px;min-height:38px;width:100%}
 @media(min-width:720px){.homepage-columns{grid-template-columns:minmax(280px,345px) minmax(0,1fr)}}
 
+
+/* Edit profile details in the card itself, not in a secondary screen. */
+.profile-name-row{display:flex;align-items:center;gap:5px;min-width:0;flex:1}
+.profile-name-row .profile-name{min-width:0}
+.profile-edit-pencil{display:grid;place-items:center;flex:0 0 32px;width:32px;height:34px;border-radius:8px;color:var(--site-accent-text)}
+.profile-edit-pencil .icon{width:16px;height:16px}
+.profile-edit-pencil:focus-visible,.profile-edit-pencil:hover,.profile-edit-pencil[aria-expanded=true]{background:var(--raised)}
+.avatar{overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
+.profile-inline-editor{display:grid;gap:10px}
+.inline-editor-photo{display:flex;gap:10px;align-items:center;min-width:0}
+.inline-editor-photo .avatar{width:60px;height:65px;font-size:29px;flex:0 0 60px}
+.inline-editor-photo>div:last-child{display:grid;gap:3px}
+.edit-photo-button,.remove-avatar{display:flex;gap:4px;align-items:center;min-height:32px;color:var(--site-accent-text);font-size:12px;text-align:left}
+.edit-photo-button .icon{height:16px;width:16px}
+.profile-inline-editor label{display:grid;gap:4px;font-size:12px;color:var(--ink);font-weight:600;min-width:0}
+.profile-inline-editor :is(input:not([type=file]),textarea){background:var(--raised);border:1px solid var(--line);border-radius:8px;padding:9px 10px;color:var(--ink);font:400 16px/1.35 var(--site-font),system-ui;width:100%;min-width:0}
+.profile-inline-editor textarea{min-height:72px;resize:vertical}
+.inline-song-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-width:0}
+.inline-editor-actions{display:flex;align-items:center;justify-content:flex-end;gap:9px;border-top:1px solid var(--line);padding-top:8px}
+.inline-editor-actions button{min-height:40px}.inline-cancel{padding:5px 8px;font-size:13px;color:var(--muted)}.inline-save{padding-inline:14px}
+@media(max-width:350px){.profile-name-row{gap:1px}.profile-edit-pencil{width:29px;flex-basis:29px}.personal-title .owner-studio{font-size:11px}}
+
 </style>
 </head>
 <body>
@@ -238,8 +260,8 @@ body[data-mode=light]{color-scheme:light;--bg:#faf9f7;--panel:#fff;--raised:#f0e
   <div class="homepage-columns">
   <div class="profile-column">
     <section class="profile-card" aria-label="Profile">
-      <div class="personal-title"><h2 class="profile-name" id="profile-name">ale<span class="last">x</span><span class="period">.</span></h2><button class="owner-studio" id="open-studio" type="button">make it yours.</button></div>
-      <div class="profile-grid">
+      <div class="personal-title"><div class="profile-name-row"><h2 class="profile-name" id="profile-name">ale<span class="last">x</span><span class="period">.</span></h2><button class="profile-edit-pencil" id="edit-profile" type="button" aria-label="Edit profile details" aria-expanded="false" aria-controls="profile-inline-editor"><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg></button></div><button class="owner-studio" id="open-studio" type="button">make it yours.</button></div>
+      <div class="profile-grid" id="profile-display">
         <div class="identity">
           <div class="avatar" id="profile-avatar" aria-label="Default avatar">A</div>
           <span class="handle">@alex</span>
@@ -252,8 +274,14 @@ body[data-mode=light]{color-scheme:light;--bg:#faf9f7;--panel:#fff;--raised:#f0e
           <button type="button" class="music-row" id="edit-music"><span class="music-icon"><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg></span><span class="song-copy"><strong id="song-title">no song yet.</strong><small id="song-artist">add a profile song</small></span><svg class="icon arrow" aria-hidden="true"><use href="#i-chevron"/></svg></button>
         </div>
       </div>
+      <form class="profile-inline-editor" id="profile-inline-editor" hidden>
+        <div class="inline-editor-photo"><div class="avatar" id="draft-avatar" aria-label="Profile photo preview">A</div><div><button type="button" class="edit-photo-button" id="choose-avatar"><svg class="icon" aria-hidden="true"><use href="#i-photo"/></svg>change photo.</button><button type="button" class="remove-avatar" id="remove-avatar" hidden>remove photo.</button><input id="avatar-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden></div></div>
+        <label>display name.<input id="inline-name" type="text" maxlength="40" autocomplete="off"></label>
+        <label>about me.<textarea id="inline-bio" rows="3" maxlength="1000" placeholder="a little about you…"></textarea></label>
+        <div class="inline-song-fields"><label>profile song.<input id="inline-song" type="text" maxlength="80" placeholder="song title"></label><label>artist.<input id="inline-artist" type="text" maxlength="80" placeholder="artist"></label></div>
+        <div class="inline-editor-actions"><button type="button" id="cancel-profile-edit" class="inline-cancel">cancel.</button><button type="submit" class="primary-button inline-save">save changes.</button></div>
+      </form>
       <div class="profile-actions" id="owner-actions">
-        <button id="edit-profile" type="button"><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg>edit profile.</button>
         <button class="guest-switch" id="guest-preview" type="button"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>view as guest.</button>
         <button id="saved-posts" type="button" aria-label="Saved posts"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg>saved.</button>
       </div>
@@ -336,7 +364,7 @@ body[data-mode=light]{color-scheme:light;--bg:#faf9f7;--panel:#fff;--raised:#f0e
   const seedFriends=[{name:'jules',tone:0},{name:'morgan',tone:1},{name:'riley',tone:2},{name:'sam',tone:0},{name:'taylor',tone:1},{name:'casey',tone:2}];
   const MAX_FAVORITES=4;let favoriteNames=[];
   const defaultSample=()=>({title:'sample section 1.',content:'',graphic:'none',visible:true});let sampleSection=defaultSample();
-  let empty=false,guest=false,profile={name:'alex',bio:'just here for the nostalgia.',song:'',artist:''},friends=[...seedFriends],posts=[],nextId=20,attachment=null,toastTimer=0,friendRequested=false;
+  let empty=false,guest=false,profile={name:'alex',bio:'just here for the nostalgia.',song:'',artist:'',photo:''},draftAvatar='',editingProfile=false,friends=[...seedFriends],posts=[],nextId=20,attachment=null,toastTimer=0,friendRequested=false;
   const newPost=p=>({pinned:false,pinStyle:'classic',...p,liked:false,comments:[],commentsOpen:false,saved:false});
   const freshPosts=()=>seedPosts.map(p=>newPost(p));
   const say=message=>{clearTimeout(toastTimer);$('toast').textContent=message;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,2600)};
@@ -345,12 +373,13 @@ body[data-mode=light]{color-scheme:light;--bg:#faf9f7;--panel:#fff;--raised:#f0e
   const exitDialog=()=>$('demo-dialog').close();
   const field=(name,value,multiline=false)=>{const label=DOM('label',name),input=DOM(multiline?'textarea':'input');input.value=value;input.maxLength=multiline?1000:80;if(multiline)input.rows=3;label.append(input);return {label,input}};
   const editForm=(title,fields,save)=>{const form=DOM('form',undefined,'dialog-content');for(const f of fields)form.append(f.label);const submit=DOM('button','save preview.','primary-button');submit.type='submit';form.append(submit);form.addEventListener('submit',e=>{e.preventDefault();save();exitDialog();say('preview updated.');});dialog(title,form)};
-  const nameParts=()=>{const title=$('profile-name');const chars=[...profile.name];title.replaceChildren(document.createTextNode(chars.slice(0,-1).join('')),DOM('span',chars.at(-1)||'A','last'),DOM('span','.','period'));$('profile-avatar').textContent=profile.name[0]?.toUpperCase()||'A'};
+  function paintAvatar(element,photo,name){element.replaceChildren();if(photo){const image=DOM('img');image.src=photo;image.alt='Profile photo';element.append(image);element.setAttribute('aria-label','Profile photo')}else{element.textContent=name[0]?.toUpperCase()||'A';element.setAttribute('aria-label','Default avatar')}}
+  const nameParts=()=>{const title=$('profile-name');const chars=[...profile.name];title.replaceChildren(document.createTextNode(chars.slice(0,-1).join('')),DOM('span',chars.at(-1)||'A','last'),DOM('span','.','period'));paintAvatar($('profile-avatar'),profile.photo,profile.name)};
   function renderIdentity(){
     nameParts();$('about').textContent=profile.bio||(guest?'no bio yet.':'add a little about yourself.');$('about').classList.toggle('empty',!profile.bio);
     $('song-title').textContent=profile.song||'no song yet.';$('song-artist').textContent=profile.song?(profile.artist||'profile song'):(guest?'':'add a profile song');
     $('edit-music').disabled=guest;
-    $('owner-actions').hidden=guest;$('guest-actions').hidden=!guest;$('open-studio').hidden=guest;$('guest-tag').hidden=!guest;
+    $('owner-actions').hidden=guest||editingProfile;$('guest-actions').hidden=!guest;$('open-studio').hidden=guest||editingProfile;$('edit-profile').hidden=guest;$('guest-tag').hidden=!guest;
     $('page-heading').replaceChildren(document.createTextNode(guest?profile.name+"'s page":'my page'),DOM('span','.'));$('feed-title').textContent=guest?profile.name+'’s feed.':'my feed.';
   }
   function friendMark(name,tone=0){const f=DOM('span',name[0]?.toUpperCase()||'?','friend-icon');f.dataset.tone=String(tone);return f}
@@ -456,18 +485,34 @@ body[data-mode=light]{color-scheme:light;--bg:#faf9f7;--panel:#fff;--raised:#f0e
     activeTab=name;$('activity-column').hidden=name==='page';
     if(scroll)$('profile-main').scrollTop=0;
   }
-  function setGuest(v){guest=v;renderIdentity();renderFriends();renderWall();renderSample();$('compose-select-label').hidden=v;$('composer').classList.toggle('guest-composer',v);$('post-kind').value='wall';say(v?'guest view · preview only':'back to your page.')}
+  function setGuest(v){if(editingProfile)closeProfileEditor();guest=v;renderIdentity();renderFriends();renderWall();renderSample();$('compose-select-label').hidden=v;$('composer').classList.toggle('guest-composer',v);$('post-kind').value='wall';say(v?'guest view · preview only':'back to your page.')}
   function clearAttachment(release=false){if(release&&attachment)URL.revokeObjectURL(attachment);attachment=null;$('photo-input').value='';$('attachment-preview').hidden=true;$('attachment-preview').replaceChildren();updatePublish()}
   function updatePublish(){$('publish').disabled=!$('post-text').value.trim()&&!attachment}
   function setEmpty(v){
-    empty=v;sampleSection=defaultSample();guest=false;$('compose-select-label').hidden=false;$('composer').classList.remove('guest-composer');for(const post of posts)if(post.photo)URL.revokeObjectURL(post.photo);
-    clearAttachment(true);$('post-text').value='';profile={name:'alex',bio:v?'':'just here for the nostalgia.',song:'',artist:''};friends=v?[]:[...seedFriends];favoriteNames=v?[]:seedFriends.slice(0,MAX_FAVORITES).map(f=>f.name);posts=v?[]:freshPosts();friendRequested=false;$('add-friend').replaceChildren(icon('people'),document.createTextNode('add friend.'));$('favorites').open=false;
+    if(editingProfile)closeProfileEditor();if(profile.photo)URL.revokeObjectURL(profile.photo);empty=v;sampleSection=defaultSample();guest=false;$('compose-select-label').hidden=false;$('composer').classList.remove('guest-composer');for(const post of posts)if(post.photo)URL.revokeObjectURL(post.photo);
+    clearAttachment(true);$('post-text').value='';profile={name:'alex',bio:v?'':'just here for the nostalgia.',song:'',artist:'',photo:''};friends=v?[]:[...seedFriends];favoriteNames=v?[]:seedFriends.slice(0,MAX_FAVORITES).map(f=>f.name);posts=v?[]:freshPosts();friendRequested=false;$('add-friend').replaceChildren(icon('people'),document.createTextNode('add friend.'));$('favorites').open=false;
     $('toggle-example').textContent=v?'sample profile':'default profile';$('toggle-example').setAttribute('aria-pressed',String(!v));$('interest-tile').hidden=v;$('mood-tile').hidden=v;setProfileTheme('default');setFilter('all');renderIdentity();renderFriends();renderWall();renderSample();activateTab('page',true);
   }
   for(const button of document.querySelectorAll('[data-tab]'))button.addEventListener('click',()=>activateTab(button.dataset.tab));
   $('toggle-example').addEventListener('click',()=>setEmpty(!empty));
-  $('edit-profile').addEventListener('click',()=>{const n=field('display name',profile.name),b=field('about me',profile.bio,true);editForm('edit profile.',[n,b],()=>{profile.name=n.input.value.trim().replace(/\.+$/,'').slice(0,40)||'alex';profile.bio=b.input.value.trim();renderIdentity();renderWall()})});
-  $('edit-music').addEventListener('click',()=>{const n=field('song title',profile.song),a=field('artist',profile.artist);editForm('profile song (demo).',[n,a],()=>{profile.song=n.input.value.trim();profile.artist=a.input.value.trim();renderIdentity()})});
+  function openProfileEditor(focus='inline-name'){
+    if(guest)return;
+    if(!editingProfile){editingProfile=true;draftAvatar=profile.photo||'';$('inline-name').value=profile.name;$('inline-bio').value=profile.bio;$('inline-song').value=profile.song;$('inline-artist').value=profile.artist;$('avatar-input').value='';paintDraftAvatar();$('profile-display').hidden=true;$('profile-inline-editor').hidden=false;$('edit-profile').setAttribute('aria-expanded','true');renderIdentity()}
+    $(focus).focus({preventScroll:true});
+  }
+  function paintDraftAvatar(){paintAvatar($('draft-avatar'),draftAvatar,$('inline-name').value.trim()||profile.name);$('remove-avatar').hidden=!draftAvatar}
+  function closeProfileEditor(){
+    if(draftAvatar&&draftAvatar!==profile.photo)URL.revokeObjectURL(draftAvatar);
+    draftAvatar='';editingProfile=false;$('avatar-input').value='';$('profile-inline-editor').hidden=true;$('profile-display').hidden=false;$('edit-profile').setAttribute('aria-expanded','false');renderIdentity();
+  }
+  $('edit-profile').addEventListener('click',()=>{if(editingProfile){closeProfileEditor()}else openProfileEditor()});
+  $('edit-music').addEventListener('click',()=>openProfileEditor('inline-song'));
+  $('inline-name').addEventListener('input',paintDraftAvatar);
+  $('choose-avatar').addEventListener('click',()=>$('avatar-input').click());
+  $('avatar-input').addEventListener('change',()=>{const file=$('avatar-input').files[0];if(!file)return;if(!/^image\/(jpeg|png|webp|gif)$/.test(file.type)||file.size>8*1024*1024){say('Choose a photo under 8 MB.');return}if(draftAvatar&&draftAvatar!==profile.photo)URL.revokeObjectURL(draftAvatar);draftAvatar=URL.createObjectURL(file);paintDraftAvatar();$('avatar-input').value=''});
+  $('remove-avatar').addEventListener('click',()=>{if(draftAvatar&&draftAvatar!==profile.photo)URL.revokeObjectURL(draftAvatar);draftAvatar='';paintDraftAvatar()});
+  $('cancel-profile-edit').addEventListener('click',()=>{closeProfileEditor();$('edit-profile').focus({preventScroll:true})});
+  $('profile-inline-editor').addEventListener('submit',event=>{event.preventDefault();if(guest)return;const old=profile.photo;profile.name=$('inline-name').value.trim().replace(/\.+$/,'').slice(0,40)||'alex';profile.bio=$('inline-bio').value.trim();profile.song=$('inline-song').value.trim();profile.artist=$('inline-artist').value.trim();profile.photo=draftAvatar;if(old&&old!==profile.photo)URL.revokeObjectURL(old);draftAvatar='';closeProfileEditor();renderWall();$('edit-profile').focus({preventScroll:true});say('profile updated in this preview.')});
   $('open-studio').addEventListener('click',()=>{const wrap=DOM('div',undefined,'dialog-content');const a=control('default profile.','user',()=>{setProfileTheme('default');exitDialog()},'settings-row'),b=control('personalized profile.','heart',()=>{setProfileTheme('personalized');exitDialog()},'settings-row');const section=control(sampleSection.visible?'edit sample section.':'restore sample section.','pencil',()=>{exitDialog();if(!sampleSection.visible){sampleSection.visible=true;renderSample();say('section restored.')}else editSample()},'settings-row');wrap.append(a,b,section,DOM('p','Site appearance and profile decoration are separate. This changes the demo profile only.'));dialog('make it yours.',wrap)});
   $('guest-preview').addEventListener('click',()=>setGuest(true));$('owner-preview').addEventListener('click',()=>setGuest(false));
   $('guest-message').addEventListener('click',()=>info('message.','This is an isolated example. No message will be sent to anyone.'));
