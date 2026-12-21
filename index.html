@@ -1707,7 +1707,7 @@ function siConfigureFeed(el,p){
  const toolbar=el.querySelector(':scope > .row'),heading=document.createElement('div'),h=document.createElement('h3');heading.className='siActivityTitle';h.textContent=page==='Friend Profile'?(fcViewing?.display_name||'member')+'’s feed.':'my feed.';const back=document.createElement('button');back.type='button';back.className='siFeedBack';back.setAttribute('aria-label','Back to profile page');back.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>page.</span>';back.onclick=()=>siGoProfileTab('page');heading.append(back,h);
  const privacy=toolbar?.querySelector('[onclick="ahWallPrivacyOpen()"]'),refresh=toolbar?.querySelector('[onclick^="ahSharedLoad"]');if(privacy)heading.append(privacy);if(refresh){refresh.textContent='↻';refresh.setAttribute('aria-label','Refresh feed');heading.append(refresh)}
  const filters=document.createElement('div');filters.className='siActivityFilters';filters.setAttribute('aria-label','Filter activity');for(const [kind,label] of [['all','all.'],['bulletin','bulletins.'],['wall','wall.'],['status','statuses.'],['post','posts.'],['shared','shared.']]){const button=document.createElement('button');button.type='button';button.dataset.kind=kind;button.textContent=label;button.setAttribute('aria-pressed',String(kind==='all'));button.onclick=()=>siFeedSetFilter(el,kind);filters.append(button)}el.dataset.filter='all';
- const tools=document.createElement('div');tools.className='siActivityTools';tools.append(heading,filters);toolbar?.remove();el.prepend(tools);
+ const tools=document.createElement('div');tools.className='siActivityTools';const controls=document.createElement('div');controls.className='siFeedControls';controls.append(heading,filters);tools.append(controls);toolbar?.remove();el.prepend(tools);
  const composer=el.querySelector('.ahFeedComposer');if(composer){const box=document.createElement('div');box.className='siWallComposer';const toggle=document.createElement('button');toggle.type='button';toggle.className='siWriteToggle';toggle.setAttribute('aria-expanded','false');toggle.innerHTML=ahActionIcon('edit')+'<span>write something.</span><b aria-hidden="true">⌄</b>';toggle.onclick=()=>siFeedSetOpen(el,composer.hidden);box.append(toggle,composer);tools.append(box);composer.hidden=true;
  const area=composer.querySelector('textarea');area.placeholder='leave something here…';area.maxLength=4900;area.rows=2;
  if(el.dataset.owner===ahUser?.id&&el.dataset.preview!=='1'){const type=document.createElement('select');type.className='siFeedKind';type.setAttribute('aria-label','Activity type');for(const [kind,label] of [['wall','wall post'],['status','status update'],['bulletin','bulletin'],['post','post']]){const o=document.createElement('option');o.value=kind;o.textContent=label;type.append(o)}const top=document.createElement('div');top.className='siComposeType';const label=document.createElement('span');label.textContent='post to your feed';top.append(label,type);composer.prepend(top)}
@@ -4306,4 +4306,55 @@ body:is([data-page="My Page"],[data-page="Friend Profile"]) #app>.siLiveProfileD
 .siStudioMock.siHomepageLayout .siProfileAnswerCard .circleactions{border-top:1px solid color-mix(in srgb,var(--si-control-ink) 20%,var(--preset-panel))!important;margin-top:6px!important;padding-top:4px!important}
 .siStudioMock.siHomepageLayout .siProfileAnswerCard .circleactions button{min-height:40px!important;color:var(--si-control-ink,var(--shared-ink))!important}
 .siStudioMock.siHomepageLayout .siAskEmpty{text-align:center!important;font-size:13px!important}
+</style>
+
+<style id="si-feed-controls-readability">
+/* Keep the utility controls together on an opaque, accessible themed surface.
+   The wallpaper remains visible between the toolbar, composer and feed cards. */
+:is(.siSharedPublished,.siStudioPreview) .siStudioMock.siHomepageLayout .siActivityFeed .siFeedControls{
+  display:flex!important;flex-direction:column!important;gap:6px!important;
+  width:100%!important;min-width:0!important;box-sizing:border-box!important;
+  padding:6px 8px 8px!important;margin:0!important;
+  background:var(--preset-panel)!important;color:var(--si-control-ink,var(--shared-ink))!important;
+  border:1px solid color-mix(in srgb,var(--si-control-ink,var(--shared-ink)) 36%,var(--preset-panel))!important;
+  border-radius:var(--profile-radius,10px)!important;opacity:1!important;
+}
+:is(.siSharedPublished,.siStudioPreview) .siStudioMock.siHomepageLayout .siFeedControls .siActivityTitle{
+  display:flex!important;align-items:center!important;gap:6px!important;
+  min-height:36px!important;padding:0 0 4px!important;margin:0!important;
+  background:transparent!important;border:0!important;border-radius:0!important;
+  border-bottom:1px solid color-mix(in srgb,var(--si-control-ink,var(--shared-ink)) 23%,var(--preset-panel))!important;
+}
+:is(.siSharedPublished,.siStudioPreview) .siStudioMock.siHomepageLayout .siFeedControls .siActivityTitle h3{
+  flex:1 1 auto!important;min-width:0!important;font-size:15px!important;font-weight:800!important;line-height:1.2!important;
+  color:var(--si-control-ink,var(--shared-ink))!important;
+}
+:is(.siSharedPublished,.siStudioPreview) .siStudioMock.siHomepageLayout .siFeedControls .siActivityTitle button{
+  font-size:12px!important;font-weight:700!important;min-height:34px!important;padding:3px 4px!important;
+  color:var(--si-control-ink,var(--shared-ink))!important;background:transparent!important;box-shadow:none!important;border:0!important;border-radius:5px!important;
+}
+:is(.siSharedPublished,.siStudioPreview) .siStudioMock.siHomepageLayout .siFeedControls .siActivityTitle .siFeedBack{
+  padding-left:0!important;padding-right:7px!important;border-right:1px solid color-mix(in srgb,var(--si-control-ink,var(--shared-ink)) 23%,var(--preset-panel))!important;
+  border-radius:0!important;
+}
+:is(.siSharedPublished,.siStudioPreview) .siStudioMock.siHomepageLayout .siFeedControls .siActivityTitle button[aria-label="Refresh feed"]{
+  font-size:18px!important;min-width:30px!important;line-height:1!important;
+}
+:is(.siSharedPublished,.siStudioPreview) .siStudioMock.siHomepageLayout .siFeedControls .siActivityFilters{
+  display:flex!important;gap:4px!important;min-width:0!important;width:100%!important;overflow-x:auto!important;padding:0!important;
+}
+:is(.siSharedPublished,.siStudioPreview) .siStudioMock.siHomepageLayout .siFeedControls .siActivityFilters button{
+  flex:0 0 auto!important;min-height:34px!important;padding:4px 7px!important;font-size:12px!important;font-weight:650!important;white-space:nowrap!important;
+  border-radius:999px!important;opacity:1!important;color:var(--si-control-ink,var(--shared-ink))!important;
+  background:color-mix(in srgb,var(--preset-panel) 95%,var(--si-control-ink,var(--shared-ink)))!important;
+  border:1px solid color-mix(in srgb,var(--si-control-ink,var(--shared-ink)) 42%,var(--preset-panel))!important;
+}
+:is(.siSharedPublished,.siStudioPreview) .siStudioMock.siHomepageLayout .siFeedControls .siActivityFilters button[aria-pressed="true"]{
+  background:var(--si-control-accent,var(--shared-ink))!important;color:var(--preset-panel)!important;
+  border-color:var(--si-control-accent,var(--shared-ink))!important;font-weight:800!important;
+}
+@media(max-width:360px){
+ :is(.siSharedPublished,.siStudioPreview) .siStudioMock.siHomepageLayout .siFeedControls{padding-inline:5px!important}
+ :is(.siSharedPublished,.siStudioPreview) .siStudioMock.siHomepageLayout .siFeedControls .siActivityFilters button{padding-inline:5px!important;font-size:11px!important}
+}
 </style>
