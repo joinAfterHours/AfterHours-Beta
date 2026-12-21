@@ -220,3 +220,5 @@
 .siStudioShell .siStudioFontSample{display:block;width:100%;min-width:0;font-size:18px;line-height:1.25;overflow-wrap:anywhere;white-space:normal}
 .siStudioShell .siStudioFontGallery small{display:block;width:100%;font-size:11px;line-height:1.25;white-space:normal;overflow-wrap:anywhere}
 @media(max-width:700px){.siStudioShell .siStudioActions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;overflow:visible;max-height:none;touch-action:auto}.siStudioShell .siStudioActions button{min-width:0;width:100%;font-size:11px;padding:5px 3px;white-space:normal;line-height:1.15;height:auto;min-height:32px}.siStudioShell .siStudioFontGallery{grid-auto-rows:minmax(78px,auto)}.siStudioShell .siStudioFontGallery button{min-height:78px}.siStudioShell .siStudioFontSample{font-size:17px}}
+
+.siStudioMusicMock{margin-inline:auto!important;max-width:100%;box-sizing:border-box}
