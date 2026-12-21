@@ -3,7 +3,7 @@ import {FONT_CATALOG,TYPOGRAPHY_DEFAULTS} from './profile-studio-fonts.js';
 import {
   GRAPHICS_CATALOG, GRAPHIC_LIMIT, GRAPHIC_PLACEMENTS, getGraphicStyle, normalizeGraphic,
   profileGraphics, graphicArt, graphicSectionId, placeProfileGraphics, visibleGraphicSections
-} from './profile-studio-graphics.js';
+} from './profile-studio-graphics.js?v=graphics-108';
 import {DEFAULT_SECTIONS,normalizeSections,moveSection,CONTENT_TYPES} from './profile-studio-sections.js';
 import {PRESETS,MUSIC_PLAYERS} from './profile-studio-presets.js';
 import {createStudioState} from './profile-studio-state.js';
