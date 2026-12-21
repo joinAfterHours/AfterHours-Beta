@@ -190,3 +190,10 @@
 .siPublishedStudio .ahProfileButtons button,.siPublishedStudio .ahProfileButtons summary,.siPublishedStudio .myshortcuts button{background:var(--preset-panel)!important;color:inherit!important;border-color:var(--preset-accent)!important;text-shadow:none!important}
 .siPublishedStudio .siPublishedSections h3{margin:0 0 10px!important;color:inherit!important}
 .siPublishedStudio .siPublishedSections .myabout,.siPublishedStudio .siPublishedSections .ahMusicWrap{margin:0!important;padding:0!important;background:transparent!important;border:0!important}
+
+.siPublishedStudio .siPublishedHero .myavatar{flex:0 0 auto!important;min-height:0!important;max-height:none!important;box-sizing:border-box!important}
+.siPublishedStudio .siPublishedHero .myavatar img{min-height:0!important;max-height:none!important;max-width:none!important;inset:auto!important;margin:0!important}
+.siPublishedStudio .siPublishedHero .myidentity{margin:0!important;padding:0!important;min-height:0!important}
+.siPublishedStudio .siPublishedHero .myidentity h2{margin:4px 0!important;line-height:1.15!important}
+.siPublishedStudio .ahProfileButtons{display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:center!important;min-height:0!important}
+.siPublishedStudio .ahProfileButtons button,.siPublishedStudio .ahProfileButtons summary{flex:0 1 auto!important;width:auto!important;height:auto!important;min-height:34px!important;padding:7px 10px!important;font-size:12px!important;white-space:nowrap!important}
