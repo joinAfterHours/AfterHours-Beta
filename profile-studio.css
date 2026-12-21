@@ -197,3 +197,14 @@
 .siPublishedStudio .siPublishedHero .myidentity h2{margin:4px 0!important;line-height:1.15!important}
 .siPublishedStudio .ahProfileButtons{display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:center!important;min-height:0!important}
 .siPublishedStudio .ahProfileButtons button,.siPublishedStudio .ahProfileButtons summary{flex:0 1 auto!important;width:auto!important;height:auto!important;min-height:34px!important;padding:7px 10px!important;font-size:12px!important;white-space:nowrap!important}
+
+/* Shared published canvas: match studio preview spacing. */
+
+.siSharedPublished .siStudioMock{padding:10px}
+
+.siSharedPublished .siStudioMock section{padding:10px;margin:0}
+
+.siSharedPublished .siStudioMock section h3{margin:0 0 8px;line-height:1.25}
+
+.siSharedPublished .siStudioMock section p{margin:6px 0;line-height:1.45}
+.siSharedPublishedPreview{min-width:0;width:100%;background-size:cover;overflow-wrap:anywhere}.siSharedPublished .siStudioMock{box-sizing:border-box;width:100%}.siSharedPublished .myshortcuts{position:sticky;top:var(--profile-sticky-top,0px);z-index:5;background:var(--preset-panel)}.siSharedPublished .ahProfileButtons{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.siSharedPublished .siStudioSectionGrid>section{min-width:0}
