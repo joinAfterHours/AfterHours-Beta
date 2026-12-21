@@ -73,3 +73,23 @@
 .siStudioPresetPhoto{background:var(--tile-accent);grid-row:2/4}
 .siStudioPresetLine,.siStudioPresetThumb>span:last-child{background:var(--tile-panel);border:1px solid var(--tile-accent);border-radius:2px}
 .siStudioShell[data-theme=dark] .siStudioPreview{color-scheme:light}
+
+.siStudioHero{display:flex;align-items:center;gap:14px;padding:12px;background:var(--preset-panel);border-radius:inherit}
+.siStudioHero h2{margin:0;min-width:0;overflow-wrap:anywhere}
+.siStudioPortrait{flex:none;line-height:0}
+.siStudioOrnament{text-align:center;color:var(--preset-accent);padding:7px;font-size:18px;letter-spacing:4px}
+.siStudioMock[data-preset="classic y2k"] .siStudioHero,.siStudioMock[data-preset="digital diary"] .siStudioHero,.siStudioMock[data-preset="retro rewind"] .siStudioHero,.siStudioMock[data-preset="pixel paradise"] .siStudioHero,.siStudioMock[data-preset="emo forever"] .siStudioHero{flex-direction:row-reverse;justify-content:flex-end}
+.siStudioMock:is([data-preset="after dark"],[data-preset="hopeless romantic"],[data-preset="internet princess"],[data-preset="sweet escape"],[data-preset="cloud nine"]) .siStudioHero{flex-direction:column;text-align:center}
+.siStudioMock:is([data-preset="after dark"],[data-preset="hopeless romantic"],[data-preset="sweet escape"]) .siStudioPortrait{order:-1}
+.siStudioMock[data-preset="after dark"] .siStudioHero{background:radial-gradient(ellipse at top,#ffffff18,transparent 65%),var(--preset-panel);border:1px solid var(--preset-accent)}
+.siStudioMock[data-preset="classic y2k"] section h3{border:1px solid var(--preset-accent);padding:4px 7px}
+.siStudioMock[data-preset="digital diary"] .siStudioHero{background:repeating-linear-gradient(transparent 0 22px,#a78c7333 22px 23px),var(--preset-panel)}
+.siStudioMock[data-preset="digital diary"] .siStudioPortrait{transform:rotate(-4deg);padding:5px 5px 12px;background:#fff}
+.siStudioMock[data-preset="hopeless romantic"] .siStudioHero{border:3px double var(--preset-accent);border-radius:8px}
+.siStudioMock[data-preset="internet princess"] .siStudioHero{border:3px double var(--preset-accent);border-radius:18px}
+.siStudioMock[data-preset="cloud nine"] .siStudioHero{border-radius:30px}
+.siStudioMock[data-preset="main character"] .siStudioHero{border-bottom:3px solid var(--preset-accent);border-radius:0}
+.siStudioMock[data-preset="less is more"] .siStudioHero{background:transparent;border-bottom:1px solid var(--preset-accent)}
+.siStudioMock[data-preset="pixel paradise"] .siStudioHero{box-shadow:4px 4px var(--preset-accent)}
+.siStudioMock[data-preset="retro rewind"] .siStudioHero{border:3px double var(--preset-accent);border-radius:18px}
+.siStudioMock[data-preset="emo forever"] .siStudioHero{border:1px dashed var(--preset-accent)}
