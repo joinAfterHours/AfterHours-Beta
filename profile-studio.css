@@ -250,3 +250,7 @@
  .siStudioShell[data-visitor-preview=true] .siStudioBody{display:grid;grid-template-rows:minmax(0,1fr)}
  .siStudioShell[data-visitor-preview=true] .siStudioMock{max-width:720px}
 }
+
+/* Use the actual published profile width when space permits. The drawer still fills the viewport. */
+.siStudioShell .siStudioPreview{width:100%;max-width:var(--si-published-width,100%);justify-self:center;margin-inline:auto}
+.siStudioShell[data-visitor-preview=true] .siStudioPreview{margin-inline:auto}
