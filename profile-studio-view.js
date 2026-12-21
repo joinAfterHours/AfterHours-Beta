@@ -58,7 +58,7 @@ export async function openProfileStudio({client,userId,initial={},profile={},onA
      l.append(input);fields.append(l);
    }
    if(category==='layouts'){
- for(const p of PRESETS)fields.append(button(p.name,()=>{state.replace({...state.settings,studioStyle:{...defaults,...p}});controls()}));
+ const gallery=node('div');gallery.className='siStudioPresetGallery';for(const p of PRESETS){const tile=button('',()=>{state.replace({...state.settings,studioStyle:{...defaults,...p,player:({'cassette':'the mixtape','vinyl':'vinyl record','music box':'little music box','minimal':'less is more','cd':'compact disc'})[p.player]||p.player}});controls()});tile.className='siStudioPresetTile';tile.setAttribute('aria-pressed',get().name===p.name?'true':'false');const thumb=node('span');thumb.className='siStudioPresetThumb';thumb.style.background=p.outer;thumb.style.color=p.ink;thumb.style.setProperty('--tile-panel',p.panel);thumb.style.setProperty('--tile-accent',p.accent);const head=node('span','hello.');head.className='siStudioPresetHead';const photo=node('span');photo.className='siStudioPresetPhoto';photo.style.borderRadius=p.photoShape==='circle'?'50%':p.photoShape==='oval'?'50%':'3px';const line=node('span');line.className='siStudioPresetLine';thumb.append(head,photo,line,node('span'));tile.append(thumb,node('span',p.name));gallery.append(tile)}fields.append(gallery);
  const savedBox=node('div');savedBox.append(node('h3','your saved layouts.'));
  const name=node('input');name.placeholder='name your layout';name.maxLength=80;name.setAttribute('aria-label','layout name');
  const list=node('div');
