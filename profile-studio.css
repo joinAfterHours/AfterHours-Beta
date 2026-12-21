@@ -218,3 +218,35 @@
 .siProfileIdentityArea{position:sticky!important;top:0;z-index:8;max-height:55dvh;overflow:auto;overscroll-behavior:contain}.siSharedPublished .siProfileIdentityArea{top:calc(var(--ah-home-header-height,50px) + 50px)!important}.siProfileIdentityArea .siSharedTabs{position:static!important}.siProfileIdentityArea .siStudioHero{flex-direction:row!important;justify-content:flex-start!important;text-align:left!important;gap:10px!important}.siProfileIdentityArea .siStudioPortrait{max-width:76px!important;max-height:76px!important;order:-1!important}.siProfileIdentityArea .siStudioHero h2{font-size:clamp(18px,5vw,28px)!important}
 
 .siProfileIdentityArea{max-height:none!important;overflow:visible!important;gap:3px!important;padding:5px!important}.siProfileIdentityArea .siStudioHero{min-height:0!important;padding:3px!important}.siProfileIdentityArea .siStudioPortrait{width:48px!important;height:48px!important;flex:0 0 48px!important}.siProfileIdentityArea [data-studio-section="about"],.siProfileIdentityArea [data-studio-section="music"]{padding:4px!important;margin:0!important}.siProfileIdentityArea [data-studio-section="music"] h3{display:none}.siProfileIdentityArea .siStudioMusicMock{display:flex!important;align-items:center!important;gap:5px!important;padding:4px!important;margin:0!important;width:100%!important;max-width:100%!important}.siProfileIdentityArea .siStudioMusicMock> :first-child{max-width:34px;max-height:34px;flex-shrink:0}.siProfileIdentityArea .siMusicInfo{flex:1;min-width:0;font-size:11px}.siProfileIdentityArea .siMusicInfo button{padding:2px 5px!important}.siProfileIdentityArea .siSharedActions,.siProfileIdentityArea .siSharedTabs{margin:2px 0!important}
+
+/* Profile Studio and published pages use the same design canvas. */
+.siStudioPreview,.siSharedPublishedPreview{box-sizing:border-box;padding:8px!important;min-width:0;overflow-wrap:anywhere}
+.siStudioPreview .siStudioMock,.siSharedPublishedPreview .siStudioMock{box-sizing:border-box;width:100%;padding:10px!important;max-width:720px}
+.siStudioPreview .siFixedProfileBackdrop{position:sticky;inset:auto;top:0;left:0;height:var(--profile-viewport-height,100%);margin-bottom:calc(-1 * var(--profile-viewport-height,100%));background-attachment:scroll}
+.siProfileIdentityArea{border:var(--profile-border);border-radius:var(--profile-radius);min-width:0}
+.siProfileIdentityArea.siIdentityTooTall{position:relative!important;top:auto!important}
+.siProfileIdentityArea .siStudioHero h2{flex:1;min-width:0}
+.siProfileIdentityArea .siProfileIdentityMeta{margin-left:auto;flex:0 1 auto;max-width:40%;overflow-wrap:anywhere;text-align:right}
+.siProfileIdentityArea .siProfileStatusButton{min-height:0!important;white-space:normal!important;text-align:right}
+.siStudioMock .siSharedActions{display:flex!important;flex-wrap:wrap;justify-content:center;gap:4px;padding:0!important;margin:2px 0!important;min-height:0!important}
+.siStudioMock .siSharedActions[data-owner=true]{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(30px,auto)}
+.siStudioMock .siSharedActions :is(button,summary){background:var(--preset-panel)!important;color:var(--shared-ink)!important;border:1px solid var(--preset-accent)!important;border-radius:8px!important;box-shadow:none!important;font:inherit!important;font-size:10px!important;min-height:32px!important;min-width:0!important;padding:5px 3px!important;margin:0!important;display:flex!important;gap:3px;align-items:center;justify-content:center;white-space:normal!important;line-height:1.2!important}
+.siStudioMock .siSharedActions svg{width:14px!important;height:14px!important;flex-shrink:0}
+.siStudioMock .siSharedTabs{display:flex!important;position:static!important;gap:4px;min-height:0!important;margin:2px 0!important;padding:4px!important;background:var(--preset-panel)!important;color:var(--shared-ink)!important;border:1px solid var(--preset-accent);border-radius:9px}
+.siStudioMock .siSharedTabs button{flex:1 1 0!important;min-width:0;display:flex!important;align-items:center;justify-content:center;gap:3px;background:var(--preset-panel)!important;color:var(--shared-ink)!important;border:0!important;border-radius:6px!important;padding:6px 3px!important;min-height:30px!important;font-size:11px!important;box-shadow:none!important;white-space:normal!important;margin:0!important;line-height:1.15!important}
+.siStudioMock .siSharedTabs button.active{background:var(--shared-ink)!important;color:var(--preset-panel)!important}
+.siStudioMock .siSharedTabs button :is(small,svg){color:inherit!important;font-size:inherit}
+.siStudioMock .siSharedTabs svg{width:17px!important;height:17px!important;flex-shrink:0}
+.siProfileIdentityArea .siStudioMusicMock{width:min(100%,var(--music-player-width,260px))!important;max-width:100%!important;margin-inline:auto!important}
+.siProfileIdentityArea .siMusicInfo button{background:var(--music-bg)!important;color:inherit!important;border:1px solid var(--music-accent)!important;border-radius:6px;min-height:24px!important;font-size:11px!important}
+.siStudioMock [data-studio-section="wall"] .siSharedWallHeading{background:var(--preset-panel);border:var(--profile-border);border-radius:var(--profile-radius);padding:7px}
+.siStudioPreview .siStudioMock .ahOwnTopFriends{color:inherit}
+@media(max-width:700px){
+ .siStudioShell .siStudioBody{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 48%}
+ .siStudioShell .siStudioBody:has(.siStudioDrawer[data-size=collapsed]){grid-template-rows:minmax(0,1fr) 44px}
+ .siStudioShell .siStudioBody:has(.siStudioDrawer[data-size=expanded]){grid-template-rows:minmax(0,1fr) 88%}
+ .siStudioShell .siStudioPreview{grid-row:1;grid-column:1;height:100%;padding:8px!important}
+ .siStudioShell .siStudioDrawer{grid-row:2;grid-column:1;position:relative;inset:auto;height:100%!important}
+ .siStudioShell[data-visitor-preview=true] .siStudioBody{display:grid;grid-template-rows:minmax(0,1fr)}
+ .siStudioShell[data-visitor-preview=true] .siStudioMock{max-width:720px}
+}
