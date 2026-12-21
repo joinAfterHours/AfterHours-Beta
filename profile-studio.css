@@ -59,3 +59,17 @@
 .siStudioShell .siStudioGrip{padding:5px;gap:5px}
 .siStudioShell .siStudioGrip button{font-size:11px;min-height:30px;padding:5px 12px}
 }
+
+.siStudioShell[data-theme=dark]{--studio-bg:#181819;--studio-ink:#eeeae5;--studio-line:#39393c;color-scheme:dark}
+.siStudioShell[data-theme=dark] .siStudioFields :is(input,select){background:#252527;color:#eeeae5}
+.siStudioShell[data-theme=dark] button[aria-pressed=true]{background:#eeeae5;color:#181819}
+.siStudioShell[data-theme=dark] .siStudioStatus{color:#aaa6a0}
+.siStudioShell[data-theme=dark] .siStudioActions button:last-child{background:#eeeae5;color:#181819}
+.siStudioTopTools{display:flex;gap:5px}
+.siStudioPresetGallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.siStudioShell .siStudioPresetTile{display:grid;gap:5px;text-align:left;white-space:normal;padding:5px;margin:0;font-size:11px;min-width:0}
+.siStudioPresetThumb{display:grid;grid-template-columns:25% 1fr;grid-template-rows:15px 18px 12px;gap:3px;padding:6px;border-radius:5px;overflow:hidden}
+.siStudioPresetHead{grid-column:1/-1;font-weight:800;font-size:11px;line-height:1}
+.siStudioPresetPhoto{background:var(--tile-accent);grid-row:2/4}
+.siStudioPresetLine,.siStudioPresetThumb>span:last-child{background:var(--tile-panel);border:1px solid var(--tile-accent);border-radius:2px}
+.siStudioShell[data-theme=dark] .siStudioPreview{color-scheme:light}
