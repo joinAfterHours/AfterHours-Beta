@@ -1,597 +1,289 @@
-// Design catalog only: pending assets must not be represented as finished artwork.
-export const GRAPHICS_CATALOG=[
-  {
-    "id": "collection-1",
-    "name": "glitter graphics",
-    "styles": [
-      {
-        "id": "g1-1",
-        "name": "glitter hearts",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g1-2",
-        "name": "sparkly butterflies",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g1-3",
-        "name": "angel wings",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g1-4",
-        "name": "glitter bows",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g1-5",
-        "name": "sparkly cherries",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g1-6",
-        "name": "glitter roses",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g1-7",
-        "name": "crowns & tiaras",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g1-8",
-        "name": "glitter lips",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g1-9",
-        "name": "celestial moons",
-        "assetStatus": "pending"
-      }
-    ]
-  },
-  {
-    "id": "collection-2",
-    "name": "blinkies and stamps",
-    "styles": [
-      {
-        "id": "g2-1",
-        "name": "personality badges",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g2-2",
-        "name": "music lover",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g2-3",
-        "name": "zodiac signs",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g2-4",
-        "name": "relationship status",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g2-5",
-        "name": "internet nostalgia",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g2-6",
-        "name": "cute & girly",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g2-7",
-        "name": "sarcastic sayings",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g2-8",
-        "name": "mood badges",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g2-9",
-        "name": "gaming & hobbies",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g2-10",
-        "name": "coffee & caffeine",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g2-11",
-        "name": "book lovers",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g2-12",
-        "name": "custom name blinkies",
-        "assetStatus": "pending"
-      }
-    ]
-  },
-  {
-    "id": "collection-3",
-    "name": "decorative dividers",
-    "styles": [
-      {
-        "id": "g3-1",
-        "name": "minimal hearts",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g3-2",
-        "name": "ribbons & bows",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g3-3",
-        "name": "sparkly stars",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g3-4",
-        "name": "butterflies",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g3-5",
-        "name": "floral vines",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g3-6",
-        "name": "lace",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g3-7",
-        "name": "pearls & beads",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g3-8",
-        "name": "glitter lines",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g3-9",
-        "name": "celestial",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g3-10",
-        "name": "hand-drawn swirls",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g3-11",
-        "name": "pixel hearts",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g3-12",
-        "name": "scalloped edges",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g3-13",
-        "name": "torn paper",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g3-14",
-        "name": "gothic & grunge",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g3-15",
-        "name": "music notes",
-        "assetStatus": "pending"
-      }
-    ]
-  },
-  {
-    "id": "collection-4",
-    "name": "pixel graphics",
-    "styles": [
-      {
-        "id": "g4-1",
-        "name": "pixel hearts",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g4-2",
-        "name": "tiny animals",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g4-3",
-        "name": "retro computers",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g4-4",
-        "name": "pixel flowers",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g4-5",
-        "name": "stars & moons",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g4-6",
-        "name": "pixel food & drinks",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g4-7",
-        "name": "handheld games",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g4-8",
-        "name": "tiny ghosts",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g4-9",
-        "name": "pixel bows",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g4-10",
-        "name": "music & headphones",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g4-11",
-        "name": "pixel butterflies",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g4-12",
-        "name": "weather & clouds",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g4-13",
-        "name": "pixel books",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g4-14",
-        "name": "tiny fashion accessories",
-        "assetStatus": "pending"
-      }
-    ]
-  },
-  {
-    "id": "collection-5",
-    "name": "quotes and sayings",
-    "styles": [
-      {
-        "id": "g5-1",
-        "name": "sarcastic & sassy",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g5-2",
-        "name": "unbothered",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g5-3",
-        "name": "chaotic humor",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g5-4",
-        "name": "soft & sentimental",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g5-5",
-        "name": "friendship",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g5-6",
-        "name": "love & romance",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g5-7",
-        "name": "heartbreak",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g5-8",
-        "name": "self-love",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g5-9",
-        "name": "introvert energy",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g5-10",
-        "name": "mom life",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g5-11",
-        "name": "nostalgia",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g5-12",
-        "name": "petty & playful",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g5-13",
-        "name": "late night thoughts",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g5-14",
-        "name": "music & feelings",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g5-15",
-        "name": "dark humor",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g5-16",
-        "name": "custom quotes",
-        "assetStatus": "pending"
-      }
-    ]
-  },
-  {
-    "id": "collection-6",
-    "name": "animated graphics",
-    "styles": [
-      {
-        "id": "g6-1",
-        "name": "fluttering butterflies",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g6-2",
-        "name": "twinkling stars",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g6-3",
-        "name": "beating hearts",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g6-4",
-        "name": "floating bubbles",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g6-5",
-        "name": "falling petals",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g6-6",
-        "name": "dancing animals",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g6-7",
-        "name": "spinning records",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g6-8",
-        "name": "glowing moons",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g6-9",
-        "name": "floating kisses",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g6-10",
-        "name": "shooting stars",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g6-11",
-        "name": "floating bows",
-        "assetStatus": "pending"
-      }
-    ]
-  },
-  {
-    "id": "collection-7",
-    "name": "little doodles",
-    "styles": [
-      {
-        "id": "g7-1",
-        "name": "scribbled hearts",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g7-2",
-        "name": "hand-drawn stars",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g7-3",
-        "name": "little bows",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g7-4",
-        "name": "messy arrows",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g7-5",
-        "name": "hand-drawn flowers",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g7-6",
-        "name": "little smiley faces",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g7-7",
-        "name": "sun & moon",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g7-8",
-        "name": "swirls & squiggles",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g7-9",
-        "name": "little butterflies",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g7-10",
-        "name": "handwritten annotations",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g7-11",
-        "name": "little sparkles",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g7-12",
-        "name": "lipstick kisses",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g7-13",
-        "name": "scribbled clouds",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g7-14",
-        "name": "tiny botanical doodles",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g7-15",
-        "name": "hand-drawn frames",
-        "assetStatus": "pending"
-      }
-    ]
-  },
-  {
-    "id": "collection-8",
-    "name": "decorative lettering",
-    "styles": [
-      {
-        "id": "g8-1",
-        "name": "glitter lettering",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g8-2",
-        "name": "chrome & metallic",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g8-3",
-        "name": "bubble lettering",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g8-4",
-        "name": "handwritten script",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g8-5",
-        "name": "retro groovy lettering",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g8-6",
-        "name": "rhinestone lettering",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g8-7",
-        "name": "pixel lettering",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g8-8",
-        "name": "neon lettering",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g8-9",
-        "name": "outlined lettering",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g8-10",
-        "name": "cutout magazine letters",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g8-11",
-        "name": "soft gradient lettering",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g8-12",
-        "name": "gothic lettering",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g8-13",
-        "name": "puffy 3D lettering",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g8-14",
-        "name": "heart embellished lettering",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g8-15",
-        "name": "vintage typewriter",
-        "assetStatus": "pending"
-      },
-      {
-        "id": "g8-16",
-        "name": "decorative initials",
-        "assetStatus": "pending"
-      }
-    ]
-  }
+import {normalizeSections} from './profile-studio-sections.js';
+
+// Collection and style order defines the IDs stored in profile customization.
+const collections = [
+  ["glitter graphics", [
+    "glitter hearts",
+    "sparkly butterflies",
+    "angel wings",
+    "glitter bows",
+    "sparkly cherries",
+    "glitter roses",
+    "crowns & tiaras",
+    "glitter lips",
+    "celestial moons"
+  ]],
+  ["blinkies and stamps", [
+    ["personality badges", "one of a kind", "bubblegum"],
+    ["music lover", "music is life", "equalizer"],
+    ["zodiac signs", "written in the stars", "stardust"],
+    ["relationship status", "love looks good", "valentine"],
+    ["internet nostalgia", "internet kid", "terminal"],
+    ["cute & girly", "pretty little things", "coquette"],
+    ["sarcastic sayings", "not today", "scene"],
+    ["mood badges", "in my feelings", "indigo"],
+    ["gaming & hobbies", "game on", "arcade"],
+    ["coffee & caffeine", "coffee first", "coffee"],
+    ["book lovers", "one more chapter", "library"],
+    ["custom name blinkies", "your name", "cherries"]
+  ]],
+  ["decorative dividers", [
+    "minimal hearts",
+    "ribbons & bows",
+    "sparkly stars",
+    "butterflies",
+    "floral vines",
+    "lace",
+    "pearls & beads",
+    "glitter lines",
+    "celestial",
+    "hand-drawn swirls",
+    "pixel hearts",
+    "scalloped edges",
+    "torn paper",
+    "gothic & grunge",
+    "music notes"
+  ]],
+  ["pixel graphics", [
+    "pixel hearts",
+    "tiny animals",
+    "retro computers",
+    "pixel flowers",
+    "stars & moons",
+    "pixel food & drinks",
+    "handheld games",
+    "tiny ghosts",
+    "pixel bows",
+    "music & headphones",
+    "pixel butterflies",
+    "weather & clouds",
+    "pixel books",
+    "tiny fashion accessories"
+  ]],
+  ["quotes and sayings", [
+    ["sarcastic & sassy", "professionally unimpressed", "sassy"],
+    ["unbothered", "peace looks good on me", "quiet"],
+    ["chaotic humor", "currently buffering", "buffer"],
+    ["soft & sentimental", "keep the little moments", "postcard"],
+    ["friendship", "my people, my peace", "friendship"],
+    ["love & romance", "you feel like home", "valentine"],
+    ["heartbreak", "some chapters end", "heartbreak"],
+    ["self-love", "be your own favorite", "self-love"],
+    ["introvert energy", "social battery: low", "battery"],
+    ["mom life", "tiny humans, big feelings", "notebook"],
+    ["nostalgia", "take me back to dial-up", "dial-up"],
+    ["petty & playful", "cute but not convinced", "petty"],
+    ["late night thoughts", "the moon knows", "nocturne"],
+    ["music & feelings", "feelings on repeat", "mixtape"],
+    ["dark humor", "laughing through the chaos", "dark-humor"],
+    ["custom quotes", "your words here", "your-quote"]
+  ]],
+  ["animated graphics", [
+    "fluttering butterflies",
+    "twinkling stars",
+    "beating hearts",
+    "floating bubbles",
+    "falling petals",
+    "dancing animals",
+    "spinning records",
+    "glowing moons",
+    "floating kisses",
+    "shooting stars",
+    "floating bows"
+  ]],
+  ["little doodles", [
+    "scribbled hearts",
+    "hand-drawn stars",
+    "little bows",
+    "messy arrows",
+    "hand-drawn flowers",
+    "little smiley faces",
+    "sun & moon",
+    "swirls & squiggles",
+    "little butterflies",
+    "handwritten annotations",
+    "little sparkles",
+    "lipstick kisses",
+    "scribbled clouds",
+    "tiny botanical doodles",
+    "hand-drawn frames"
+  ]],
+  ["decorative lettering", [
+    ["glitter lettering", "star girl", "glitter-type"],
+    ["chrome & metallic", "angel", "chrome"],
+    ["bubble lettering", "too cute", "bubble-type"],
+    ["handwritten script", "lovely.", "script"],
+    ["retro groovy lettering", "daydream", "groovy-type"],
+    ["rhinestone lettering", "princess", "rhinestone"],
+    ["pixel lettering", "level up", "pixel-type"],
+    ["neon lettering", "after dark", "neon-type"],
+    ["outlined lettering", "main character", "outlined-type"],
+    ["cutout magazine letters", "scene queen", "cutout-type"],
+    ["soft gradient lettering", "soft heart", "gradient-type"],
+    ["gothic lettering", "emo forever", "gothic-type"],
+    ["puffy 3D lettering", "sweet talk", "puffy-type"],
+    ["heart embellished lettering", "babygirl", "heart-type"],
+    ["vintage typewriter", "love notes", "typewriter"],
+    ["decorative initials", "A", "initial"]
+  ]]
 ];
-export const GRAPHIC_PLACEMENTS=['under name','inside section','between sections'];
-export function normalizeGraphic(item){
- const style=GRAPHICS_CATALOG.flatMap(g=>g.styles).find(s=>s.id===item.styleId);
- if(!style)throw new Error('Unknown graphic style');
- return {styleId:style.id,placement:GRAPHIC_PLACEMENTS.includes(item.placement)?item.placement:'inside section',sectionId:String(item.sectionId||'').slice(0,80),size:['small','medium','large'].includes(item.size)?item.size:'medium',alignment:['left','center','right'].includes(item.alignment)?item.alignment:'center',opacity:Math.max(0,Math.min(100,Number.isFinite(Number(item.opacity))?Number(item.opacity):100)),animated:item.animated===true,text:typeof item.text==='string'?item.text.slice(0,120):''};
+
+const imageSizes = {1: [240, 184], 3: [576, 88], 4: [160, 144], 6: [240, 184], 7: [200, 160]};
+export const GRAPHICS_CATALOG = collections.map(([name, styles], collectionIndex) => {
+  const group = collectionIndex + 1;
+  return {
+    id: 'collection-' + group,
+    name,
+    styles: styles.map((entry, index) => {
+      const [name, text, finish] = typeof entry === 'string' ? [entry] : entry;
+      return {
+        id: 'g' + group + '-' + (index + 1),
+        group,
+        name,
+        text,
+        finish,
+        imageSize: imageSizes[group],
+        animated: group === 6,
+        editable: group === 5 || group === 8 || (group === 2 && index === 11)
+      };
+    })
+  };
+});
+
+const stylesById = new Map(GRAPHICS_CATALOG.flatMap(({styles}) => styles.map(style => [style.id, style])));
+export const getGraphicStyle = id => stylesById.get(id);
+export const GRAPHIC_PLACEMENTS = ['under name', 'inside section', 'between sections'];
+export const GRAPHIC_LIMIT = 30;
+
+export function normalizeGraphic(item) {
+  const style = getGraphicStyle(item?.styleId);
+  if (!style) throw new Error('Unknown graphic style');
+  const opacity = Number(item.opacity);
+  return {
+    styleId: style.id,
+    placement: GRAPHIC_PLACEMENTS.includes(item.placement) ? item.placement : 'inside section',
+    sectionId: String(item.sectionId || '').slice(0, 80),
+    size: ['small', 'medium', 'large'].includes(item.size) ? item.size : 'medium',
+    alignment: ['left', 'center', 'right'].includes(item.alignment) ? item.alignment : 'center',
+    opacity: Math.max(0, Math.min(100, Number.isFinite(opacity) ? opacity : 100)),
+    animated: item.animated === true,
+    text: typeof item.text === 'string' ? item.text.slice(0, 120) : ''
+  };
+}
+
+export function profileGraphics(items) {
+  return Array.isArray(items) ? items.slice(0, GRAPHIC_LIMIT)
+    .filter(item => getGraphicStyle(item?.styleId))
+    .map(normalizeGraphic) : [];
+}
+
+export function visibleGraphicSections(sections) {
+  return normalizeSections(sections).filter(section => section.visible);
+}
+
+// Older drafts store an index into the visible sections. New selections store the section ID.
+export function graphicSectionId(graphic, sections) {
+  if (/^\d+$/.test(graphic.sectionId)) return (sections[Number(graphic.sectionId)] || sections[0])?.id;
+  return graphic.sectionId || sections[0]?.id;
+}
+
+export function graphicSectionTargets(graphics, sections) {
+  return new Set(graphics.filter(graphic => graphic.placement !== 'under name')
+    .map(graphic => graphicSectionId(graphic, sections))
+    .filter(Boolean));
+}
+
+export function graphicArt(graphic, {gallery = false} = {}) {
+  const style = getGraphicStyle(graphic.styleId);
+  const art = document.createElement('span');
+  art.className = 'siGraphicArt';
+  art.dataset.art = style.id;
+  art.dataset.group = style.group;
+  if (gallery) art.setAttribute('aria-hidden', 'true');
+  if (style.animated || style.group === 2) {
+    art.dataset.motion = gallery ? 'preview' : style.group === 2 || graphic.animated ? 'on' : 'off';
+  }
+
+  if (style.imageSize) {
+    const img = document.createElement('img');
+    img.className = 'siGraphicImage';
+    [img.width, img.height] = style.imageSize;
+    img.alt = gallery ? '' : style.name;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.src = new URL('./assets/profile-graphics/' + style.id + '.webp', import.meta.url).href;
+    art.append(img);
+  } else {
+    art.dataset.finish = style.finish;
+    const text = document.createElement('span');
+    text.className = 'siGraphicText';
+    text.dir = 'auto';
+    const value = graphic.text || style.text;
+    text.textContent = value;
+    if (style.finish === 'cutout-type') {
+      art.setAttribute('role', 'img');
+      art.setAttribute('aria-label', value);
+      text.setAttribute('aria-hidden', 'true');
+      text.replaceChildren();
+      const segmenter = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter() : null;
+      for (const word of value.split(/(\s+)/)) {
+        if (!word.trim()) {
+          text.append(word);
+          continue;
+        }
+        const block = document.createElement('span');
+        block.className = 'siGraphicCutoutWord';
+        const letters = segmenter ? Array.from(segmenter.segment(word), part => part.segment) : Array.from(word);
+        for (const letter of letters) {
+          const piece = document.createElement('span');
+          piece.className = 'siGraphicCutoutLetter';
+          piece.textContent = letter;
+          block.append(piece);
+        }
+        text.append(block);
+      }
+    }
+    art.append(text);
+  }
+  return art;
+}
+
+export function placeProfileGraphics(graphics, {title, sectionGrid, sections}) {
+  const sectionElements = new Map(Array.from(sectionGrid.children, element => [element.dataset.studioSection, element]));
+  const afterSections = new Map();
+  let nameSlot;
+  for (const graphic of graphics) {
+    let slot;
+    if (graphic.placement === 'under name') {
+      if (!title) continue;
+      if (!nameSlot) {
+        nameSlot = document.createElement('div');
+        nameSlot.className = 'siGraphicUnderName';
+        title.after(nameSlot);
+      }
+      slot = nameSlot;
+    } else {
+      const sectionId = graphicSectionId(graphic, sections);
+      const target = sectionElements.get(sectionId);
+      if (!target) continue;
+      slot = target;
+      if (graphic.placement === 'between sections') {
+        if (!afterSections.has(sectionId)) {
+          const row = document.createElement('div');
+          row.className = 'siGraphicBetweenSections';
+          target.after(row);
+          afterSections.set(sectionId, row);
+        }
+        slot = afterSections.get(sectionId);
+      }
+    }
+
+    const placement = document.createElement('div');
+    placement.className = 'siGraphicPlacement';
+    placement.dataset.size = graphic.size;
+    placement.style.textAlign = graphic.alignment;
+    placement.style.opacity = graphic.opacity / 100;
+    placement.append(graphicArt(graphic));
+    slot.append(placement);
+  }
 }
