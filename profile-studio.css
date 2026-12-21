@@ -222,3 +222,13 @@
 @media(max-width:700px){.siStudioShell .siStudioActions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;overflow:visible;max-height:none;touch-action:auto}.siStudioShell .siStudioActions button{min-width:0;width:100%;font-size:11px;padding:5px 3px;white-space:normal;line-height:1.15;height:auto;min-height:32px}.siStudioShell .siStudioFontGallery{grid-auto-rows:minmax(78px,auto)}.siStudioShell .siStudioFontGallery button{min-height:78px}.siStudioShell .siStudioFontSample{font-size:17px}}
 
 .siStudioMusicMock{margin-inline:auto!important;max-width:100%;box-sizing:border-box}
+
+.siPublishedStudio{padding:12px!important;box-sizing:border-box}
+.siPublishedStudio .siPublishedHero{padding:18px 12px!important;margin:0 0 12px!important;gap:10px!important;background:var(--preset-panel)!important;border:1px solid var(--preset-accent);border-radius:12px}
+.siPublishedStudio .myidentity h2,.siPublishedStudio .myidentity h2 *{background:none!important;-webkit-text-fill-color:currentColor!important}
+.siPublishedStudio .myidentity h2 *{color:inherit!important}
+.siPublishedStudio .myidentity small{color:inherit!important;opacity:.8}
+.siPublishedStudio .ahProfileButtons,.siPublishedStudio .myshortcuts{background:var(--preset-panel)!important;color:inherit!important;border-radius:10px;padding:8px!important;margin:8px 0!important;gap:6px}
+.siPublishedStudio .ahProfileButtons button,.siPublishedStudio .ahProfileButtons summary,.siPublishedStudio .myshortcuts button{background:var(--preset-panel)!important;color:inherit!important;border-color:var(--preset-accent)!important;text-shadow:none!important}
+.siPublishedStudio .siPublishedSections h3{margin:0 0 10px!important;color:inherit!important}
+.siPublishedStudio .siPublishedSections .myabout,.siPublishedStudio .siPublishedSections .ahMusicWrap{margin:0!important;padding:0!important;background:transparent!important;border:0!important}
