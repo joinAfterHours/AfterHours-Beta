@@ -172,6 +172,23 @@ body[data-mode=light]{color-scheme:light;--bg:#faf9f7;--panel:#fff;--raised:#f0e
 @media(min-width:720px){.wall-column{max-width:560px}.post{padding:12px 13px}.homepage-columns:has(.personal-sections>:not([hidden])){grid-template-columns:minmax(280px,340px) minmax(0,1fr)}.homepage-columns:not(:has(.personal-sections>:not([hidden]))){grid-template-columns:1fr;max-width:520px;margin:auto}.homepage-columns:not(:has(.personal-sections>:not([hidden]))) .personal-sections{display:none}}
 @media(max-width:380px){.favorites .friend-peek{gap:2px}.favorites .friend-peek .friend-icon{width:22px;height:22px}.favorite-count{font-size:10px}}
 
+
+/* Default editable sections, grouped apart from the identity card. */
+.pinned-section:has(.pinned-empty){background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:11px}
+.pinned-section:has(.pinned-empty) .pinned-heading{background:none!important;padding:0!important;border:0!important}
+.pinned-empty{padding:0;border:0;border-radius:0;display:flex;justify-content:space-between;align-items:center;gap:9px;min-height:32px;color:var(--muted);font-size:12px}
+.pin-empty-link{display:flex;align-items:center;gap:3px;white-space:nowrap;color:var(--site-accent-text);font-size:12px;min-height:32px}
+.pin-empty-link .icon{width:15px;height:15px;order:2}
+.sample-header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sample-header h3{overflow-wrap:anywhere;margin:0;min-width:0}
+.sample-header button{display:flex;align-items:center;gap:4px;color:var(--site-accent-text);font-size:12px;min-height:32px;white-space:nowrap}
+.sample-header button .icon{width:14px;height:14px}
+.sample-help{font-size:13px;line-height:1.4;color:var(--muted);margin:4px 0 0;overflow-wrap:anywhere}
+.sample-content{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45;font-size:14px;padding-top:6px}
+.sample-graphic{text-align:center;font-size:28px;letter-spacing:6px;line-height:1.3;color:var(--site-accent-text);padding:10px 0 3px}
+.dialog-content select{background:var(--raised);border:1px solid var(--line);color:var(--ink);border-radius:8px;font:inherit;padding:8px;min-height:38px;width:100%}
+@media(min-width:720px){.homepage-columns{grid-template-columns:minmax(280px,345px) minmax(0,1fr)}}
+
 </style>
 </head>
 <body>
@@ -246,14 +263,15 @@ body[data-mode=light]{color-scheme:light;--bg:#faf9f7;--panel:#fff;--raised:#f0e
         <button type="button" id="owner-preview">exit guest view.</button>
       </div>
     </section>
+    <button class="feed-link" type="button" id="see-feed"><span class="feed-link-icon"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></span><span><strong>my feed.</strong><small id="activity-count">0 updates</small></span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+  </div>
+  <div class="personal-sections">
+    <section class="pinned-section" id="pinned-section" aria-label="Pinned wall posts"><h3 class="pinned-heading"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>pinned.</h3><div class="pinned-list" id="pinned-list"></div></section>
     <details class="favorites" id="favorites">
       <summary><strong>favorites.</strong><span class="friend-peek" id="favorite-peek" aria-hidden="true"></span><small id="favorite-count" class="favorite-count">0/4</small><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
       <div id="favorite-list"></div><button class="favorite-edit" id="edit-favorites" type="button">edit favorites.</button>
     </details>
-    <button class="feed-link" type="button" id="see-feed"><span class="feed-link-icon"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></span><span><strong>my feed.</strong><small id="activity-count">0 updates</small></span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
-  </div>
-  <div class="personal-sections">
-    <section class="pinned-section" id="pinned-section" aria-label="Pinned wall posts" hidden><h3 class="pinned-heading"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>pinned.</h3><div class="pinned-list" id="pinned-list"></div></section>
+    <section class="personal-tile sample-section" id="sample-section"><div class="sample-header"><h3 class="section-name" id="sample-title">sample section 1.</h3><button type="button" id="edit-sample-section" aria-label="Edit sample section"><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg> edit.</button></div><p class="sample-help" id="sample-help">this section is optional! give it your own name, add text, photos, graphics & more, or remove it from your page completely.</p><div id="sample-content" class="sample-content" hidden></div><div id="sample-graphic" class="sample-graphic" hidden></div></section>
     <div id="cute-divider" class="cute-divider" aria-hidden="true" hidden><span>✧</span><span>♡</span><span>✧</span></div>
     <section class="personal-tile" id="interest-tile"><h3 class="section-name">little things.</h3><div class="interest-list"><span>late nights</span><span>music</span><span>nostalgia</span><span>coffee</span></div></section>
     <section class="personal-tile mood-tile" id="mood-tile"><div><h3 class="section-name">current mood.</h3><p>in my cozy era.</p></div><span class="mood-heart" aria-hidden="true">♡</span></section>
@@ -317,6 +335,7 @@ body[data-mode=light]{color-scheme:light;--bg:#faf9f7;--panel:#fff;--raised:#f0e
   let filter='all',activeTab='page',profileTheme='default';
   const seedFriends=[{name:'jules',tone:0},{name:'morgan',tone:1},{name:'riley',tone:2},{name:'sam',tone:0},{name:'taylor',tone:1},{name:'casey',tone:2}];
   const MAX_FAVORITES=4;let favoriteNames=[];
+  const defaultSample=()=>({title:'sample section 1.',content:'',graphic:'none',visible:true});let sampleSection=defaultSample();
   let empty=false,guest=false,profile={name:'alex',bio:'just here for the nostalgia.',song:'',artist:''},friends=[...seedFriends],posts=[],nextId=20,attachment=null,toastTimer=0,friendRequested=false;
   const newPost=p=>({pinned:false,pinStyle:'classic',...p,liked:false,comments:[],commentsOpen:false,saved:false});
   const freshPosts=()=>seedPosts.map(p=>newPost(p));
@@ -360,7 +379,8 @@ body[data-mode=light]{color-scheme:light;--bg:#faf9f7;--panel:#fff;--raised:#f0e
   }
   function renderPinned(){
     const pinned=posts.filter(p=>p.pinned&&p.type==='wall'&&p.author!=='alex');
-    $('pinned-section').hidden=!pinned.length;
+    $('pinned-section').hidden=guest&&!pinned.length;
+    if(!pinned.length){const card=DOM('div',undefined,'pinned-card pinned-empty');card.append(DOM('span','pin a special wall post to keep it here.'),control('view wall.','chevron',()=>{setFilter('wall');activateTab('feed')},'pin-empty-link'));$('pinned-list').replaceChildren(card);return}
     $('pinned-list').replaceChildren(...pinned.map(post=>{
       const card=DOM('article',undefined,'pinned-card');card.dataset.pinStyle=post.pinStyle||'classic';
       const header=DOM('div',undefined,'pinned-head'),by=DOM('div',undefined,'pinned-by');
@@ -378,6 +398,31 @@ body[data-mode=light]{color-scheme:light;--bg:#faf9f7;--panel:#fff;--raised:#f0e
     const remove=control('unpin from page.','close',()=>{post.pinned=false;renderWall();exitDialog();say('unpinned from your page.')},'settings-row');form.append(remove);dialog('customize pinned post.',form);
   }
   $('edit-favorites').addEventListener('click',editFavorites);
+  const sampleGraphics={none:'',hearts:'♡ ♥ ♡',sparkles:'✧ ✦ ✧',stars:'☆ ★ ☆',flowers:'❀ ✿ ❀'};
+  function renderSample(){
+    const filled=!!sampleSection.content.trim()||sampleSection.graphic!=='none';
+    $('sample-section').hidden=!sampleSection.visible||(guest&&!filled);
+    $('sample-title').textContent=sampleSection.title;
+    $('sample-help').hidden=guest||filled;
+    $('sample-content').textContent=sampleSection.content;$('sample-content').hidden=!sampleSection.content.trim();
+    $('sample-graphic').textContent=sampleGraphics[sampleSection.graphic]||'';$('sample-graphic').hidden=sampleSection.graphic==='none';
+    $('edit-sample-section').hidden=guest;
+  }
+  function editSample(){
+    if(guest)return;
+    const title=field('section name',sampleSection.title),content=field('what goes in this section?',sampleSection.content,true);
+    const graphicsLabel=DOM('label','add a graphic.');const graphic=DOM('select');graphic.setAttribute('aria-label','Sample graphic');
+    for(const [key,display] of Object.entries(sampleGraphics)){const option=DOM('option',key==='none'?'no graphic':display+'  '+key);option.value=key;graphic.append(option)}
+    graphic.value=sampleSection.graphic;graphicsLabel.append(graphic);
+    const form=DOM('form',undefined,'dialog-content');
+    const save=DOM('button','save section.','primary-button');save.type='submit';
+    const remove=control('remove section from page.','close',()=>{sampleSection.visible=false;renderSample();exitDialog();say('section removed from your page.')},'settings-row');
+    form.append(title.label,content.label,graphicsLabel,save,remove);
+    form.onsubmit=e=>{e.preventDefault();sampleSection={visible:true,title:title.input.value.trim()||'sample section 1.',content:content.input.value.trim(),graphic:graphic.value};renderSample();exitDialog();say('section updated.')};
+    dialog('make this section yours.',form)
+  }
+  $('edit-sample-section').addEventListener('click',editSample);
+
   function createPost(post){
     const card=DOM('article',undefined,'post'),head=DOM('div',undefined,'post-head'),by=DOM('span',undefined,'post-author');
     const own=post.author==='alex';const author=own?profile.name:post.author;
@@ -411,19 +456,19 @@ body[data-mode=light]{color-scheme:light;--bg:#faf9f7;--panel:#fff;--raised:#f0e
     activeTab=name;$('activity-column').hidden=name==='page';
     if(scroll)$('profile-main').scrollTop=0;
   }
-  function setGuest(v){guest=v;renderIdentity();renderFriends();renderWall();$('compose-select-label').hidden=v;$('composer').classList.toggle('guest-composer',v);$('post-kind').value='wall';say(v?'guest view · preview only':'back to your page.')}
+  function setGuest(v){guest=v;renderIdentity();renderFriends();renderWall();renderSample();$('compose-select-label').hidden=v;$('composer').classList.toggle('guest-composer',v);$('post-kind').value='wall';say(v?'guest view · preview only':'back to your page.')}
   function clearAttachment(release=false){if(release&&attachment)URL.revokeObjectURL(attachment);attachment=null;$('photo-input').value='';$('attachment-preview').hidden=true;$('attachment-preview').replaceChildren();updatePublish()}
   function updatePublish(){$('publish').disabled=!$('post-text').value.trim()&&!attachment}
   function setEmpty(v){
-    empty=v;guest=false;$('compose-select-label').hidden=false;$('composer').classList.remove('guest-composer');for(const post of posts)if(post.photo)URL.revokeObjectURL(post.photo);
+    empty=v;sampleSection=defaultSample();guest=false;$('compose-select-label').hidden=false;$('composer').classList.remove('guest-composer');for(const post of posts)if(post.photo)URL.revokeObjectURL(post.photo);
     clearAttachment(true);$('post-text').value='';profile={name:'alex',bio:v?'':'just here for the nostalgia.',song:'',artist:''};friends=v?[]:[...seedFriends];favoriteNames=v?[]:seedFriends.slice(0,MAX_FAVORITES).map(f=>f.name);posts=v?[]:freshPosts();friendRequested=false;$('add-friend').replaceChildren(icon('people'),document.createTextNode('add friend.'));$('favorites').open=false;
-    $('toggle-example').textContent=v?'sample profile':'default profile';$('toggle-example').setAttribute('aria-pressed',String(!v));$('interest-tile').hidden=v;$('mood-tile').hidden=v;setProfileTheme('default');setFilter('all');renderIdentity();renderFriends();renderWall();activateTab('page',true);
+    $('toggle-example').textContent=v?'sample profile':'default profile';$('toggle-example').setAttribute('aria-pressed',String(!v));$('interest-tile').hidden=v;$('mood-tile').hidden=v;setProfileTheme('default');setFilter('all');renderIdentity();renderFriends();renderWall();renderSample();activateTab('page',true);
   }
   for(const button of document.querySelectorAll('[data-tab]'))button.addEventListener('click',()=>activateTab(button.dataset.tab));
   $('toggle-example').addEventListener('click',()=>setEmpty(!empty));
   $('edit-profile').addEventListener('click',()=>{const n=field('display name',profile.name),b=field('about me',profile.bio,true);editForm('edit profile.',[n,b],()=>{profile.name=n.input.value.trim().replace(/\.+$/,'').slice(0,40)||'alex';profile.bio=b.input.value.trim();renderIdentity();renderWall()})});
   $('edit-music').addEventListener('click',()=>{const n=field('song title',profile.song),a=field('artist',profile.artist);editForm('profile song (demo).',[n,a],()=>{profile.song=n.input.value.trim();profile.artist=a.input.value.trim();renderIdentity()})});
-  $('open-studio').addEventListener('click',()=>{const wrap=DOM('div',undefined,'dialog-content');const a=control('default profile.','user',()=>{setProfileTheme('default');exitDialog()},'settings-row'),b=control('personalized profile.','heart',()=>{setProfileTheme('personalized');exitDialog()},'settings-row');wrap.append(a,b,DOM('p','Site appearance and profile decoration are separate. This changes the demo profile only.'));dialog('make it yours.',wrap)});
+  $('open-studio').addEventListener('click',()=>{const wrap=DOM('div',undefined,'dialog-content');const a=control('default profile.','user',()=>{setProfileTheme('default');exitDialog()},'settings-row'),b=control('personalized profile.','heart',()=>{setProfileTheme('personalized');exitDialog()},'settings-row');const section=control(sampleSection.visible?'edit sample section.':'restore sample section.','pencil',()=>{exitDialog();if(!sampleSection.visible){sampleSection.visible=true;renderSample();say('section restored.')}else editSample()},'settings-row');wrap.append(a,b,section,DOM('p','Site appearance and profile decoration are separate. This changes the demo profile only.'));dialog('make it yours.',wrap)});
   $('guest-preview').addEventListener('click',()=>setGuest(true));$('owner-preview').addEventListener('click',()=>setGuest(false));
   $('guest-message').addEventListener('click',()=>info('message.','This is an isolated example. No message will be sent to anyone.'));
   $('add-friend').addEventListener('click',()=>{friendRequested=!friendRequested;$('add-friend').replaceChildren(icon('people'),document.createTextNode(friendRequested?'requested.':'add friend.'));say('preview only · no real request sent')});
