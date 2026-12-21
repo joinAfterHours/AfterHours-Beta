@@ -3640,3 +3640,25 @@ await mod.openProfileStudio({client:ahClient,userId:uid,initial:{studioStyle:dat
 .siStudioMock .siProfileIdentityMeta .siProfileStatusButton{display:inline-flex;align-items:center;justify-content:flex-end;gap:4px;color:var(--shared-ink)!important;opacity:1}
 .siProfileStatusDot{display:inline-block;flex:0 0 7px;width:7px;height:7px;border-radius:50%;border:1px solid color-mix(in srgb,var(--shared-ink) 45%,transparent)}
 </style>
+
+<style id="si-profile-wall-controls-polish">
+:is(.siSharedPublished,.siStudioPreview) .siStudioMock .ahSharedWall .ahSharedPhotoTools>button[aria-label="Add photos"],
+:is(.siSharedPublished,.siStudioPreview) .siStudioMock .ahSharedWall .ahFeedComposer>button[aria-label="Publish post"]{
+ display:inline-flex!important;align-items:center;justify-content:center;box-sizing:border-box;
+ flex:0 0 40px!important;width:40px!important;min-width:40px!important;max-width:40px!important;
+ height:40px!important;min-height:40px!important;max-height:40px!important;
+ padding:0!important;gap:0!important;white-space:nowrap!important;overflow:hidden;font-size:0!important;line-height:1!important
+}
+:is(.siSharedPublished,.siStudioPreview) .siStudioMock .ahSharedWall .ahSharedPhotoTools>button[aria-label="Add photos"] svg,
+:is(.siSharedPublished,.siStudioPreview) .siStudioMock .ahSharedWall .ahFeedComposer>button[aria-label="Publish post"] svg{
+ display:block!important;width:20px!important;height:20px!important;flex:0 0 20px!important;color:inherit!important
+}
+/* Photo counters and arrows sit on a dark overlay, independent of the profile ink color. */
+:is(.siSharedPublished,.siStudioPreview) .siStudioMock .ahSlideControls button,
+:is(.siSharedPublished,.siStudioPreview) .siStudioMock .ahSlideControls small{
+ color:#fff!important;background:#151515e6!important;opacity:1!important
+}
+:is(.siSharedPublished,.siStudioPreview) .siStudioMock .ahSlideControls button{
+ border:0!important;box-shadow:none!important;line-height:1!important;padding:0!important
+}
+</style>
