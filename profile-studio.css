@@ -101,3 +101,13 @@
 .siStudioShell .siStudioMusicMock{display:grid;gap:4px;max-width:100%}
 .siStudioShell .siStudioMusicMock progress{width:100%;accent-color:var(--preset-accent)}
 @media(max-width:700px){.siStudioShell .siStudioPreview{padding-bottom:calc(48dvh + 12px)}.siStudioBody:has(.siStudioDrawer[data-size=collapsed]) .siStudioPreview{padding-bottom:56px}.siStudioBody:has(.siStudioDrawer[data-size=expanded]) .siStudioPreview{padding-bottom:89dvh}}
+
+.siStudioFontPicker{display:grid;gap:8px;min-width:0}
+.siStudioFontTargets{display:flex;gap:5px}
+.siStudioFontTargets button{flex:1}
+.siStudioFontGallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:260px;overflow:auto;overscroll-behavior:contain}
+.siStudioShell .siStudioFontGallery button{display:grid;gap:4px;min-width:0;white-space:normal;text-align:left;padding:8px}
+.siStudioFontSample{font-size:22px;line-height:1.4;overflow-wrap:anywhere}
+.siStudioFontGallery small{font-size:10px;opacity:.8}
+.siStudioFontGallery button:disabled{opacity:.45}
+.siStudioRangeValue{float:right;font-variant-numeric:tabular-nums;font-size:12px}
