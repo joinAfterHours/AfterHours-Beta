@@ -364,3 +364,91 @@ body[data-page="Friend Profile"] .siSharedPublished .siStudioMock.siHomepageLayo
 .siHomepageLayout .siSharedProfileContent>section{margin:0 0 10px!important;min-width:0}
 @container si-profile (min-width:700px){.siHomepageLayout .siProfileWorkspace{grid-template-columns:minmax(260px,310px) minmax(0,1fr);gap:20px;padding:20px 18px 0}.siHomepageLayout .siProfileSidebar{gap:15px}}
 @container si-profile (max-width:350px){.siHomepageLayout .siProfileWorkspace{padding:10px 9px 0}.siHomepageLayout .siProfileIdentityArea{padding:11px!important}.siStudioMock.siHomepageLayout .siProfileIdentityArea .siStudioHero{gap:9px!important}.siHomepageLayout .siProfilePersonalContent{padding-left:9px}.siStudioMock.siHomepageLayout .siProfileDock .siSharedTabs button{font-size:11px!important;gap:3px!important}.siStudioMock.siHomepageLayout .siProfileDock .siSharedTabs button svg{width:13px!important;height:13px!important}}
+
+/* Feed is a pinned personal homepage; the tabs and personal card never join
+   the scroll stream. Other tabs have no personal header or favorites. */
+.siSharedPublishedPreview:has(.siHomepageLayout),
+.siStudioPreview:has(.siHomepageLayout){
+ display:flex!important;flex-direction:column;min-height:0!important;
+ overflow:hidden!important;position:relative;isolation:isolate;
+}
+.siSharedPublishedPreview:has(.siHomepageLayout) .siFixedProfileBackdrop,
+.siStudioPreview:has(.siHomepageLayout) .siFixedProfileBackdrop{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ margin:0!important;pointer-events:none;z-index:-1;
+}
+.siSharedPublishedPreview .siStudioMock.siHomepageLayout,
+.siStudioPreview .siStudioMock.siHomepageLayout{
+ display:flex!important;flex-direction:column;flex:1 1 0;height:100%;min-height:0!important;
+ overflow:hidden!important;gap:0;margin:0 auto!important;
+}
+.siStudioMock.siHomepageLayout .siProfileDock{
+ position:relative!important;top:auto!important;flex:0 0 auto;z-index:9;
+ background:var(--preset-panel)!important;
+}
+.siStudioMock.siHomepageLayout .siProfileDock .siSharedTabs{
+ display:flex!important;gap:0!important;align-items:stretch;margin:0!important;padding:0!important
+}
+.siStudioMock.siHomepageLayout .siProfileDock .siSharedTabs button{
+ flex:1 1 0!important;display:flex!important;flex-direction:row!important;align-items:center;
+ justify-content:center;font-family:Urbanist,Outfit,system-ui,sans-serif!important;
+ font-size:12px!important;letter-spacing:0!important;line-height:1.2;
+ color:var(--shared-ink)!important;white-space:nowrap!important;gap:4px!important;
+ min-height:42px!important;opacity:.86!important;padding:7px 2px!important;
+}
+.siStudioMock.siHomepageLayout .siProfileDock .siSharedTabs button small{
+ white-space:nowrap!important;font:inherit!important;color:inherit!important;letter-spacing:0!important
+}
+.siStudioMock.siHomepageLayout .siProfileDock .siSharedTabs button.active{
+ opacity:1!important;font-weight:800!important;border-bottom-color:var(--preset-accent)!important;
+ background:color-mix(in srgb,var(--preset-panel) 91%,var(--shared-ink))!important;
+}
+.siStudioMock.siHomepageLayout .siPinnedProfileCard{
+ flex:0 0 auto;position:relative!important;top:auto!important;z-index:7;
+ min-height:0!important;max-height:53%;overflow-y:auto!important;overflow-x:hidden!important;
+ overscroll-behavior-y:contain;margin:10px 12px 0!important;
+}
+.siStudioMock.siHomepageLayout .siProfileWorkspace{
+ display:flex!important;flex-direction:column;flex:1 1 0;min-height:0!important;
+ width:100%;overflow-y:auto!important;overflow-x:hidden!important;
+ -webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;touch-action:pan-y;
+ padding:12px 12px 20px!important;gap:12px;align-content:start;box-sizing:border-box;
+}
+.siStudioMock.siHomepageLayout .siProfileWorkspace>.siProfileSidebar,
+.siStudioMock.siHomepageLayout .siProfileWorkspace>.siStudioSectionGrid{flex:0 0 auto}
+.siStudioMock.siHomepageLayout .siCompactFavorites:not([data-custom-style=true]){
+ background:var(--homepage-card-bg,var(--preset-panel))!important;border:var(--profile-border)!important;
+ border-radius:var(--profile-radius)!important;padding:5px 11px!important;
+ margin:0!important;box-shadow:none!important;
+}
+.siStudioMock.siHomepageLayout[data-default-profile=true] .siCompactFavorites{
+ outline:1px solid var(--homepage-rule);outline-offset:-1px;
+}
+.siStudioMock.siHomepageLayout[data-profile-view]:not([data-profile-view=feed]) .siProfileWorkspace{
+ padding-top:12px!important
+}
+@container si-profile (min-width:700px){
+ .siSharedPublishedPreview .siStudioMock.siHomepageLayout[data-profile-view=feed],
+ .siStudioPreview .siStudioMock.siHomepageLayout[data-profile-view=feed]{
+  display:grid!important;grid-template-columns:minmax(260px,310px) minmax(0,1fr);
+  grid-template-rows:auto minmax(0,1fr);align-items:start;
+ }
+ .siStudioMock.siHomepageLayout[data-profile-view=feed] .siProfileDock{grid-column:1/-1;grid-row:1}
+ .siStudioMock.siHomepageLayout[data-profile-view=feed] .siPinnedProfileCard{
+  grid-column:1;grid-row:2;max-height:calc(100% - 20px);margin:14px 0 0 16px!important;
+ }
+ .siStudioMock.siHomepageLayout[data-profile-view=feed] .siProfileWorkspace{grid-column:2;grid-row:2;height:100%;padding:14px 16px 20px!important}
+}
+@container si-profile (max-width:350px){
+ .siStudioMock.siHomepageLayout .siPinnedProfileCard{margin:8px 9px 0!important}
+ .siStudioMock.siHomepageLayout .siProfileWorkspace{padding:9px 9px 16px!important}
+ .siStudioMock.siHomepageLayout .siProfileDock .siSharedTabs button{font-size:11px!important;gap:3px!important}
+}
+/* In the compressed editing pane, the card can be inspected by scrolling
+   the preview; the full-size guest preview has the exact published behavior. */
+@media(max-width:700px){
+ .siStudioBody:has(.siStudioDrawer:not([data-size=collapsed])) .siStudioPreview:has(.siHomepageLayout){overflow-y:auto!important}
+ .siStudioBody:has(.siStudioDrawer:not([data-size=collapsed])) .siStudioPreview .siStudioMock.siHomepageLayout{flex:none;height:auto;min-height:100%!important;overflow:visible!important}
+ .siStudioBody:has(.siStudioDrawer:not([data-size=collapsed])) .siStudioPreview .siPinnedProfileCard{max-height:none;overflow:visible!important}
+ .siStudioBody:has(.siStudioDrawer:not([data-size=collapsed])) .siStudioPreview .siProfileWorkspace{flex:none;overflow:visible!important}
+}
