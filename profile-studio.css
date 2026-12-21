@@ -33,3 +33,29 @@
 }
 
 .siStudioSectionGrid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.siStudioSectionGrid section{margin:0;min-width:0}.siStudioSectionGrid[data-columns="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}.siStudioFields fieldset{min-width:0;margin:12px 0;padding:10px;border:1px solid var(--studio-line);border-radius:10px}.siStudioFields summary{cursor:pointer;padding:12px 0}.siStudioFields button{margin:3px}.siStudioActions{max-height:35%;overflow:auto;flex:none}.siStudioFields input:not([type=checkbox]){max-width:100%;min-width:0}.siStudioMusicMock progress{max-width:100%}@media(max-width:480px){.siStudioSectionGrid[data-columns="2"]{grid-template-columns:minmax(0,1fr)}}
+
+/* Compact mobile review pass: override inherited site-wide control sizing. */
+.siStudioShell .siStudioTop{padding:8px 12px;min-height:48px}
+.siStudioShell .siStudioTop h2{font-size:19px;line-height:1.2}
+.siStudioShell button{font-size:13px;line-height:1.2;min-height:36px;padding:7px 10px;white-space:nowrap}
+.siStudioShell .siStudioTabs{padding:6px 10px;gap:5px;scrollbar-width:none}
+.siStudioShell .siStudioTabs button{flex:0 0 auto;min-height:34px}
+.siStudioShell .siStudioFields{padding:8px 12px}
+.siStudioShell .siStudioActions{display:flex;flex-wrap:nowrap;overflow-x:auto;max-height:none;padding:6px 10px;gap:5px;scrollbar-width:none}
+.siStudioShell .siStudioActions button{flex:0 0 auto;font-size:12px;min-height:34px}
+.siStudioShell .siStudioActions button:last-child{background:#282828;color:#fff}
+.siStudioShell .siStudioStatus{font-size:11px;min-height:15px;padding:0 12px}
+.siStudioShell .siStudioMock{padding:10px}
+.siStudioShell .siStudioMock section{padding:10px;margin:0}
+.siStudioShell .siStudioMock section h3{margin:0 0 8px;line-height:1.25}
+.siStudioShell .siStudioMock section p{margin:6px 0;line-height:1.45}
+@media(max-width:700px){
+.siStudioShell{height:100dvh;max-height:100dvh}
+.siStudioShell .siStudioPreview{padding:8px 8px 55dvh}
+.siStudioShell .siStudioDrawer{height:48%;border-radius:16px 16px 0 0}
+.siStudioShell .siStudioDrawer[data-size=expanded]{height:88%}
+.siStudioShell .siStudioDrawer[data-size=collapsed]{height:44px}
+.siStudioShell .siStudioDrawer[data-size=collapsed] .siStudioTabs{display:none}
+.siStudioShell .siStudioGrip{padding:5px;gap:5px}
+.siStudioShell .siStudioGrip button{font-size:11px;min-height:30px;padding:5px 12px}
+}
