@@ -96,7 +96,7 @@ export async function openProfileStudio({client,userId,initial={},profile={},onA
    if(busy)return;if(discard&&!confirm('Discard your unfinished styling draft?'))return;busy=true;
    try{await state.close({discard});d.close();d.remove()}catch(e){status.textContent=e.message;busy=false}
  }
- top.append(node('h2','make it yours.'),button('close',()=>close()));
+ d.dataset.theme='dark';try{if(localStorage.getItem('siStudioTheme')==='light')d.dataset.theme='light'}catch{}const themeBtn=button(d.dataset.theme==='dark'?'light mode':'dark mode',()=>{d.dataset.theme=d.dataset.theme==='dark'?'light':'dark';themeBtn.textContent=d.dataset.theme==='dark'?'light mode':'dark mode';try{localStorage.setItem('siStudioTheme',d.dataset.theme)}catch{}});const topTools=node('div');topTools.className='siStudioTopTools';topTools.append(themeBtn,button('close',()=>close()));top.append(node('h2','make it yours.'),topTools);
  for(const c of categories)tabs.append(button(c,()=>{category=c;if(drawer.dataset.size==='collapsed')drawer.dataset.size='half';controls()}));
  actions.append(button('reset styling',()=>{if(confirm('Reset studio styling? Your existing profile content will not be deleted.')){state.replace({...state.settings,studioStyle:{...defaults}});controls()}}),button('undo',()=>{state.undo();controls()}),button('redo',()=>{state.redo();controls()}),button('discard',()=>close(true)),button('save draft',async()=>{try{await state.flush();status.textContent='draft saved.'}catch(e){status.textContent=e.message}}));
  d.addEventListener('cancel',e=>{e.preventDefault();close()});
