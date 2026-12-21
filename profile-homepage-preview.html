@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#09090b">
+<meta name="robots" content="noindex, nofollow">
+<title>socialish. — personal page &amp; feed preview</title>
+<link rel="icon" href="./socialish-icon-dark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Quicksand:wght@400;500;600;700&family=Urbanist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#09090b;--panel:#151518;--raised:#1c1b20;--line:#2f2e35;--ink:#f1efed;--muted:#a09da8;--accent:#a6a0f4;--accent-ink:#1b1932;--radius:11px;--nav-height:68px}
+*{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth}body{margin:0;font:15px/1.4 Outfit,system-ui,sans-serif;color:var(--ink);background:var(--bg);padding-bottom:calc(var(--nav-height) + env(safe-area-inset-bottom) + 12px);min-height:100vh}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}button:disabled{cursor:default}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button{border:0;background:none;padding:0}button[hidden], [hidden]{display:none!important}a{color:inherit}.icon{display:inline-block;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;vertical-align:middle}
+.preview-notice{max-width:900px;margin:auto;padding:6px 12px;display:flex;gap:6px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);font-size:11px;color:var(--muted);min-height:32px}.preview-notice strong{color:var(--ink);font-weight:600}.preview-notice button{color:var(--accent);font-size:11px;text-decoration:underline;text-underline-offset:3px;min-height:30px}.preview-notice a{text-decoration:none;color:var(--muted);padding:4px}
+.sticky-chrome{position:sticky;top:0;z-index:30;background:var(--bg);padding-top:env(safe-area-inset-top);box-shadow:0 1px 0 var(--line)}
+.app-shell{max-width:900px;margin:auto}.brand-row{display:flex;align-items:center;justify-content:space-between;padding:0 15px;height:52px;border-bottom:1px solid var(--line)}.brand{font:800 italic 32px/1 "Plus Jakarta Sans",Outfit,sans-serif;letter-spacing:-3px;color:var(--ink)}.brand span{color:var(--accent)}.brand-tools{display:flex;align-items:center;gap:20px;color:var(--accent)}.brand-tools .icon{width:18px;height:18px}
+.heading-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 15px 8px;min-height:44px}.heading-row h1{margin:0;font:800 21px/1.25 "Plus Jakarta Sans",Outfit,sans-serif;letter-spacing:-1px}.heading-row h1 span{color:var(--accent)}.guest-tag{font-size:11px;color:var(--muted)}
+.profile-tabs{display:flex;justify-content:space-between;align-items:stretch;border-top:1px solid #ffffff04;gap:0;padding:0 9px;background:var(--bg)}.profile-tab{flex:1 1 0;white-space:nowrap;min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;text-align:center;color:var(--muted);min-height:42px;font-size:13px;border-bottom:2px solid transparent}.profile-tab .icon{width:15px;height:15px}.profile-tab[aria-selected=true]{color:var(--ink);font-weight:600;border-color:var(--accent)}
+.layout{max-width:900px;padding:13px 12px 0;margin:auto;display:grid;gap:13px;align-items:start}.profile-column,.wall-column{min-width:0;display:grid;gap:12px;align-items:start}
+.profile-card{padding:15px 13px 12px;background:var(--panel);border:1px solid #ffffff08;border-radius:var(--radius)}.personal-title{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:0 0 10px;margin-bottom:13px}.profile-name{margin:0;font:800 29px/1 "Plus Jakarta Sans",Outfit,sans-serif;letter-spacing:-1.6px;overflow-wrap:anywhere}.profile-name .last{display:inline-block;transform:rotate(-7deg)}.profile-name .period{color:var(--accent)}.personal-title .owner-studio{color:var(--accent);white-space:nowrap;font-size:12px;font-weight:600;min-height:32px}
+.profile-grid{display:grid;grid-template-columns:100px minmax(0,1fr);align-items:start;gap:13px}.identity{min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;padding:1px 0}.avatar{width:84px;height:92px;background:#26262d;border-radius:12px;display:grid;place-items:center;color:#b6b4c1;font:600 42px/1 "Plus Jakarta Sans",Outfit,sans-serif;border:1px solid #ffffff12}.handle{color:var(--muted);font-size:12px;overflow-wrap:anywhere}.presence{display:flex;align-items:center;gap:4px;color:var(--muted);font-size:12px}.online-dot{width:7px;height:7px;border-radius:50%;background:#8ebd96;display:inline-block}
+.personal-content{min-width:0;border-left:1px solid var(--line);padding:0 0 0 13px;align-self:stretch}.section-name{margin:0 0 5px;color:var(--ink);font-size:15px;font-weight:700;line-height:1.3;letter-spacing:-.2px}.bio{margin:0 0 15px;font-size:14px;overflow-wrap:anywhere;color:var(--ink)}.bio.empty{color:var(--muted)}.music-row{display:flex;align-items:center;gap:8px;min-width:0;margin-top:4px;text-align:left;width:100%}.music-icon{width:34px;height:34px;border-radius:6px;background:var(--raised);border:1px solid var(--line);display:grid;place-items:center;color:var(--accent);flex:0 0 34px}.music-icon .icon{width:19px;height:19px}.song-copy{min-width:0;flex:1;display:grid;gap:2px;font-size:13px;line-height:1.15;color:var(--ink)}.song-copy small{font-size:11px;color:var(--muted)}.music-row .arrow{width:16px;height:16px;color:var(--muted)}
+.profile-actions{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:13px;border-top:1px solid var(--line);padding-top:9px;flex-wrap:wrap}.profile-actions button{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:500;color:var(--muted);min-height:32px;white-space:nowrap}.profile-actions .icon{width:15px;height:15px}.profile-actions .guest-switch{color:var(--ink)}.guest-actions button:first-child{color:var(--accent)}
+.favorites{border-bottom:1px solid var(--line);margin:0 3px;padding:0 2px 8px}.favorites summary{display:flex;align-items:center;gap:8px;list-style:none;min-height:42px;cursor:pointer}.favorites summary::-webkit-details-marker{display:none}.favorites summary strong{font-size:15px;font-weight:600;flex:1}.favorites summary .icon{width:17px;height:17px;color:var(--muted)}.favorites[open] summary>.icon{transform:rotate(90deg)}.friend-peek{display:flex;gap:5px}.friend-icon{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#292831;color:#c7c2e3;font-size:12px;font-weight:600;border:1px solid #ffffff13}.friend-icon[data-tone="1"]{background:#302b32;color:#e2c6d7}.friend-icon[data-tone="2"]{background:#283135;color:#c0d8da}.favorites .empty-note{font-size:12px;color:var(--muted);padding:5px 1px 3px}.friend-list{display:flex;justify-content:flex-start;gap:15px;flex-wrap:wrap;padding:5px 1px 7px}.friend-tile{display:grid;justify-items:center;gap:5px;min-width:42px;color:var(--muted);font-size:12px}.friend-tile .friend-icon{width:42px;height:42px;font-size:17px}
+.content-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 9px;font-size:18px;font-weight:700;letter-spacing:-.3px}.text-action{font-size:12px;color:var(--muted);min-height:32px;letter-spacing:0}
+.composer{border-radius:var(--radius);background:var(--panel);border:1px solid #ffffff08;display:grid;grid-template-columns:minmax(0,1fr) 38px 38px;gap:7px;align-items:center;padding:8px;margin-bottom:12px}.composer textarea{font-size:16px;resize:vertical;min-width:0;width:100%;height:40px;min-height:40px;max-height:180px;line-height:1.35;padding:8px;border:0;background:transparent;border-radius:6px;color:var(--ink);outline-offset:0}.composer textarea::placeholder{color:#8e8b96}.composer:focus-within textarea{grid-column:1/-1;min-height:72px}.composer:focus-within .photo-button{grid-column:2}.composer:focus-within .publish-button{grid-column:3}.photo-button,.publish-button{width:38px;height:38px;display:grid;place-items:center;border-radius:8px}.photo-button{background:var(--raised);color:var(--ink)}.publish-button{background:var(--accent);color:var(--accent-ink)}.publish-button:disabled{opacity:.5}.publish-button .icon,.photo-button .icon{width:20px;height:20px}.attachment-preview{grid-column:1/-1;display:flex;gap:7px;align-items:center;font-size:12px;color:var(--muted)}.attachment-preview img{width:52px;height:52px;border-radius:6px;object-fit:cover}.attachment-preview button{color:var(--accent);margin-left:auto;min-height:35px}
+.post-list{display:grid;gap:11px}.post{background:var(--panel);padding:12px 13px;border-radius:var(--radius);border:1px solid #ffffff08;min-width:0}.post-head{display:flex;align-items:center;gap:8px;min-width:0}.post-head .friend-icon{width:33px;height:33px;font-size:14px;flex:0 0 33px}.post-author{display:grid;gap:2px;flex:1;min-width:0;font-size:14px;line-height:1.1}.post-author strong{font-weight:600}.post-author small{font-size:11px;color:var(--muted)}.post-head .post-more{min-width:30px;min-height:30px;color:var(--muted);display:grid;place-items:center}.post-text{font-size:15px;margin:11px 0 14px;white-space:pre-wrap;overflow-wrap:anywhere}.post-photo{display:block;width:100%;max-height:400px;object-fit:contain;border-radius:8px;margin:10px 0}.post-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);padding-top:2px}.post-actions button{display:flex;align-items:center;gap:6px;min-height:32px;font-size:12px;text-align:left}.post-actions .icon{width:18px;height:18px}.post-actions button[aria-pressed=true]{color:var(--accent)}.post-actions button[aria-pressed=true] .icon{fill:color-mix(in srgb,var(--accent) 32%,transparent)}.comments{margin-top:9px;padding-top:9px;border-top:1px solid var(--line);display:grid;gap:8px}.comment{font-size:13px;overflow-wrap:anywhere}.comment-form{display:flex;gap:6px}.comment-form input{flex:1;min-width:0;background:var(--raised);border:1px solid var(--line);border-radius:7px;padding:7px;font-size:16px}.comment-form button{font-size:13px;color:var(--accent);padding:5px;min-height:40px}
+.empty-state{padding:23px 14px;border:1px dashed var(--line);border-radius:var(--radius);color:var(--muted);text-align:center;font-size:14px}.empty-state .icon{display:block;width:26px;height:26px;margin:0 auto 8px;color:var(--accent)}.empty-state p{margin:0}.other-panel{min-width:0}.other-panel .content-heading{margin-bottom:12px}.photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.photo-grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}.circle-list{display:grid;gap:8px}.circle-list .friend-tile{display:flex;justify-items:start;align-items:center;background:var(--panel);padding:10px;border-radius:var(--radius);font-size:14px;color:var(--ink)}.ask-box{display:grid;gap:9px;background:var(--panel);padding:13px;border-radius:var(--radius)}.ask-box textarea{background:var(--raised);border:1px solid var(--line);padding:10px;border-radius:8px;min-height:86px;font-size:16px;resize:vertical}.primary-button{background:var(--accent);color:var(--accent-ink);border-radius:7px;padding:9px 13px;font-weight:600;min-height:40px}.ask-box label{color:var(--muted);display:flex;align-items:center;gap:6px;font-size:12px}.ask-result{color:var(--muted);font-size:13px}
+.bottom-nav{position:fixed;bottom:0;z-index:35;left:50%;transform:translateX(-50%);width:min(100%,900px);padding:7px 5px calc(9px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);display:flex;gap:1px;justify-content:space-between;align-items:center;min-height:var(--nav-height)}.nav-item{min-width:0;flex:1;display:grid;justify-items:center;gap:3px;white-space:nowrap;font-size:10px;color:#aaa8ae;min-height:44px;align-content:center}.nav-item .icon{width:20px;height:20px;stroke-width:1.6}.nav-item.active{color:var(--accent)}.nav-item.add .icon{background:linear-gradient(135deg,#b5a9fd,#8bbbfa);color:#182237;border-radius:50%;width:37px;height:37px;padding:9px;stroke-width:1.6}.nav-item.add{margin-top:-4px}
+dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:16px;width:min(92vw,390px);max-height:85dvh;overflow:auto}dialog::backdrop{background:#000a}.dialog-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 13px}.dialog-title h2{font-size:19px;margin:0;letter-spacing:-.5px}.dialog-title button{display:grid;place-items:center;min-width:36px;min-height:36px;color:var(--muted)}.dialog-content{display:grid;gap:12px;font-size:14px;color:var(--muted)}.dialog-content p{margin:0}.dialog-content label{display:grid;gap:5px;font-size:13px;color:var(--ink)}.dialog-content input,.dialog-content textarea{padding:10px;font-size:16px;border-radius:7px;border:1px solid var(--line);background:var(--raised);width:100%}.dialog-content .primary-button{justify-self:start}
+.toast{position:fixed;z-index:60;bottom:calc(var(--nav-height) + env(safe-area-inset-bottom) + 12px);left:50%;transform:translateX(-50%);background:#26252d;border:1px solid var(--line);color:var(--ink);padding:9px 13px;border-radius:9px;font-size:13px;width:max-content;max-width:90vw;text-align:center}
+@media(max-width:350px){.profile-grid{grid-template-columns:83px minmax(0,1fr);gap:10px}.avatar{width:72px;height:81px}.personal-content{padding-left:10px}.profile-card{padding:12px 10px}.profile-tab{font-size:12px;gap:3px}.profile-tab .icon{width:13px;height:13px}.nav-item{font-size:9px}.profile-actions{gap:5px}.profile-actions button{font-size:11px}}
+@media(min-width:720px){.layout{grid-template-columns:minmax(260px,310px) minmax(0,1fr);gap:20px;padding:20px 18px 0}.profile-column{gap:16px}.profile-grid{grid-template-columns:88px minmax(0,1fr);gap:10px}.avatar{width:76px;height:85px}.personal-content{padding-left:10px}.brand-row,.heading-row{padding-inline:19px}.profile-tabs{padding:0 15px}.profile-card{padding:15px 12px}.profile-actions{justify-content:flex-start;gap:14px}.profile-name{font-size:33px}.post-list{gap:13px}.post{padding:14px 15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+:root{--site-font:Outfit;--accent:#a6a0f4;--accent-ink:#201d39;--site-accent-text:#b5afff}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{min-height:0;height:100vh;height:100dvh;display:flex;flex-direction:column;padding-bottom:0;background:var(--bg);font-family:var(--site-font),system-ui,sans-serif}
+body[data-mode=light]{color-scheme:light;--bg:#faf9f7;--panel:#fff;--raised:#f0eeec;--line:#e2dfdc;--ink:#242221;--muted:#706c70}
+.preview-notice{flex:none;width:min(100%,900px);gap:7px;padding-block:2px}
+.preview-notice button{color:var(--site-accent-text);white-space:nowrap}
+.sticky-chrome{position:relative;top:auto;flex:none;box-shadow:none;z-index:30}
+.brand-row{height:46px}
+.brand{color:var(--ink)}
+.brand-tools,.brand span{color:var(--site-accent-text)}
+.chrome-icon{width:28px;height:34px;display:grid;place-items:center}
+.brand-tools{gap:13px}
+.heading-row{min-height:40px;padding-block:6px}
+.profile-tabs{border-top:1px solid var(--line)}
+.profile-tab{font-size:12px;gap:3px;min-height:41px}
+.profile-tab .icon{width:14px;height:14px}
+.profile-tab[aria-selected=true]{color:var(--ink);border-color:var(--accent)}
+.layout{width:min(100%,900px);max-width:900px;flex:1;min-height:0;display:block;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:12px 12px 18px}
+.homepage-columns{display:grid;gap:12px}
+.profile-column,.personal-sections,.wall-column{display:grid;min-width:0;gap:12px;align-content:start}
+.profile-card,.personal-tile,.feed-link,.favorites,.post,.composer,.ask-box{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
+.profile-card{padding:13px}
+.personal-tile{padding:13px}
+.personal-title .owner-studio,.music-icon,.profile-actions .guest-switch,.text-action{color:var(--site-accent-text)}
+.favorites{margin:0;padding:1px 11px 3px}
+.favorites summary{min-height:44px}
+.favorites .friend-peek{align-items:center}
+.friend-icon{color:var(--ink);background:var(--raised);border-color:var(--line)}
+.avatar{color:var(--muted);background:var(--raised);border-color:var(--line)}
+.feed-link{display:flex;width:100%;align-items:center;gap:9px;padding:10px 11px;text-align:left}
+.feed-link>span:nth-child(2){display:grid;gap:1px;flex:1;min-width:0}
+.feed-link strong{font-size:15px;color:var(--ink)}
+.feed-link small{font-size:12px;color:var(--muted)}
+.feed-link-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:var(--raised);color:var(--site-accent-text)}
+.feed-link>.icon{color:var(--site-accent-text);width:17px}
+.interest-list{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.interest-list span{font-size:12px;padding:5px 9px;border:1px solid var(--line);border-radius:99px;color:var(--ink)}
+.mood-tile{display:flex;justify-content:space-between;align-items:center;gap:8px}.mood-tile p{font-size:14px;color:var(--muted);margin:0}
+.mood-heart{font-size:29px;color:var(--site-accent-text)}
+.cute-divider{display:flex;justify-content:center;align-items:center;gap:12px;color:var(--site-accent-text);line-height:1;margin:0}
+.sticker-row{display:flex;justify-content:center;align-items:center;gap:15px;padding:15px 4px 11px}
+.love-stamp,.dream-stamp{border:2px dashed #aa80ad;background:#feecf6;padding:8px 12px;color:#7c426e;text-align:center;font:700 13px/1.1 Georgia,serif;transform:rotate(-7deg);box-shadow:2px 3px 0 #b990c750}
+.dream-stamp{background:#e9e2ff;transform:rotate(7deg);color:#685492}
+.heart-sticker{color:#dc72a9;font-size:45px;text-shadow:2px 2px 0 #fff,4px 4px 0 #a878b1;transform:rotate(-8deg)}
+.scrapbook-tile p{margin:5px 0 0;text-align:center;color:var(--muted)}
+.feed-filters{display:flex;gap:6px;overflow-x:auto;padding:0 0 9px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.feed-filters button{padding:6px 11px;border-radius:99px;color:var(--muted);border:1px solid var(--line);background:var(--panel);white-space:nowrap;font-size:12px;min-height:34px}
+.feed-filters button[aria-pressed=true]{border-color:var(--accent);color:var(--ink);background:var(--raised);font-weight:700}
+.compose-select{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted);margin:1px 1px 5px;gap:8px}
+.compose-select select{font:inherit;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:5px 7px;border-radius:6px}
+.composer textarea::placeholder{color:var(--muted)}
+.post-type{font-weight:600;color:var(--site-accent-text)!important}
+.shared-quote{margin:8px 0 12px;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--raised);color:var(--ink);font-size:14px}
+.shared-quote strong{display:block;font-size:12px;margin-bottom:5px}
+.shared-quote p{margin:0}
+.photo-grid img{border:1px solid var(--line)}
+.bottom-nav{position:relative;flex:none;left:auto;right:auto;bottom:auto;transform:none;margin:auto auto 0;width:min(100%,900px);background:var(--bg);color:var(--ink)}
+.nav-item{color:var(--muted)}
+.nav-item.active{color:var(--site-accent-text)}
+.nav-item.add .icon,.publish-button,.primary-button{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.toast{background:var(--raised);color:var(--ink)}
+#profile-main[data-profile-theme=personalized]{
+ --bg:#eadff4;--panel:#f7effa;--raised:#efe2f4;--line:#c5afda;--ink:#3a2949;--muted:#735b82;--accent:#9665bc;--site-accent-text:#6c458e;--accent-ink:#fff;--radius:10px;
+ background-color:#eadff4;background-image:conic-gradient(#cdb6e1 25%,#eadff4 0 50%,#cdb6e1 0 75%,#eadff4 0);background-size:28px 28px;background-attachment:scroll;background-position:center; color:var(--ink);
+}
+#profile-main[data-profile-theme=personalized] .personal-tile,#profile-main[data-profile-theme=personalized] .profile-card,#profile-main[data-profile-theme=personalized] .favorites,#profile-main[data-profile-theme=personalized] .feed-link,#profile-main[data-profile-theme=personalized] .post,#profile-main[data-profile-theme=personalized] .composer{border:3px double var(--line);box-shadow:0 2px 5px #72559b19}
+#profile-main[data-profile-theme=personalized] .profile-name{font-family:Georgia,serif;font-weight:bold;letter-spacing:-1px}
+#profile-main[data-profile-theme=personalized] .content-heading{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:0 0 9px}
+#profile-main[data-profile-theme=personalized] .avatar{background:linear-gradient(145deg,#f6bddc,#d5b8f1);border-color:#bb8dcc;color:#76518e}
+.preference-form{display:grid;gap:14px}.preference-form h3{font-size:14px;margin:0 0 5px;color:var(--ink)}
+.preference-form .mode-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.preference-form .mode-option{border:1px solid var(--line);border-radius:10px;background:var(--raised);padding:13px 8px;display:grid;gap:5px;justify-items:center;color:var(--ink)}
+.preference-form .mode-option[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:-2px}
+.mode-icon{font-size:22px;line-height:1.05}.accent-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.accent-option{display:grid;justify-items:center;gap:4px;color:var(--ink);font-size:11px;min-height:58px}
+.accent-swatch{width:35px;height:35px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:#26212a;font-weight:800;font-size:16px}
+.accent-option[aria-pressed=true] .accent-swatch{outline:2px solid var(--ink);outline-offset:2px}
+.preference-form select{background:var(--raised);border:1px solid var(--line);color:var(--ink);font:inherit;padding:10px;border-radius:8px;width:100%}
+.preference-form .preference-save{min-height:42px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:8px;font-weight:700}
+.settings-row{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--raised);border:1px solid var(--line);border-radius:9px;color:var(--ink);padding:12px;text-align:left}
+.settings-row small{color:var(--muted)}.settings-row .icon{color:var(--site-accent-text)}
+@media(min-width:720px){.layout{padding:20px 18px}.homepage-columns{grid-template-columns:minmax(280px,350px) minmax(0,1fr);gap:18px}.profile-grid{grid-template-columns:94px minmax(0,1fr)}.wall-column{max-width:650px;margin:auto}.personal-tile{padding:15px}}
+@media(max-width:350px){.profile-tabs{padding-inline:4px}.profile-tab{font-size:11px;gap:2px}.profile-tab .icon{width:12px;height:12px}.layout{padding-inline:9px}.preview-notice button{font-size:10px}.brand-row{height:42px}}
+
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden">
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-2 7-2 9h16c0-2-2-2-2-9M10 21h4"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 4h16v12H9l-5 4zM8 9h8M8 12h5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m4 17 5-5 4 4 3-3 5 5"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6M17 13a5 5 0 0 1 4 5v3"/></symbol>
+  <symbol id="i-ask" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-14 5l-1 4 4-1a8 8 0 0 0 11-8Z"/><path d="M9.5 9a2.5 2.5 0 0 1 5 .5c0 1.4-2.5 1.7-2.5 3M12 16h.01"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13M9 7l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="17" cy="16" rx="3" ry="2"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="m7 6 6 6-6 6m6-12 6 6-6 6"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="m4 16-1 5 5-1L21 7l-4-4ZM15 5l4 4"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20 9c0-3-2-5-5-5-2 0-3 1-3 2-1-1-2-2-4-2-3 0-5 2-5 5 0 4 5 8 9 12 4-4 8-8 8-12Z"/></symbol>
+  <symbol id="i-ellipsis" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></symbol>
+  <symbol id="i-house" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v10h-6v-6H9v6H3z"/></symbol>
+  <symbol id="i-tea" viewBox="0 0 24 24"><path d="M4 10h13v4a6 6 0 0 1-6 6 7 7 0 0 1-7-6ZM17 11h2a3 3 0 0 1 0 6h-2M6 23h12M8 3c-2 3 2 4 0 6M13 2c-2 3 2 4 0 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15 9-2 5-5 2 2-5z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+</svg>
+<aside class="preview-notice" aria-label="Layout preview controls">
+  <span><strong>live preview</strong></span>
+  <button id="signup-preview" type="button">try signup</button>
+  <button id="toggle-example" type="button" aria-pressed="false">empty profile</button>
+  <a href="./" aria-label="Return to Socialish">exit <span aria-hidden="true">↗</span></a>
+</aside>
+<header class="sticky-chrome">
+  <div class="app-shell">
+    <div class="brand-row"><span class="brand" aria-label="Socialish">S<span>.</span></span><div class="brand-tools"><button type="button" class="chrome-icon" aria-label="Notifications" data-demo-nav="Notifications"><svg class="icon"><use href="#i-bell"/></svg></button><button type="button" class="chrome-icon" aria-label="Inbox" data-demo-nav="Inbox"><svg class="icon"><use href="#i-chat"/></svg></button><button type="button" class="chrome-icon" aria-label="Settings" id="open-settings"><svg class="icon"><use href="#i-menu"/></svg></button></div></div>
+    <div class="heading-row"><h1 id="page-heading">my page<span>.</span></h1><span class="guest-tag" id="guest-tag" hidden>guest view</span></div>
+    <div class="profile-tabs" role="tablist" aria-label="Profile sections">
+      <button class="profile-tab" id="tab-page" role="tab" aria-selected="true" aria-controls="page-panel" data-tab="page"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>page.</button>
+      <button class="profile-tab" id="tab-feed" role="tab" aria-selected="false" aria-controls="feed-panel" data-tab="feed"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>feed.</button>
+      <button class="profile-tab" id="tab-photos" role="tab" aria-selected="false" aria-controls="photos-panel" data-tab="photos"><svg class="icon" aria-hidden="true"><use href="#i-photo"/></svg>photos.</button>
+      <button class="profile-tab" id="tab-circle" role="tab" aria-selected="false" aria-controls="circle-panel" data-tab="circle"><svg class="icon" aria-hidden="true"><use href="#i-people"/></svg>circle.</button>
+      <button class="profile-tab" id="tab-ask" role="tab" aria-selected="false" aria-controls="ask-panel" data-tab="ask"><svg class="icon" aria-hidden="true"><use href="#i-ask"/></svg>ask me.</button>
+    </div>
+  </div>
+</header>
+<main class="layout" id="profile-main" data-profile-theme="default">
+  <section role="tabpanel" id="page-panel" aria-labelledby="tab-page">
+  <div class="homepage-columns">
+  <div class="profile-column">
+    <section class="profile-card" aria-label="Profile">
+      <div class="personal-title"><h2 class="profile-name" id="profile-name">ale<span class="last">x</span><span class="period">.</span></h2><button class="owner-studio" id="open-studio" type="button">make it yours.</button></div>
+      <div class="profile-grid">
+        <div class="identity">
+          <div class="avatar" id="profile-avatar" aria-label="Default avatar">A</div>
+          <span class="handle">@alex</span>
+          <span class="presence"><span class="online-dot"></span>online.</span>
+        </div>
+        <div class="personal-content">
+          <h3 class="section-name">about me.</h3>
+          <div class="bio" id="about">just here for the nostalgia.</div>
+          <h3 class="section-name">on repeat.</h3>
+          <button type="button" class="music-row" id="edit-music"><span class="music-icon"><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg></span><span class="song-copy"><strong id="song-title">no song yet.</strong><small id="song-artist">add a profile song</small></span><svg class="icon arrow" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+        </div>
+      </div>
+      <div class="profile-actions" id="owner-actions">
+        <button id="edit-profile" type="button"><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg>edit profile.</button>
+        <button class="guest-switch" id="guest-preview" type="button"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>view as guest.</button>
+        <button id="saved-posts" type="button" aria-label="Saved posts"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg>saved.</button>
+      </div>
+      <div class="profile-actions guest-actions" id="guest-actions" hidden>
+        <button type="button" id="add-friend"><svg class="icon" aria-hidden="true"><use href="#i-people"/></svg>add friend.</button>
+        <button type="button" id="guest-message"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>message.</button>
+        <button type="button" id="owner-preview">exit guest view.</button>
+      </div>
+    </section>
+    <details class="favorites" id="favorites">
+      <summary><strong>favorites.</strong><span class="friend-peek" id="favorite-peek" aria-hidden="true"></span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+      <div id="favorite-list"></div>
+    </details>
+    <button class="feed-link" type="button" id="see-feed"><span class="feed-link-icon"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></span><span><strong>my feed.</strong><small id="activity-count">5 updates</small></span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+  </div>
+  <div class="personal-sections">
+    <div id="cute-divider" class="cute-divider" aria-hidden="true" hidden><span>✧</span><span>♡</span><span>✧</span></div>
+    <section class="personal-tile" id="interest-tile"><h3 class="section-name">little things.</h3><div class="interest-list"><span>late nights</span><span>music</span><span>nostalgia</span><span>coffee</span></div></section>
+    <section class="personal-tile mood-tile" id="mood-tile"><div><h3 class="section-name">current mood.</h3><p>in my cozy era.</p></div><span class="mood-heart" aria-hidden="true">♡</span></section>
+    <section class="personal-tile scrapbook-tile" id="scrapbook" hidden><h3 class="section-name">a little corner of the internet.</h3><div class="sticker-row" aria-label="Decorative profile graphics"><span class="love-stamp">good<br>vibes only <b>♡</b></span><span class="heart-sticker" aria-hidden="true">♥</span><span class="dream-stamp">stay<br>soft <b>✧</b></span></div><p>♡ make yourself at home.</p></section>
+  </div>
+  </div>
+  </section>
+  <div class="wall-column" id="activity-column" hidden>
+    <section role="tabpanel" id="feed-panel" aria-labelledby="tab-feed" hidden>
+      <h2 class="content-heading"><span id="feed-title">my feed.</span><button class="text-action" type="button" id="wall-privacy">wall privacy.</button></h2>
+      <div class="feed-filters" aria-label="Filter activity" role="group">
+        <button type="button" data-filter="all" aria-pressed="true">all.</button>
+        <button type="button" data-filter="bulletin" aria-pressed="false">bulletins.</button>
+        <button type="button" data-filter="wall" aria-pressed="false">wall.</button>
+        <button type="button" data-filter="status" aria-pressed="false">statuses.</button>
+        <button type="button" data-filter="post" aria-pressed="false">posts.</button>
+        <button type="button" data-filter="shared" aria-pressed="false">shared.</button>
+      </div>
+      <label class="compose-select" id="compose-select-label">post to your feed <select id="post-kind" aria-label="Activity type"><option value="wall">wall post</option><option value="status">status update</option><option value="bulletin">bulletin</option><option value="post">post</option><option value="shared">shared post</option></select></label>
+      <form id="composer" class="composer">
+        <textarea id="post-text" aria-label="Write a post" placeholder="Leave something here…" maxlength="5000"></textarea>
+        <button class="photo-button" type="button" aria-label="Add a photo" id="attach-photo"><svg class="icon" aria-hidden="true"><use href="#i-photo"/></svg></button>
+        <input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+        <button class="publish-button" type="submit" aria-label="Publish preview post" id="publish" disabled><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg></button>
+        <div class="attachment-preview" id="attachment-preview" hidden></div>
+      </form>
+      <div id="post-list" class="post-list" aria-live="polite"></div>
+    </section>
+    <section role="tabpanel" id="photos-panel" aria-labelledby="tab-photos" class="other-panel" hidden><h2 class="content-heading">wall photos.</h2><div id="photo-grid"></div></section>
+    <section role="tabpanel" id="circle-panel" aria-labelledby="tab-circle" class="other-panel" hidden><h2 class="content-heading">my circle.</h2><div id="circle-list"></div></section>
+    <section role="tabpanel" id="ask-panel" aria-labelledby="tab-ask" class="other-panel" hidden><h2 class="content-heading">ask me.</h2><form class="ask-box" id="ask-form"><textarea id="question" required placeholder="Ask something…" aria-label="Your question" maxlength="1000"></textarea><label><input type="checkbox" id="anonymous"> ask anonymously.</label><button class="primary-button" type="submit">send question.</button><div class="ask-result" id="ask-result" role="status"></div></form></section>
+  </div>
+</main>
+<nav class="bottom-nav" aria-label="App navigation preview">
+  <button class="nav-item" type="button" data-demo-nav="Home"><svg class="icon" aria-hidden="true"><use href="#i-house"/></svg>Home</button>
+  <button class="nav-item" type="button" data-demo-nav="Local Tea"><svg class="icon" aria-hidden="true"><use href="#i-tea"/></svg>Local Tea</button>
+  <button class="nav-item" type="button" data-demo-nav="Inbox"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>Inbox</button>
+  <button class="nav-item add" type="button" id="nav-post"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Post</button>
+  <button class="nav-item" type="button" id="nav-ask"><svg class="icon" aria-hidden="true"><use href="#i-ask"/></svg>Ask Me</button>
+  <button class="nav-item" type="button" data-demo-nav="Explore"><svg class="icon" aria-hidden="true"><use href="#i-compass"/></svg>Explore</button>
+  <button class="nav-item active" type="button" id="nav-my-page"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>My Page</button>
+</nav>
+<dialog id="demo-dialog"><div class="dialog-title"><h2 id="dialog-heading"></h2><button id="close-dialog" type="button" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div><div class="dialog-content" id="dialog-content"></div></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<script>
+(() => {
+  'use strict';
+  const $=id=>document.getElementById(id);
+  const DOM=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
+  const icon=name=>{const ns='http://www.w3.org/2000/svg',s=document.createElementNS(ns,'svg'),u=document.createElementNS(ns,'use');s.setAttribute('class','icon');s.setAttribute('aria-hidden','true');u.setAttribute('href','#i-'+name);s.append(u);return s};
+  const control=(label,ico,fn,cls)=>{const b=DOM('button',undefined,cls);b.type='button';if(ico)b.append(icon(ico));if(label)b.append(document.createTextNode(label));b.addEventListener('click',fn);return b};
+  const seedPosts=[
+    {id:1,author:'alex',type:'status',time:'just now',text:'finally made it over here ♡'},
+    {id:2,author:'jules',type:'wall',time:'2h ago',text:'omg your page!! so glad you joined.'},
+    {id:3,author:'alex',type:'bulletin',time:'yesterday',text:'Okay, important question: what song was on your first profile? I need ideas.'},
+    {id:4,author:'alex',type:'shared',time:'yesterday',text:'this is exactly the vibe I missed.',shared:{author:'morgan',text:'Bring back personal pages, away messages, and writing on each other’s walls.'}},
+    {id:5,author:'alex',type:'post',time:'2d ago',text:'slow mornings, good music, and absolutely no plans.'}
+  ];
+  const typeNames={status:'status update',wall:'wall post',bulletin:'bulletin',shared:'shared post',post:'post'};
+  let filter='all',activeTab='page',profileTheme='default';
+  const seedFriends=[{name:'jules',tone:0},{name:'morgan',tone:1},{name:'riley',tone:2}];
+  let empty=false,guest=false,profile={name:'alex',bio:'just here for the nostalgia.',song:'',artist:''},friends=[...seedFriends],posts=[],nextId=20,attachment=null,toastTimer=0,friendRequested=false;
+  const newPost=p=>({...p,liked:false,comments:[],commentsOpen:false,saved:false});
+  const freshPosts=()=>seedPosts.map(p=>newPost(p));
+  const say=message=>{clearTimeout(toastTimer);$('toast').textContent=message;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,2600)};
+  const dialog=(title,content)=>{$('dialog-heading').textContent=title;$('dialog-content').replaceChildren(content);$('demo-dialog').showModal()};
+  const info=(title,message)=>{const p=DOM('p',message);dialog(title,p)};
+  const exitDialog=()=>$('demo-dialog').close();
+  const field=(name,value,multiline=false)=>{const label=DOM('label',name),input=DOM(multiline?'textarea':'input');input.value=value;input.maxLength=multiline?1000:80;if(multiline)input.rows=3;label.append(input);return {label,input}};
+  const editForm=(title,fields,save)=>{const form=DOM('form',undefined,'dialog-content');for(const f of fields)form.append(f.label);const submit=DOM('button','save preview.','primary-button');submit.type='submit';form.append(submit);form.addEventListener('submit',e=>{e.preventDefault();save();exitDialog();say('preview updated.');});dialog(title,form)};
+  const nameParts=()=>{const title=$('profile-name');const chars=[...profile.name];title.replaceChildren(document.createTextNode(chars.slice(0,-1).join('')),DOM('span',chars.at(-1)||'A','last'),DOM('span','.','period'));$('profile-avatar').textContent=profile.name[0]?.toUpperCase()||'A'};
+  function renderIdentity(){
+    nameParts();$('about').textContent=profile.bio||'no bio yet.';$('about').classList.toggle('empty',!profile.bio);
+    $('song-title').textContent=profile.song||'no song yet.';$('song-artist').textContent=profile.song?(profile.artist||'profile song'):(guest?'':'add a profile song');
+    $('edit-music').disabled=guest;
+    $('owner-actions').hidden=guest;$('guest-actions').hidden=!guest;$('open-studio').hidden=guest;$('guest-tag').hidden=!guest;
+    $('page-heading').replaceChildren(document.createTextNode(guest?profile.name+"'s page":'my page'),DOM('span','.'));$('feed-title').textContent=guest?profile.name+'’s feed.':'my feed.';
+  }
+  function friendMark(name,tone=0){const f=DOM('span',name[0]?.toUpperCase()||'?','friend-icon');f.dataset.tone=String(tone);return f}
+  function friendTile(friend){const tile=DOM('div',undefined,'friend-tile');tile.append(friendMark(friend.name,friend.tone),DOM('span',friend.name+'.'));return tile}
+  function emptyState(label,ico){const n=DOM('div',undefined,'empty-state');n.append(icon(ico),DOM('p',label));return n}
+  function renderFriends(){
+    $('favorite-peek').replaceChildren(...friends.map(f=>friendMark(f.name,f.tone)));
+    if(friends.length){const row=DOM('div',undefined,'friend-list');row.append(...friends.map(friendTile));$('favorite-list').replaceChildren(row);const circle=DOM('div',undefined,'circle-list');circle.append(...friends.map(friendTile));$('circle-list').replaceChildren(circle)}
+    else{$('favorite-list').replaceChildren(DOM('div','no favorites yet.','empty-note'));$('circle-list').replaceChildren(emptyState('Your circle is empty.','people'))}
+  }
+  function createPost(post){
+    const card=DOM('article',undefined,'post'),head=DOM('div',undefined,'post-head'),by=DOM('span',undefined,'post-author');
+    const own=post.author==='alex';const author=own?profile.name:post.author;
+    by.append(DOM('strong',author),DOM('small',(post.type==='wall'&&!own?'wrote on '+profile.name+'’s wall':typeNames[post.type]||'post')+' · '+post.time,'post-type'));
+    const more=control('', 'ellipsis',()=>{const wrap=DOM('div',undefined,'dialog-content');const save=control(post.saved?'remove from saved.':'save this post.','bookmark',()=>{post.saved=!post.saved;exitDialog();say(post.saved?'saved in this preview.':'removed from saved.');},'primary-button');wrap.append(save);dialog('post options.',wrap)},'post-more');more.setAttribute('aria-label','Post options');
+    head.append(friendMark(author,own?0:1),by,more);card.append(head);
+    if(post.text)card.append(DOM('p',post.text,'post-text'));
+    if(post.shared){const shared=DOM('div',undefined,'shared-quote');shared.append(DOM('strong',post.shared.author+'.'),DOM('p',post.shared.text));card.append(shared)}
+    if(post.photo){const image=DOM('img',undefined,'post-photo');image.src=post.photo;image.alt='Photo added to the layout preview';card.append(image)}
+    const actions=DOM('div',undefined,'post-actions');
+    const react=control(post.liked?'1 reaction':'react.', 'heart',()=>{post.liked=!post.liked;react.setAttribute('aria-pressed',String(post.liked));react.replaceChildren(icon('heart'),document.createTextNode(post.liked?'1 reaction':'react.'))});
+    react.setAttribute('aria-pressed',String(post.liked));
+    const comments=DOM('div',undefined,'comments');comments.hidden=!post.commentsOpen;
+    const commentButton=control(post.comments.length+' comments','chat',()=>{post.commentsOpen=!post.commentsOpen;comments.hidden=!post.commentsOpen;commentButton.setAttribute('aria-expanded',String(post.commentsOpen));});
+    commentButton.setAttribute('aria-expanded',String(post.commentsOpen));
+    const commentList=DOM('div');for(const c of post.comments)commentList.append(DOM('div',c,'comment'));
+    const form=DOM('form',undefined,'comment-form'),input=DOM('input');input.placeholder='Leave a comment…';input.setAttribute('aria-label','Write a comment');input.maxLength=500;
+    const send=DOM('button','send.');send.type='submit';form.append(input,send);
+    form.addEventListener('submit',e=>{e.preventDefault();const text=input.value.trim();if(!text)return;const msg=(guest?'guest':profile.name)+': '+text;post.comments.push(msg);commentList.append(DOM('div',msg,'comment'));input.value='';commentButton.replaceChildren(icon('chat'),document.createTextNode(post.comments.length+' comments'))});
+    comments.append(commentList,form);actions.append(react,commentButton);card.append(actions,comments);return card;
+  }
+  function renderWall(){
+    const visible=filter==='all'?posts:posts.filter(p=>p.type===filter);
+    $('post-list').replaceChildren(...(visible.length?visible.map(createPost):[emptyState(filter==='all'?'No activity yet.':'No '+(typeNames[filter]||'post')+'s yet.','chat')]));
+    $('activity-count').textContent=posts.length+' '+(posts.length===1?'update':'updates');
+    const photos=posts.filter(p=>p.photo);if(photos.length){const grid=DOM('div',undefined,'photo-grid');for(const p of photos){const im=DOM('img');im.src=p.photo;im.alt='Photo added to the preview wall';grid.append(im)}$('photo-grid').replaceChildren(grid)}else $('photo-grid').replaceChildren(emptyState('No wall photos yet.','photo'));
+  }
+  function activateTab(name,scroll=true){
+    for(const button of document.querySelectorAll('[data-tab]'))button.setAttribute('aria-selected',String(button.dataset.tab===name));
+    for(const panel of document.querySelectorAll('[role="tabpanel"]'))panel.hidden=panel.id!==name+'-panel';
+    activeTab=name;$('activity-column').hidden=name==='page';
+    if(scroll)$('profile-main').scrollTop=0;
+  }
+  function setGuest(v){guest=v;renderIdentity();$('compose-select-label').hidden=v;$('post-kind').value='wall';say(v?'guest view · preview only':'back to your page.')}
+  function clearAttachment(release=false){if(release&&attachment)URL.revokeObjectURL(attachment);attachment=null;$('photo-input').value='';$('attachment-preview').hidden=true;$('attachment-preview').replaceChildren();updatePublish()}
+  function updatePublish(){$('publish').disabled=!$('post-text').value.trim()&&!attachment}
+  function setEmpty(v){
+    empty=v;for(const post of posts)if(post.photo)URL.revokeObjectURL(post.photo);
+    clearAttachment(true);$('post-text').value='';profile={name:'alex',bio:v?'':'just here for the nostalgia.',song:'',artist:''};friends=v?[]:[...seedFriends];posts=v?[]:freshPosts();friendRequested=false;$('add-friend').replaceChildren(icon('people'),document.createTextNode('add friend.'));$('favorites').open=false;
+    $('toggle-example').textContent=v?'sample profile':'empty profile';$('toggle-example').setAttribute('aria-pressed',String(v));$('interest-tile').hidden=v;$('mood-tile').hidden=v;setProfileTheme(v?'default':profileTheme);setFilter('all');renderIdentity();renderFriends();renderWall();activateTab('page',true);
+  }
+  for(const button of document.querySelectorAll('[data-tab]'))button.addEventListener('click',()=>activateTab(button.dataset.tab));
+  $('toggle-example').addEventListener('click',()=>setEmpty(!empty));
+  $('edit-profile').addEventListener('click',()=>{const n=field('display name',profile.name),b=field('about me',profile.bio,true);editForm('edit profile.',[n,b],()=>{profile.name=n.input.value.trim().replace(/\.+$/,'').slice(0,40)||'alex';profile.bio=b.input.value.trim();renderIdentity();renderWall()})});
+  $('edit-music').addEventListener('click',()=>{const n=field('song title',profile.song),a=field('artist',profile.artist);editForm('profile song (demo).',[n,a],()=>{profile.song=n.input.value.trim();profile.artist=a.input.value.trim();renderIdentity()})});
+  $('open-studio').addEventListener('click',()=>{const wrap=DOM('div',undefined,'dialog-content');const a=control('default profile.','user',()=>{setProfileTheme('default');exitDialog()},'settings-row'),b=control('personalized profile.','heart',()=>{setProfileTheme('personalized');exitDialog()},'settings-row');wrap.append(a,b,DOM('p','Site appearance and profile decoration are separate. This changes the demo profile only.'));dialog('make it yours.',wrap)});
+  $('guest-preview').addEventListener('click',()=>setGuest(true));$('owner-preview').addEventListener('click',()=>setGuest(false));
+  $('guest-message').addEventListener('click',()=>info('message.','This is an isolated example. No message will be sent to anyone.'));
+  $('add-friend').addEventListener('click',()=>{friendRequested=!friendRequested;$('add-friend').replaceChildren(icon('people'),document.createTextNode(friendRequested?'requested.':'add friend.'));say('preview only · no real request sent')});
+  $('saved-posts').addEventListener('click',()=>{const saved=posts.filter(p=>p.saved);const list=DOM('div',undefined,'dialog-content');list.append(...(saved.length?saved.map(p=>DOM('p',p.text||'Photo post')):[DOM('p','No saved posts in this preview.')]));dialog('saved posts.',list)});
+  $('wall-privacy').addEventListener('click',()=>info('wall privacy.','This preview is not connected to an actual account. Your real wall privacy settings are unchanged.'));
+  $('close-dialog').addEventListener('click',exitDialog);
+  $('post-text').addEventListener('input',updatePublish);
+  $('attach-photo').addEventListener('click',()=>$('photo-input').click());
+  $('photo-input').addEventListener('change',()=>{const f=$('photo-input').files[0];if(!f)return;if(!/^image\/(jpeg|png|webp|gif)$/.test(f.type)||f.size>8*1024*1024){say('Choose a photo under 8 MB.');return}clearAttachment(true);attachment=URL.createObjectURL(f);const im=DOM('img');im.src=attachment;im.alt='Selected photo';const remove=control('remove.','close',()=>clearAttachment(true));$('attachment-preview').replaceChildren(im,DOM('span','1 photo attached'),remove);$('attachment-preview').hidden=false;updatePublish()});
+  $('composer').addEventListener('submit',e=>{e.preventDefault();const body=$('post-text').value.trim();if(!body&&!attachment)return;posts.unshift(newPost({id:nextId++,author:guest?'guest':'alex',type:guest?'wall':$('post-kind').value,time:'just now',text:body,photo:attachment}));setFilter('all');clearAttachment();$('post-text').value='';$('post-text').blur();updatePublish();renderWall();say('posted to this preview only.')});
+  $('ask-form').addEventListener('submit',e=>{e.preventDefault();const question=$('question').value.trim();if(!question)return;$('ask-result').textContent=($('anonymous').checked?'Anonymous':'You')+': '+question+' — added to the preview only.';$('question').value=''});
+  $('nav-post').addEventListener('click',()=>{activateTab('feed',false);$('composer').scrollIntoView({block:'center',behavior:'smooth'});$('post-text').focus({preventScroll:true})});
+  $('nav-ask').addEventListener('click',()=>activateTab('ask'));$('nav-my-page').addEventListener('click',()=>activateTab('page'));
+  for(const button of document.querySelectorAll('[data-demo-nav]'))button.addEventListener('click',()=>info(button.dataset.demoNav.toLowerCase()+'.','This link belongs to the full Socialish app. This isolated preview is just for testing the profile layout.'));
+  function setProfileTheme(theme){
+    profileTheme=theme;$('profile-main').dataset.profileTheme=theme;
+    $('cute-divider').hidden=theme!=='personalized';$('scrapbook').hidden=theme!=='personalized';
+  }
+  function setFilter(value){filter=value;for(const el of document.querySelectorAll('[data-filter]'))el.setAttribute('aria-pressed',String(el.dataset.filter===value));renderWall()}
+  $('see-feed').addEventListener('click',()=>activateTab('feed'));
+  for(const el of document.querySelectorAll('[data-filter]'))el.addEventListener('click',()=>setFilter(el.dataset.filter));
+
+  // An isolated onboarding / preference prototype, with no account creation.
+  const accents=[
+   {name:'lavender',hex:'#a6a0f4',light:'#6554b6'},
+   {name:'rose',hex:'#ed9ebc',light:'#aa3e6a'},
+   {name:'coral',hex:'#f4a18d',light:'#ab452e'},
+   {name:'sky',hex:'#93c5fd',light:'#225a9a'},
+   {name:'mint',hex:'#9ad9bb',light:'#226e51'},
+   {name:'amber',hex:'#efc37c',light:'#94621b'},
+   {name:'teal',hex:'#69c7cd',light:'#12676d'},
+   {name:'neutral',hex:'#bfb7aa',light:'#655d50'}
+  ];
+  const siteFonts=['Outfit','Urbanist','Quicksand','DM Sans','Plus Jakarta Sans'];
+  const prefKey='socialish-split-preview-preferences-v1';
+  let sitePrefs={mode:'dark',accent:'lavender',font:'Outfit'};
+  try{const cached=JSON.parse(localStorage.getItem(prefKey)||'null');if(cached&&['dark','light'].includes(cached.mode)&&accents.some(a=>a.name===cached.accent)&&siteFonts.includes(cached.font))sitePrefs=cached}catch{}
+  function updateAppearance(value,persist=false){
+    const a=accents.find(x=>x.name===value.accent)||accents[0];document.body.dataset.mode=value.mode;
+    document.body.style.setProperty('--accent',a.hex);document.body.style.setProperty('--site-accent-text',value.mode==='light'?a.light:a.hex);document.body.style.setProperty('--site-font','"'+value.font+'"');
+    if(persist){sitePrefs={...value};try{localStorage.setItem(prefKey,JSON.stringify(sitePrefs))}catch{}}
+  }
+  function appearanceForm(kind){
+    const pending={...sitePrefs};const form=DOM('form',undefined,'preference-form');
+    if(kind==='signup')form.append(DOM('p','Choose how Socialish looks before you finish creating your account.','dialog-note'));
+    const modeGroup=DOM('section');modeGroup.append(DOM('h3','appearance.'));
+    const modeBtns=DOM('div',undefined,'mode-options');
+    for(const mode of ['light','dark']){
+      const btn=DOM('button',undefined,'mode-option');btn.type='button';btn.dataset.modeChoice=mode;btn.setAttribute('aria-pressed',String(pending.mode===mode));btn.append(DOM('span',mode==='light'?'☀':'☾','mode-icon'),DOM('strong',mode+' mode'));
+      btn.onclick=()=>{pending.mode=mode;for(const item of modeBtns.children)item.setAttribute('aria-pressed',String(item.dataset.modeChoice===mode));updateAppearance(pending)};modeBtns.append(btn)
+    }
+    modeGroup.append(modeBtns);if(kind!=='preferences')form.append(modeGroup);
+    if(kind!=='settings'){
+      const accentGroup=DOM('section');accentGroup.append(DOM('h3','your accent.'));
+      const colors=DOM('div',undefined,'accent-options');for(const a of accents){const btn=DOM('button',undefined,'accent-option');btn.type='button';btn.dataset.accentChoice=a.name;btn.setAttribute('aria-pressed',String(pending.accent===a.name));btn.setAttribute('aria-label',a.name+' accent');
+        const mark=DOM('span',pending.accent===a.name?'✓':'','accent-swatch');mark.style.background=a.hex;btn.append(mark,DOM('span',a.name));btn.onclick=()=>{pending.accent=a.name;for(const item of colors.children){const selected=item.dataset.accentChoice===a.name;item.setAttribute('aria-pressed',String(selected));item.firstElementChild.textContent=selected?'✓':''}updateAppearance(pending)};colors.append(btn)}
+      accentGroup.append(colors);form.append(accentGroup)
+    }
+    if(kind==='preferences'){const label=DOM('label','site font.');const select=DOM('select');select.setAttribute('aria-label','Site font');for(const font of siteFonts){const option=DOM('option',font);option.value=font;select.append(option)}select.value=pending.font;select.onchange=()=>{pending.font=select.value;updateAppearance(pending)};label.append(select);form.append(label)}
+    if(kind==='settings'){const prefs=control('preferences.','chevron',()=>{updateAppearance(pending,true);exitDialog();appearanceForm('preferences')},'settings-row');form.append(prefs)}
+    const save=DOM('button',kind==='signup'?'continue.':'save preferences.','preference-save');save.type='submit';form.append(save);
+    form.onsubmit=e=>{e.preventDefault();updateAppearance(pending,true);exitDialog();if(kind==='signup')activateTab('page');say(kind==='signup'?'welcome to your preview.':'appearance updated.')};
+    dialog(kind==='signup'?'make it feel like you.':kind==='settings'?'settings.':'preferences.',form)
+  }
+  $('demo-dialog').addEventListener('close',()=>updateAppearance(sitePrefs));
+  $('signup-preview').addEventListener('click',()=>appearanceForm('signup'));
+  $('open-settings').addEventListener('click',()=>appearanceForm('settings'));
+  updateAppearance(sitePrefs);
+  setEmpty(false);
+})();
+</script>
+</body>
+</html>
