@@ -593,5 +593,5 @@ export const GRAPHIC_PLACEMENTS=['under name','inside section','between sections
 export function normalizeGraphic(item){
  const style=GRAPHICS_CATALOG.flatMap(g=>g.styles).find(s=>s.id===item.styleId);
  if(!style)throw new Error('Unknown graphic style');
- return {styleId:style.id,placement:GRAPHIC_PLACEMENTS.includes(item.placement)?item.placement:'inside section',sectionId:String(item.sectionId||'').slice(0,80),size:['small','medium','large'].includes(item.size)?item.size:'medium',alignment:['left','center','right'].includes(item.alignment)?item.alignment:'center',opacity:Math.max(0,Math.min(100,Number.isFinite(Number(item.opacity))?Number(item.opacity):100)),animated:item.animated===true};
+ return {styleId:style.id,placement:GRAPHIC_PLACEMENTS.includes(item.placement)?item.placement:'inside section',sectionId:String(item.sectionId||'').slice(0,80),size:['small','medium','large'].includes(item.size)?item.size:'medium',alignment:['left','center','right'].includes(item.alignment)?item.alignment:'center',opacity:Math.max(0,Math.min(100,Number.isFinite(Number(item.opacity))?Number(item.opacity):100)),animated:item.animated===true,text:typeof item.text==='string'?item.text.slice(0,120):''};
 }
