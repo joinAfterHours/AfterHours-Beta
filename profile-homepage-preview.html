@@ -250,7 +250,7 @@ body[data-mode=light]{color-scheme:light;--bg:#faf9f7;--panel:#fff;--raised:#f0e
 #profile-main[data-profile-theme=personalized] #composer{border:0;border-top:1px solid var(--line);box-shadow:none}
 @media(max-width:350px){#profile-main[data-active-tab=feed]{padding-inline:10px}.feed-filters{gap:4px}.feed-filters button{padding-inline:7px;font-size:10px}}
 @media(min-width:720px){#profile-main[data-active-tab=feed]{padding:14px 18px 0}.feed-filters button{padding-inline:12px;font-size:12px}}
-</style>
+#composer{grid-template-columns:35px minmax(0,1fr) 35px;gap:5px;padding:6px 9px 8px}#composer textarea{height:46px;min-height:46px}#composer .photo-button{grid-area:3/1/4/2}#composer .demo-extras{grid-area:3/2/4/3;display:flex;gap:5px;align-items:center;min-width:0}#composer .demo-extras button{width:32px;height:33px;display:grid;place-items:center;border-radius:7px;background:var(--raised);font-size:20px}#composer .attachment-preview{grid-area:4/1/5/-1}#composer.guest-composer .photo-button{grid-area:2/1/3/2}#composer.guest-composer .demo-extras{grid-area:2/2/3/3}#composer.guest-composer .attachment-preview{grid-area:3/1/4/-1}.profile-name .period,.heading-row h1 span,.brand span{display:inline-block;width:.17em;height:.17em;border-radius:50%;background:var(--accent);color:transparent;overflow:hidden;margin-left:.04em;vertical-align:.02em}.demo-extra-input{grid-column:1/-1;display:flex;gap:5px;align-items:center}.demo-extra-input input{flex:1;min-width:0;padding:7px;background:var(--raised);border:1px solid var(--line);border-radius:7px;font-size:16px}.demo-extra-input button{color:var(--accent);min-height:35px;font-size:12px}</style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden">
@@ -359,13 +359,13 @@ body[data-mode=light]{color-scheme:light;--bg:#faf9f7;--panel:#fff;--raised:#f0e
         <button type="button" data-filter="shared" aria-pressed="false">shared.</button>
       </div>
       <div class="wall-composer">
-        <button class="compose-toggle" type="button" id="compose-toggle" aria-expanded="false" aria-controls="composer"><svg class="icon compose-pencil" aria-hidden="true"><use href="#i-pencil"/></svg><span id="compose-toggle-label">write on wall.</span><svg class="icon compose-chevron" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+        <button class="compose-toggle" type="button" id="compose-toggle" aria-expanded="false" aria-controls="composer"><svg class="icon compose-pencil" aria-hidden="true"><use href="#i-pencil"/></svg><span id="compose-toggle-label">write something.</span><svg class="icon compose-chevron" aria-hidden="true"><use href="#i-chevron"/></svg></button>
       <form id="composer" class="composer" hidden>
         <label class="compose-select" id="compose-select-label">post to your feed <select id="post-kind" aria-label="Activity type"><option value="wall">wall post</option><option value="status">status update</option><option value="bulletin">bulletin</option><option value="post">post</option><option value="shared">shared post</option></select></label>
         <textarea id="post-text" aria-label="Write a post" placeholder="Leave something here…" maxlength="5000"></textarea>
         <button class="photo-button" type="button" aria-label="Add a photo" id="attach-photo"><svg class="icon" aria-hidden="true"><use href="#i-photo"/></svg></button>
         <input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
-        <button class="publish-button" type="submit" aria-label="Publish preview post" id="publish" disabled><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg></button>
+        <div class="demo-extras" id="demo-extras"><button type="button" data-extra="video" aria-label="Add a video link">▷</button><button type="button" data-extra="music" aria-label="Vibing"><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg></button><button type="button" data-extra="location" aria-label="Add location">⌖</button><button type="button" data-extra="featuring" aria-label="Featuring">@</button></div><button class="publish-button" type="submit" aria-label="Publish preview post" id="publish" disabled><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg></button>
         <div class="attachment-preview" id="attachment-preview" hidden></div>
       </form>
       </div>
@@ -536,7 +536,7 @@ body[data-mode=light]{color-scheme:light;--bg:#faf9f7;--panel:#fff;--raised:#f0e
     if(open&&focus)$('post-text').focus({preventScroll:true});
   }
   function clearAttachment(release=false){if(release&&attachment)URL.revokeObjectURL(attachment);attachment=null;$('photo-input').value='';$('attachment-preview').hidden=true;$('attachment-preview').replaceChildren();updatePublish()}
-  function updatePublish(){const hasDraft=!!($('post-text').value.trim()||attachment);$('publish').disabled=!hasDraft;const open=!$('composer').hidden;$('compose-toggle-label').textContent=open?'write on wall.':hasDraft?'continue writing.':'write on wall.'}
+  function updatePublish(){const hasDraft=!!($('post-text').value.trim()||attachment);$('publish').disabled=!hasDraft;const open=!$('composer').hidden;$('compose-toggle-label').textContent=open?'write something.':hasDraft?'continue writing.':'write something.'}
   function setEmpty(v){
     if(editingProfile)closeProfileEditor();if(profile.photo)URL.revokeObjectURL(profile.photo);empty=v;sampleSection=defaultSample();guest=false;$('compose-select-label').hidden=false;$('composer').classList.remove('guest-composer');for(const post of posts)if(post.photo)URL.revokeObjectURL(post.photo);
     clearAttachment(true);$('post-text').value='';setComposerOpen(false);profile={name:'alex',bio:v?'':'just here for the nostalgia.',song:'',artist:'',photo:''};friends=v?[]:[...seedFriends];favoriteNames=v?[]:seedFriends.slice(0,MAX_FAVORITES).map(f=>f.name);posts=v?[]:freshPosts();friendRequested=false;$('add-friend').replaceChildren(icon('people'),document.createTextNode('add friend.'));$('favorites').open=false;
@@ -569,13 +569,14 @@ body[data-mode=light]{color-scheme:light;--bg:#faf9f7;--panel:#fff;--raised:#f0e
   $('saved-posts').addEventListener('click',()=>{const saved=posts.filter(p=>p.saved);const list=DOM('div',undefined,'dialog-content');list.append(...(saved.length?saved.map(p=>DOM('p',p.text||'Photo post')):[DOM('p','No saved posts in this preview.')]));dialog('saved posts.',list)});
   $('wall-privacy').addEventListener('click',()=>info('wall privacy.','This preview is not connected to an actual account. Your real wall privacy settings are unchanged.'));
   $('close-dialog').addEventListener('click',exitDialog);
-  $('compose-toggle').addEventListener('click',()=>setComposerOpen($('composer').hidden,true));
+  $('compose-toggle').addEventListener('click',()=>setComposerOpen($('composer').hidden,false));
+  for(const button of document.querySelectorAll('#demo-extras button'))button.onclick=()=>{const q=$('composer').querySelector('.demo-extra-input');q?.remove();const kind=button.dataset.extra,wrap=DOM('div',undefined,'demo-extra-input'),input=DOM('input');input.placeholder=({video:'video link',music:'song or music link',location:'type a location',featuring:'friend name'})[kind];input.maxLength=240;input.setAttribute('aria-label',input.placeholder);const add=control('add.',null,()=>{if(!input.value.trim())return;$('post-text').value+=($('post-text').value?'\n':'')+({video:'video: ',music:'vibing: ',location:'location: ',featuring:'featuring: '})[kind]+input.value.trim();wrap.remove();updatePublish()});const cancel=control('cancel.',null,()=>wrap.remove());wrap.append(input,add,cancel);$('composer').append(wrap)};
   $('post-text').addEventListener('input',updatePublish);
   $('attach-photo').addEventListener('click',()=>$('photo-input').click());
   $('photo-input').addEventListener('change',()=>{const f=$('photo-input').files[0];if(!f)return;if(!/^image\/(jpeg|png|webp|gif)$/.test(f.type)||f.size>8*1024*1024){say('Choose a photo under 8 MB.');return}clearAttachment(true);attachment=URL.createObjectURL(f);const im=DOM('img');im.src=attachment;im.alt='Selected photo';const remove=control('remove.','close',()=>clearAttachment(true));$('attachment-preview').replaceChildren(im,DOM('span','1 photo attached'),remove);$('attachment-preview').hidden=false;updatePublish()});
   $('composer').addEventListener('submit',e=>{e.preventDefault();const body=$('post-text').value.trim();if(!body&&!attachment)return;posts.unshift(newPost({id:nextId++,author:guest?'guest':'alex',type:guest?'wall':$('post-kind').value,time:'just now',text:body,photo:attachment}));setFilter('all');clearAttachment();$('post-text').value='';$('post-text').blur();$('post-kind').value='wall';setComposerOpen(false);renderWall();$('post-list').scrollTop=0;$('compose-toggle').focus({preventScroll:true});say('posted to this preview only.')});
   $('ask-form').addEventListener('submit',e=>{e.preventDefault();const question=$('question').value.trim();if(!question)return;$('ask-result').textContent=($('anonymous').checked?'Anonymous':'You')+': '+question+' — added to the preview only.';$('question').value=''});
-  $('nav-post').addEventListener('click',()=>{activateTab('feed',false);setComposerOpen(true,true)});
+  $('nav-post').addEventListener('click',()=>{activateTab('feed',false);setComposerOpen(true,false)});
   $('nav-ask').addEventListener('click',()=>activateTab('ask'));$('nav-my-page').addEventListener('click',()=>activateTab('page'));
   for(const button of document.querySelectorAll('[data-demo-nav]'))button.addEventListener('click',()=>info(button.dataset.demoNav.toLowerCase()+'.','This link belongs to the full Socialish app. This isolated preview is just for testing the profile layout.'));
   function setProfileTheme(theme){
