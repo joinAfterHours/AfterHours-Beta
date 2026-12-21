@@ -93,3 +93,11 @@
 .siStudioMock[data-preset="pixel paradise"] .siStudioHero{box-shadow:4px 4px var(--preset-accent)}
 .siStudioMock[data-preset="retro rewind"] .siStudioHero{border:3px double var(--preset-accent);border-radius:18px}
 .siStudioMock[data-preset="emo forever"] .siStudioHero{border:1px dashed var(--preset-accent)}
+
+.siStudioPresetThumb:is([data-preset="after dark"],[data-preset="hopeless romantic"],[data-preset="internet princess"],[data-preset="sweet escape"],[data-preset="cloud nine"]){grid-template-columns:1fr 1fr 1fr;grid-template-rows:11px 20px 10px 9px;height:70px;text-align:center}
+.siStudioPresetThumb:is([data-preset="after dark"],[data-preset="hopeless romantic"],[data-preset="internet princess"],[data-preset="sweet escape"],[data-preset="cloud nine"]) .siStudioPresetPhoto{grid-column:2;grid-row:2}
+.siStudioPresetThumb:is([data-preset="after dark"],[data-preset="hopeless romantic"],[data-preset="internet princess"],[data-preset="sweet escape"],[data-preset="cloud nine"]) .siStudioPresetLine,.siStudioPresetThumb:is([data-preset="after dark"],[data-preset="hopeless romantic"],[data-preset="internet princess"],[data-preset="sweet escape"],[data-preset="cloud nine"])>span:last-child{grid-column:1/-1}
+.siStudioPresetThumb{min-height:70px}
+.siStudioShell .siStudioMusicMock{display:grid;gap:4px;max-width:100%}
+.siStudioShell .siStudioMusicMock progress{width:100%;accent-color:var(--preset-accent)}
+@media(max-width:700px){.siStudioShell .siStudioPreview{padding-bottom:calc(48dvh + 12px)}.siStudioBody:has(.siStudioDrawer[data-size=collapsed]) .siStudioPreview{padding-bottom:56px}.siStudioBody:has(.siStudioDrawer[data-size=expanded]) .siStudioPreview{padding-bottom:89dvh}}
