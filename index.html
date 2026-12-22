@@ -209,7 +209,7 @@ async function ahLocalComments(button,id){
  panel.innerHTML='<div data-list>loading comments…</div><form><small data-reply></small><div class="ahLocalComposerLine"><textarea aria-label="Comment" placeholder="add to the conversation…" maxlength="5000" required></textarea><button type="submit" aria-label="Send comment"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13"/></svg></button></div><label><input type="checkbox"> comment anonymously</label></form><small role="status"></small>';
  const list=panel.querySelector('[data-list]'),form=panel.querySelector('form'),area=form.querySelector('textarea'),reply=form.querySelector('[data-reply]'),status=panel.querySelector('[role=status]');
  async function load(){const {data,error}=await ahClient.rpc('ah_local_get_comments',{p_post_id:id});if(!valid())return;if(error){list.textContent='could not load comments.';return}list.replaceChildren();const rows=data||[];if(!rows.length)list.textContent='no comments yet.';const ordered=[],seen=new Set();function visit(p,depth){if(seen.has(p.id))return;seen.add(p.id);ordered.push([p,depth]);rows.filter(x=>x.parent_id===p.id).forEach(x=>visit(x,depth+1))}rows.filter(x=>!x.parent_id).forEach(x=>visit(x,0));rows.forEach(x=>visit(x,0));for(const [p,depth] of ordered){const row=document.createElement('div');row.className='ahLocalComment';row.style.marginLeft=Math.min(depth,3)*14+'px';if(depth)row.classList.add('threaded');row.innerHTML='<span class="ahCommentAvatar">'+(p.anonymous?glyph.mask:esc((p.display_name||p.username||'m').slice(0,1)))+'</span><div class="ahCommentBody"><b>'+esc(p.anonymous?'anonymous':p.display_name||p.username||'member')+'</b> <time>'+esc(ahLocalAge(p.created_at))+'</time><p>'+esc(p.body)+'</p><button type="button">reply</button></div>';row.querySelector('button').onclick=()=>{parent=p.id;reply.textContent='replying to '+(p.anonymous?'anonymous':p.display_name||p.username||'member')+' · tap to cancel';area.focus()};const more=document.createElement('button');more.type='button';more.className='ahLocalMore';more.setAttribute('aria-label','Comment options');more.textContent='⋯';more.onclick=()=>ahLocalMenu(p.id,'comment',p.is_mine,()=>{ahLocalFeedCache.key='';if(page==='Local Tea')render()});row.append(more);list.append(row)}}
- area.addEventListener('focus',()=>{const viewport=window.visualViewport;if(!viewport)return;const adjust=()=>{if(document.activeElement!==area||!area.isConnected)return;const rect=area.getBoundingClientRect();if(rect.bottom>viewport.offsetTop+viewport.height-80)area.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'})};viewport.addEventListener('resize',adjust);area.addEventListener('blur',()=>viewport.removeEventListener('resize',adjust),{once:true});});reply.onclick=()=>{parent=null;reply.textContent=''};form.onsubmit=async e=>{e.preventDefault();if(busy||!valid()||!area.value.trim())return;busy=true;try{const {error}=await ahClient.rpc('ah_local_create_comment',{p_post_id:id,p_body:area.value.trim(),p_parent_id:parent,p_anonymous:form.querySelector('input').checked});if(error)throw error;if(!valid())return;area.value='';parent=null;reply.textContent='';status.textContent='';const p=ahLocalFeedCache.rows?.find(x=>x.id===id);if(p){p.comment_count=Number(p.comment_count||0)+1;button.querySelector('span').textContent=p.comment_count}await load()}catch{if(valid())status.textContent='could not send comment. try again.'}finally{busy=false}};try{await load()}catch{if(valid())list.textContent='could not load comments.'}
+ reply.onclick=()=>{parent=null;reply.textContent=''};form.onsubmit=async e=>{e.preventDefault();if(busy||!valid()||!area.value.trim())return;busy=true;try{const {error}=await ahClient.rpc('ah_local_create_comment',{p_post_id:id,p_body:area.value.trim(),p_parent_id:parent,p_anonymous:form.querySelector('input').checked});if(error)throw error;if(!valid())return;area.value='';parent=null;reply.textContent='';status.textContent='';const p=ahLocalFeedCache.rows?.find(x=>x.id===id);if(p){p.comment_count=Number(p.comment_count||0)+1;button.querySelector('span').textContent=p.comment_count}await load()}catch{if(valid())status.textContent='could not send comment. try again.'}finally{busy=false}};try{await load()}catch{if(valid())list.textContent='could not load comments.'}
 }
 function ahLocalMenu(id,kind,mine,refresh){
  const uid=ahUser?.id;if(!uid)return;const d=document.createElement('dialog');d.className='ahLocalConfirm ahLocalMenu';d.innerHTML='<h3>'+kind+' options.</h3><button data-report>report '+kind+'.</button>'+(mine?'<button data-remove>remove '+kind+'.</button>':'')+'<button data-close>cancel.</button>';document.body.append(d);d.addEventListener('close',()=>d.remove(),{once:true});d.querySelector('[data-close]').onclick=()=>d.close();
@@ -4132,18 +4132,40 @@ body:is([data-page="My Page"],[data-page="Friend Profile"]) #app {padding-inline
 body[data-page="My Page"] .mypageheading {padding-inline:12px!important}
 </style>
 <script>
+let siViewportFrame=0,siViewportBaseline=0,siViewportWidth=0,siViewportKeyboard=false,siViewportWasActive=false;
 const siProfileViewport=()=>{
- const v=window.visualViewport,b=document.body,active=["My Page","Friend Profile","Local Tea","Post","Ask Me","Explore"].includes(b.dataset.page);
- if(!active||!v){b.style.removeProperty("--si-visible-profile-height");b.classList.remove("siProfileKeyboard");return}
- const focus=document.activeElement,typing=focus?.matches?.('textarea,input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]),[contenteditable=true]');
- const keyboard=!!typing&&window.innerHeight-v.height>120;
- const height=keyboard?Math.round(v.height)+"px":"";
- if(height){if(b.style.getPropertyValue("--si-visible-profile-height")!==height)b.style.setProperty("--si-visible-profile-height",height)}
- else if(b.style.getPropertyValue("--si-visible-profile-height"))b.style.removeProperty("--si-visible-profile-height");
- b.classList.toggle("siProfileKeyboard",keyboard);
+ if(siViewportFrame)return;
+ siViewportFrame=requestAnimationFrame(()=>{
+  siViewportFrame=0;
+  const v=window.visualViewport,b=document.body,active=["My Page","Friend Profile","Local Tea","Post","Ask Me","Explore"].includes(b.dataset.page);
+  const focus=document.activeElement,typing=!!focus?.matches?.('textarea,input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]):not([type=button]):not([type=submit]),[contenteditable=true]');
+  const h=Math.round(v?.height||window.innerHeight),w=document.documentElement.clientWidth;
+  if(w!==siViewportWidth){siViewportWidth=w;siViewportBaseline=Math.max(h,window.innerHeight);siViewportKeyboard=false}
+  if(!typing&&!siViewportKeyboard)siViewportBaseline=h;
+  else siViewportBaseline=Math.max(siViewportBaseline,h,window.innerHeight);
+  const keyboard=(typing||siViewportKeyboard)&&Math.max(siViewportBaseline,window.innerHeight)-h>120;
+  siViewportKeyboard=keyboard;
+  if(!active){b.style.removeProperty("--si-visible-profile-height");b.style.removeProperty("--si-shell-top");b.classList.remove("siProfileKeyboard");siViewportWasActive=false;return}
+  if(!siViewportWasActive){siViewportWasActive=true;if(window.scrollY)window.scrollTo(0,0)}
+  const set=(key,value)=>{if(b.style.getPropertyValue(key)!==value)b.style.setProperty(key,value)};
+  set("--si-visible-profile-height",h+"px");set("--si-shell-top",Math.round(v?.offsetTop||0)+"px");
+  b.classList.toggle("siProfileKeyboard",keyboard);
+  if(keyboard&&typing&&focus.closest("#app"))requestAnimationFrame(()=>{
+   if(document.activeElement!==focus||!focus.isConnected)return;
+   let sc=focus.parentElement;while(sc&&sc!==b&&!/auto|scroll/.test(getComputedStyle(sc).overflowY))sc=sc.parentElement;
+   if(!sc||sc===b)return;
+   const r=focus.getBoundingClientRect(),s=sc.getBoundingClientRect();
+   if(r.bottom>s.bottom-12)sc.scrollTop+=r.bottom-s.bottom+12;
+   else if(r.top<s.top+12)sc.scrollTop-=s.top+12-r.top;
+  });
+ });
 };
 window.visualViewport?.addEventListener("resize",siProfileViewport,{passive:true});
-document.addEventListener("focusin",siProfileViewport);document.addEventListener("focusout",()=>requestAnimationFrame(siProfileViewport));
+window.visualViewport?.addEventListener("scroll",siProfileViewport,{passive:true});
+window.addEventListener("resize",siProfileViewport,{passive:true});window.addEventListener("pageshow",siProfileViewport);
+let siViewportTimers=[];
+function siViewportFocus(){siProfileViewport();siViewportTimers.forEach(clearTimeout);siViewportTimers=[100,300,650].map(ms=>setTimeout(siProfileViewport,ms))}
+document.addEventListener("focusin",siViewportFocus);document.addEventListener("focusout",siViewportFocus);
 new MutationObserver(siProfileViewport).observe(document.body,{attributes:true,attributeFilter:["data-page"]});siProfileViewport();
 </script>
 <style id="si-profile-navigation-and-contrast">
@@ -4745,16 +4767,16 @@ body:is([data-page="Local Tea"],[data-page="Post"],[data-page="Ask Me"],[data-pa
  -webkit-overflow-scrolling:touch;touch-action:auto;box-sizing:border-box;scroll-padding-bottom:12px
 }
 body[data-page="Local Tea"] #app .ahTea{overflow:visible!important;min-height:100%;padding-top:0!important}
-body[data-page="Local Tea"] #app .ahTeaSticky,
-body[data-page="Post"] #app>.exitHeading,
-body[data-page="Ask Me"] #app>.askhead,
-body[data-page="Explore"] #app :is(.ahExplorePaused>.ahPageTitle,.explorehead){
- position:sticky!important;top:0!important;z-index:6!important;isolation:isolate;margin-top:0!important;
+body[data-page="Local Tea"] #app#app .ahTeaSticky,
+body[data-page="Post"] #app#app>.exitHeading,
+body[data-page="Ask Me"] #app#app>.askhead,
+body[data-page="Explore"] #app#app :is(.ahExplorePaused>.ahPageTitle,.explorehead){
+ position:sticky!important;top:0!important;z-index:6!important;isolation:isolate;margin:0 0 8px!important;
  background:var(--ah-lt-bg,#09090b)!important;border-bottom:1px solid var(--ah-lt-line,#303039)!important;box-sizing:border-box;
- padding-block:7px!important
+ padding-block:7px!important;scroll-margin-top:0!important
 }
-body[data-page="Local Tea"] #app .ahTeaSticky{margin-inline:0!important;padding-inline:0!important}
-body[data-page="Post"] #app>.exitHeading,body[data-page="Ask Me"] #app>.askhead{min-height:44px!important}
+body[data-page="Local Tea"] #app#app .ahTeaSticky{margin-inline:0!important;padding-inline:0!important;margin-bottom:0!important}
+body[data-page="Post"] #app#app>.exitHeading,body[data-page="Ask Me"] #app#app>.askhead{min-height:44px!important}
 body[data-page="Explore"] #app .ahExplorePaused{overflow:visible!important}
 body[data-page="Explore"] #app .ahExplorePaused>.ahPageTitle{padding-block:10px!important}
 body[data-page="Local Tea"] #app :is(.ahLocalDiscussion,#ahTeaDiscussionTop){scroll-margin-top:125px}
@@ -4787,4 +4809,18 @@ body:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublis
  max-height:none!important;overflow:visible!important
 }
 body:is([data-page="My Page"],[data-page="Friend Profile"]) #app>.myprofile.siHomepageLoadFailed{overflow-y:auto!important;overscroll-behavior-y:contain!important;touch-action:auto!important}
+
+/* Prevent Safari from panning the document shell when a field opens the keyboard. */
+html:has(body:is([data-page="Local Tea"],[data-page="Post"],[data-page="Ask Me"],[data-page="Explore"],[data-page="My Page"],[data-page="Friend Profile"])){height:100%;overflow:hidden!important;overscroll-behavior:none!important}
+body:is([data-page="Local Tea"],[data-page="Post"],[data-page="Ask Me"],[data-page="Explore"],[data-page="My Page"],[data-page="Friend Profile"]){
+ position:fixed!important;inset:var(--si-shell-top,0px) 0 auto!important;width:100%!important;margin:0!important;
+ height:var(--si-visible-profile-height,100dvh)!important;max-height:var(--si-visible-profile-height,100dvh)!important
+}
+body[data-page="Local Tea"] #app#app .ahTeaSticky+.ahTeaGuidelines{border-top:0!important}
+body[data-page="Local Tea"] #app .ahLocalGroupTools .ahTeaFilters button.active{border-bottom:2px solid var(--si-ui-accent)!important;color:var(--si-ui-ink)!important}
+body[data-page="Local Tea"] #app .ahLocalGroupTools button.ahTeaSpill,
+body[data-page="Local Tea"] #app .ahLocalComments .ahLocalComposerLine button{color:var(--si-ui-accent-ink)!important}
+body[data-page="Local Tea"] #app .ahLocalComments textarea{background:var(--si-ui-field)!important;color:var(--si-ui-ink)!important;border:1px solid var(--si-ui-line)!important;outline:none!important;box-shadow:none!important}
+body[data-page="Local Tea"] #app .ahLocalComments .ahLocalComposerLine textarea:is(:focus,:focus-visible){border:1px solid var(--si-ui-accent)!important;outline:none!important;box-shadow:none!important}
+body[data-page="Local Tea"] #app .ahLocalComments input[type=checkbox]{accent-color:var(--si-ui-accent)!important}
 </style>
