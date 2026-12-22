@@ -1956,7 +1956,16 @@ async function ahOpenWallActivity(x,uid){
 }
 </script>
 <script>
-try{render();Promise.resolve(ahInit()).finally(siEndLaunch)}catch(e){siEndLaunch();throw e}
+// Feature scripts appended below this block must run before the first render.
+document.addEventListener('DOMContentLoaded', () => {
+  try {
+    render();
+    ahInit().finally(siEndLaunch);
+  } catch (error) {
+    siEndLaunch();
+    throw error;
+  }
+}, {once:true});
 </script>
 </html>
 
