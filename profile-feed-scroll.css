@@ -4,23 +4,26 @@
 :is(.siSharedPublished,.siStudioPreview) .siStudioMock.siHomepageLayout .siComposeType select{appearance:none!important;-webkit-appearance:none!important;padding-inline-end:23px!important}
 :is(.siSharedPublished,.siStudioPreview) .siStudioMock.siHomepageLayout .siComposeType:has(select)::after{content:"";position:absolute;right:9px;top:50%;width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-75%) rotate(45deg);pointer-events:none}
 
-/* The collapsed feed has one native scroll surface: the post list.
-   The profile and feed controls participate in flex layout, never sticky painting. */
+/* Pin only the feed heading and filters. Composer, status and posts share a
+   single native scroll surface with the same transparent wallpaper gutters. */
 body:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublished .siStudioMock.siHomepageLayout[data-profile-view="feed"] .siProfileWorkspace{overflow:hidden!important;gap:0!important;padding-bottom:0!important}
 body:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublished .siStudioMock.siHomepageLayout[data-profile-view="feed"] .siProfileWorkspace>:is(.siHomeActivitySection,.siActivityFeed),
 body:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublished .siStudioMock.siHomepageLayout[data-profile-view="feed"] .siHomeActivitySection>.siActivityFeed{display:flex!important;flex-direction:column!important;flex:1 1 0%!important;min-height:0!important;height:100%!important;max-height:none!important;overflow:hidden!important}
-body:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublished .siStudioMock.siHomepageLayout[data-profile-view="feed"] .siActivityTools{position:relative!important;top:auto!important;flex:none!important;z-index:2!important}
-body:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublished .siStudioMock.siHomepageLayout[data-profile-view="feed"] .siProfileWorkspace .ahSharedRows{display:block!important;flex:1 1 0!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior-y:contain!important;touch-action:pan-y!important;-webkit-overflow-scrolling:touch;overflow-anchor:auto;scrollbar-width:none}
-body:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublished .siStudioMock.siHomepageLayout[data-profile-view="feed"] .siProfileWorkspace .ahSharedRows>article[data-wall-post]:not([hidden]){margin:0 0 9px!important}
-body:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublished .siStudioMock.siHomepageLayout[data-profile-view="feed"] .siProfileWorkspace .ahSharedRows>article[data-wall-post][hidden]{display:none!important}
+body:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublished .siStudioMock.siHomepageLayout[data-profile-view="feed"] .siActivityTools{position:relative!important;top:auto!important;flex:none!important;z-index:2!important;background:transparent!important;border:0!important;outline:0!important;box-shadow:none!important;padding:0 0 6px!important}
+body:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublished .siStudioMock.siHomepageLayout[data-profile-view="feed"] .siFeedStream{display:block!important;flex:1 1 0%!important;min-height:0!important;min-width:0;width:100%;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior-y:contain!important;touch-action:pan-y!important;-webkit-overflow-scrolling:touch;scrollbar-width:none;scroll-padding-block:8px 16px;background:transparent!important;padding:0 0 8px;box-sizing:border-box}
+body:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublished .siStudioMock.siHomepageLayout[data-profile-view="feed"] .siFeedStream::-webkit-scrollbar{display:none}
+body:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublished .siStudioMock.siHomepageLayout[data-profile-view="feed"] .siFeedStream>.siWallComposer{margin:0 0 8px!important;box-sizing:border-box}
+body:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublished .siStudioMock.siHomepageLayout[data-profile-view="feed"] .siFeedStream>.ahSharedStatus:empty{display:none!important}
+body:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublished .siStudioMock.siHomepageLayout[data-profile-view="feed"] .siFeedStream>.ahSharedStatus{display:block;margin:0 0 8px;color:var(--shared-ink)}
+body:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublished .siStudioMock.siHomepageLayout[data-profile-view="feed"] .siProfileWorkspace .siFeedStream>.ahSharedRows{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important;flex:none!important;min-height:0!important;max-height:none!important;height:auto!important;overflow:visible!important;padding:0!important;margin:0!important;touch-action:auto!important;background:transparent!important}
+body:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublished .siStudioMock.siHomepageLayout[data-profile-view="feed"] .siFeedStream>.ahSharedRows>article[data-wall-post]:not([hidden]){margin:0!important}
+body:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublished .siStudioMock.siHomepageLayout[data-profile-view="feed"] .siFeedStream>.ahSharedRows>article[data-wall-post][hidden]{display:none!important}
 body:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublished .siStudioMock.siHomepageLayout[data-profile-view="feed"] .ahWallGallery.slideshow>button:not([hidden]){aspect-ratio:1/1!important;max-height:380px!important}
 body:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublished .siStudioMock.siHomepageLayout[data-profile-view="feed"] .ahWallGallery.slideshow>button img{height:100%!important;object-fit:contain!important}
+body:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublished .siStudioMock.siHomepageLayout[data-profile-view="feed"] .siFeedStream .ahFeedComposer:not([hidden]){max-height:none!important;overflow:visible!important}
 
-/* Typing: give the composer the available viewport while keeping app and profile tabs pinned. */
-body.siProfileKeyboard #app .siSharedPublished .siStudioMock.siHomepageLayout[data-profile-view="feed"] .siActivityFeed:has(.ahFeedComposer:focus-within)>.siActivityTools{flex:1 1 0!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;touch-action:pan-y!important}
-body.siProfileKeyboard #app .siSharedPublished .siStudioMock.siHomepageLayout[data-profile-view="feed"] .siActivityFeed:has(.ahFeedComposer:focus-within)>.ahSharedRows{flex:0 0 0!important;overflow:hidden!important;padding:0!important;visibility:hidden!important}
-body:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublished .siStudioMock.siHomepageLayout[data-profile-view="feed"] .siActivityTools .ahFeedComposer:not([hidden]){max-height:none!important;overflow:visible!important}
-
+/* The same stream stays scrollable when Safari reduces the typing viewport. */
+body.siProfileKeyboard #app .siSharedPublished .siStudioMock.siHomepageLayout[data-profile-view="feed"] .siFeedStream{min-height:0!important;overflow-y:auto!important}
 /* Site-level typography is neutral. Accent colors are reserved for interactive states. */
 body:not([data-page="Welcome"]){
  --ah-lt-muted:var(--si-ui-muted,#aaa);
