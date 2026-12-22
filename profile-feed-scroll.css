@@ -4,13 +4,13 @@
 :is(.siSharedPublished,.siStudioPreview) .siStudioMock.siHomepageLayout .siComposeType select{appearance:none!important;-webkit-appearance:none!important;padding-inline-end:23px!important}
 :is(.siSharedPublished,.siStudioPreview) .siStudioMock.siHomepageLayout .siComposeType:has(select)::after{content:"";position:absolute;right:9px;top:50%;width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-75%) rotate(45deg);pointer-events:none}
 
-/* Pin only the feed heading and filters. Composer, status and posts share a
+/* Below the fixed app and profile navigation, all feed content shares a
    single native scroll surface with the same transparent wallpaper gutters. */
-body:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublished .siStudioMock.siHomepageLayout[data-profile-view="feed"] .siProfileWorkspace{overflow:hidden!important;gap:0!important;padding-bottom:0!important}
+body:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublished .siStudioMock.siHomepageLayout[data-profile-view="feed"] .siProfileWorkspace{overflow:hidden!important;gap:0!important;padding-block:0!important}
 body:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublished .siStudioMock.siHomepageLayout[data-profile-view="feed"] .siProfileWorkspace>:is(.siHomeActivitySection,.siActivityFeed),
 body:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublished .siStudioMock.siHomepageLayout[data-profile-view="feed"] .siHomeActivitySection>.siActivityFeed{display:flex!important;flex-direction:column!important;flex:1 1 0%!important;min-height:0!important;height:100%!important;max-height:none!important;overflow:hidden!important}
 body:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublished .siStudioMock.siHomepageLayout[data-profile-view="feed"] .siActivityTools{position:relative!important;top:auto!important;flex:none!important;z-index:2!important;background:transparent!important;border:0!important;outline:0!important;box-shadow:none!important;padding:0 0 6px!important}
-body:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublished .siStudioMock.siHomepageLayout[data-profile-view="feed"] .siFeedStream{display:block!important;flex:1 1 0%!important;min-height:0!important;min-width:0;width:100%;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior-y:contain!important;touch-action:pan-y!important;-webkit-overflow-scrolling:touch;scrollbar-width:none;scroll-padding-block:8px 16px;background:transparent!important;padding:0 0 8px;box-sizing:border-box}
+body:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublished .siStudioMock.siHomepageLayout[data-profile-view="feed"] .siFeedStream{display:block!important;flex:1 1 0%!important;min-height:0!important;min-width:0;width:100%;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior-y:contain!important;touch-action:pan-y!important;-webkit-overflow-scrolling:touch;scrollbar-width:none;scroll-padding-block:8px 16px;background:transparent!important;padding:9px 0 8px;box-sizing:border-box}
 body:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublished .siStudioMock.siHomepageLayout[data-profile-view="feed"] .siFeedStream::-webkit-scrollbar{display:none}
 body:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublished .siStudioMock.siHomepageLayout[data-profile-view="feed"] .siFeedStream>.siWallComposer{margin:0 0 8px!important;box-sizing:border-box}
 body:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublished .siStudioMock.siHomepageLayout[data-profile-view="feed"] .siFeedStream>.ahSharedStatus:empty{display:none!important}
@@ -45,3 +45,48 @@ body:not([data-page="Welcome"]) #app .initial:not(.siSharedPublished .initial){c
  --ah-lt-soft:var(--ah-lt-muted);
  --ah-lt-accentInk:var(--si-control-accent,var(--preset-accent));
 }
+
+/* A visitor's inline back button belongs beside their name, not in a second header. */
+body[data-page="Friend Profile"]>header>.ahVisitorBack{order:-1!important;position:static!important;flex:0 0 34px!important;width:34px!important;min-width:34px!important;height:44px!important;min-height:44px!important;margin:0!important;padding:0!important;display:grid!important;place-items:center!important;font-size:25px!important;line-height:1!important;color:var(--si-ui-ink)!important;background:transparent!important;border:0!important;box-shadow:none!important}
+body[data-page="Friend Profile"]>header>.ahVisitorBack:focus-visible{outline:2px solid var(--si-ui-accent)!important;outline-offset:-3px!important}
+
+/* Preview is quiet, readable, and uses the same app palette as the composer. */
+body[data-page="Post"] #app .siPostPreview{margin:12px 0;padding:13px;border:1px solid var(--si-ui-line)!important;border-radius:15px;background:var(--si-ui-bg)!important;color:var(--si-ui-ink)!important;min-width:0;overflow-wrap:anywhere}
+body[data-page="Post"] #app .siPostPreview>small{display:block;color:var(--si-ui-muted)!important;font-size:12px;font-weight:600;margin-bottom:10px}
+body[data-page="Post"] #app .siPostPreview .posthead{display:flex!important;align-items:center;gap:9px;margin:0 0 10px;min-width:0}
+body[data-page="Post"] #app .siPostPreview .posthead>:is(svg,.portrait){width:34px!important;height:34px!important;flex:0 0 34px}
+body[data-page="Post"] #app .siPostPreview .posthead>div{min-width:0;display:grid;gap:3px}
+body[data-page="Post"] #app .siPostPreview .posthead small,body[data-page="Post"] #app .siPostPreview .muted{color:var(--si-ui-muted)!important}
+body[data-page="Post"] #app .siPostPreview p{white-space:pre-wrap;margin:7px 0 0;line-height:1.45}
+body[data-page="Post"] #app .siPostPreview>b:empty{display:none}
+body[data-page="Post"] #app .ahPostFooter .ahsignature[aria-pressed=true]{color:var(--si-ui-accent-ink)!important}
+body[data-page="Post"] #app .posteditor .postmedia{border-color:var(--si-ui-line)!important}
+
+/* Favorites: make checkbox and name separate grid columns, never a full-width input. */
+html body dialog.siActionSheet.siHomeDialog{padding:15px!important;gap:10px}
+.siHomeDialog.siActionSheet>h2{font-size:19px!important;font-weight:750!important;margin:0!important;color:var(--si-ui-ink)!important}
+.siHomeDialog.siActionSheet>p{font-size:13px!important;line-height:1.45;margin:0!important;color:var(--si-ui-muted)!important}
+.siHomeDialog.siActionSheet .siHomeFavoriteChoices{flex:1 1 auto;min-height:0;min-width:0;max-width:100%;overflow-y:auto;overflow-x:hidden;display:grid!important;gap:6px;margin:0!important}
+html body dialog.siHomeDialog .siHomeFavoriteChoices label{display:grid!important;grid-template-columns:22px minmax(0,1fr)!important;align-items:center;gap:10px!important;width:100%!important;min-width:0!important;max-width:100%!important;margin:0!important;padding:9px 10px!important;border:1px solid var(--si-ui-line)!important;border-radius:9px!important;background:transparent!important;color:var(--si-ui-ink)!important;overflow-wrap:anywhere;font-size:14px!important;cursor:pointer}
+html body dialog.siHomeDialog .siHomeFavoriteChoices input[type=checkbox]{appearance:auto!important;-webkit-appearance:checkbox!important;width:19px!important;height:19px!important;min-width:19px!important;max-width:19px!important;min-height:19px!important;margin:0!important;padding:0!important;box-shadow:none!important;border:0!important;outline:0!important;accent-color:var(--si-ui-accent)!important}
+html body dialog.siHomeDialog .siHomeFavoriteChoices input[type=checkbox]:focus-visible{outline:2px solid var(--si-ui-accent)!important;outline-offset:2px!important}
+.siHomeDialog.siActionSheet .siHomeEditActions{flex:none;margin:0!important;display:flex;gap:8px}
+.siHomeDialog.siActionSheet .siHomeEditActions button{flex:1;min-height:44px!important;font-size:14px!important;font-weight:650!important;background:transparent!important;color:var(--si-ui-ink)!important;border:1px solid var(--si-ui-line)!important;border-radius:10px!important;box-shadow:none!important}
+.siHomeDialog.siActionSheet .siHomeEditActions button[data-save]{background:var(--si-ui-accent-fill,var(--si-ui-accent))!important;color:var(--si-ui-on-accent)!important;border:0!important}
+
+/* Notification activity: same app sheet behavior as comment and share sheets.
+   Its heading stays in sight, only the activity body scrolls. */
+html body dialog.ahActivityDialog.siActionSheet>.row{flex:none;display:flex!important;justify-content:space-between;align-items:center;gap:10px;padding:8px 14px!important;margin:0!important;border-bottom:1px solid var(--si-ui-line)!important;background:var(--si-ui-bg)!important;color:var(--si-ui-ink)!important}
+html body dialog.ahActivityDialog.siActionSheet>.row b{font-size:17px!important;font-weight:700}
+html body dialog.ahActivityDialog.siActionSheet>.row button{width:42px!important;height:42px!important;min-height:42px!important;color:var(--si-ui-ink)!important;background:transparent!important;box-shadow:none!important;border:0!important;outline:none}
+html body dialog.ahActivityDialog.siActionSheet>.row button:focus-visible{outline:2px solid var(--si-ui-accent)!important}
+html body dialog.ahActivityDialog.siActionSheet>.ahSharedWall{flex:1 1 auto;min-height:0;min-width:0;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;scroll-padding-block:12px;padding:8px 14px 14px!important;margin:0!important}
+.ahActivityDialog.siActionSheet .ahSharedRows{overflow:visible!important}
+.ahActivityDialog.siActionSheet .ahSharedRows>article{padding:0!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important;color:var(--si-ui-ink)!important}
+.ahActivityDialog.siActionSheet .ahSharedComments .ahComment{border-color:var(--si-ui-line)!important;padding:8px 8px!important}
+.ahActivityDialog.siActionSheet .ahSharedComments .ahComment small{color:var(--si-ui-muted)!important}
+.ahActivityDialog.siActionSheet .ahSharedComments .ahComment button{background:none!important;border:0!important;color:var(--si-ui-muted)!important;box-shadow:none!important;padding:4px 8px 4px 0!important}
+.ahActivityDialog.siActionSheet .ahCommentFocus{outline:1px solid var(--si-ui-accent)!important;outline-offset:-1px;background:color-mix(in srgb,var(--si-ui-accent) 6%,transparent)!important}
+.ahActivityDialog.siActionSheet .ahSharedComments textarea{width:100%;min-height:64px!important;font-size:16px!important;background:var(--si-ui-field)!important;color:var(--si-ui-ink)!important;border:1px solid var(--si-ui-line)!important;box-shadow:none!important;outline:none!important}
+.ahActivityDialog.siActionSheet .ahSharedComments textarea:focus-visible{border-color:var(--si-ui-accent)!important}
+.ahActivityDialog.siActionSheet .ahSharedComments button[onclick="ahSharedCommentSend(this)"]{background:var(--si-ui-accent-fill,var(--si-ui-accent))!important;color:var(--si-ui-on-accent)!important;border:0!important;box-shadow:none!important;min-height:40px!important}
