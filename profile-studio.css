@@ -452,3 +452,14 @@ body[data-page="Friend Profile"] .siSharedPublished .siStudioMock.siHomepageLayo
  .siStudioBody:has(.siStudioDrawer:not([data-size=collapsed])) .siStudioPreview .siPinnedProfileCard{max-height:none;overflow:visible!important}
  .siStudioBody:has(.siStudioDrawer:not([data-size=collapsed])) .siStudioPreview .siProfileWorkspace{flex:none;overflow:visible!important}
 }
+
+/* Compact profile cards: spacing only, shared by preview and published profiles. */
+.siStudioMock.siHomepageLayout .siProfileWorkspace,
+.siStudioMock.siHomepageLayout .siProfileSidebar,
+.siStudioMock.siHomepageLayout .siStudioSectionGrid{gap:8px!important}
+.siStudioMock.siHomepageLayout .siStudioSectionGrid>section:not([data-studio-section="wall"]){padding-block:7px!important;margin-block:0!important}
+.siStudioMock.siHomepageLayout .siStudioSectionGrid>section h3{margin-block:0 4px!important}
+.siStudioMock.siHomepageLayout .siStudioSectionGrid>section p{margin-block:4px!important}
+.siStudioMock.siHomepageLayout .siSharedProfileContent>section{margin-block:0 8px!important;padding-block:7px!important}
+.siStudioMock.siHomepageLayout .ahSharedRows> :has(.ahWallPostHead){margin-block:6px!important;padding-block:8px!important}
+.siStudioMock.siHomepageLayout .siCompactFavorites{padding-block:0!important}
