@@ -305,10 +305,8 @@ function nfSaveView(id){const saved=nfSavedOwner===ahUser?.id&&nfSavedIds.has(id
 let nfRxOwner=null,nfRxData=new Map(),nfRxOpen='',nfRxFull=false,nfRxBusy=false,nfRxError='';
 async function nfReactionLoad(rows,uid){if(!uid||uid!==ahUser?.id)return;await nfSavedLoad(uid);if(uid!==ahUser?.id)return;if(nfRxOwner!==uid){nfRxOwner=uid;nfRxData=new Map();nfRxOpen='';nfRxError=''}const ids=[...new Set(rows.map(q=>q.id))];for(let i=0;i<ids.length;i+=8){await Promise.all(ids.slice(i,i+8).map(async id=>{try{const {data,error}=await ahClient.rpc('nf_reaction_summary',{target_question:id});if(uid===ahUser?.id&&nfRxOwner===uid)nfRxData.set(id,error?null:data||[])}catch{if(uid===ahUser?.id&&nfRxOwner===uid)nfRxData.set(id,null)}}));if(uid!==ahUser?.id)return}}
 function siActionTheme(mode){
- const light=mode==='light',background=light?'#faf9fb':'#17171b',ink=light?'#212128':'#f5f3f7',accent=siSitePreferences().accent||'#a6a0f4';
- const lum=h=>{const rgb=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722};
- const ratio=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05),onAccent=ratio(accent,'#111115')>=ratio(accent,'#ffffff')?'#111115':'#ffffff',accentInk=ratio(accent,background)>=4.5?accent:ink;
- const root=document.documentElement;for(const [k,v] of Object.entries({'--si-ui-bg':background,'--si-ui-ink':ink,'--si-ui-muted':light?'#62616b':'#b9b7c2','--si-ui-line':light?'#d7d5df':'#393940','--si-ui-field':light?'#f0eff4':'#222229','--si-ui-accent':accent,'--si-ui-accent-ink':accentInk,'--si-ui-on-accent':onAccent,'--si-ui-font':siSitePreferences().font}))root.style.setProperty(k,v);
+ const light=mode==='light',pref=siSitePreferences(),v=siAccentVisual(pref,light),root=document.documentElement;
+ for(const [k,x] of Object.entries({'--si-ui-bg':v.background,'--si-ui-ink':v.ink,'--si-ui-muted':light?'#62616b':'#b9b7c2','--si-ui-line':light?'#d7d5df':'#393940','--si-ui-field':light?'#f0eff4':'#222229','--si-ui-accent':v.a,'--si-ui-accent-ink':v.accentInk,'--si-ui-on-accent':v.onAccent,'--si-ui-accent-fill':v.fill,'--si-ui-gradient':v.gradient,'--si-ui-font':pref.font}))root.style.setProperty(k,x);
 }
 function siCopyIcon(){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>'}
 function siActionSheet(id,title){
@@ -490,10 +488,46 @@ function siInlineProfileEdit(root,style){
   if(ahUser?.id!==uid)throw Error('Session changed');const res=await ahClient.from('profiles').update({display_name:name,bio,customization:c}).eq('id',uid).select('id').single();if(res.error||!res.data)throw res.error||Error('Profile not found.');written=true;if(ahUser?.id!==uid)return;s.name=name;s.bio=bio;if(musicChanged){s.profileSong=song;s.profileMusicUrl=music}ahImagePaths=paths;if(file||remove){try{s.avatar=await ahSignImage(paths.avatar)}catch{s.avatar=''}}save();busy=false;dialog.close();render();
  }catch(err){if(uploaded&&!written)await ahClient.storage.from('profile-images').remove([uploaded]);status.textContent=err.message||'Unable to save profile.';form.querySelector('[type=submit]').disabled=false;busy=false}};
 }
-function siSitePreferences(p=s){const pref=p?.sitePreferences||{};return {mode:['dark','light','system'].includes(pref.mode)?pref.mode:'dark',accent:/^#[0-9a-f]{6}$/i.test(pref.accent||'')?pref.accent:null,font:['Outfit','Urbanist','DM Sans','Quicksand','Plus Jakarta Sans'].includes(pref.font)?pref.font:'Outfit'}}
-function siSiteOptions(p={}){const pref=siSitePreferences(p);const values=[['lavender','#a6a0f4'],['rose','#ed9ebc'],['coral','#f4a18d'],['sky','#93c5fd'],['mint','#9ad9bb'],['amber','#efc37c'],['teal','#65c7c9'],['neutral','#bcad99']];return '<div class="siSiteOptions"><label>appearance.<select id="siSiteMode"><option value="dark" '+(pref.mode==='dark'?'selected':'')+'>dark</option><option value="light" '+(pref.mode==='light'?'selected':'')+'>light</option><option value="system" '+(pref.mode==='system'?'selected':'')+'>match device</option></select></label><label>accent color.<select id="siSiteAccent">'+values.map(([name,hex])=>'<option value="'+hex+'" '+((pref.accent||'#a6a0f4')===hex?'selected':'')+'>'+name+'</option>').join('')+'</select></label><label>site font.<select id="siSiteFont">'+['Outfit','Urbanist','DM Sans','Quicksand','Plus Jakarta Sans'].map(f=>'<option '+(f===pref.font?'selected':'')+'>'+f+'</option>').join('')+'</select></label></div>'}
-function siReadSiteOptions(){return {mode:$('siSiteMode')?.value||'dark',accent:$('siSiteAccent')?.value||'#a6a0f4',font:$('siSiteFont')?.value||'Outfit'}}
-function siPreferencesOpen(){if(!ahUser)return;const uid=ahUser.id;const d=document.createElement('dialog');d.className='nfsharesheet siHomeDialog';d.innerHTML='<h2>preferences.</h2><p>These settings follow you around Socialish. Page designs are separate.</p>'+siSiteOptions({sitePreferences:{...siSitePreferences(),mode:ahAppearancePreference()}})+'<p role="status"></p><div class="siHomeEditActions"><button data-cancel>cancel.</button><button data-save>save.</button></div>';d.querySelector('[data-cancel]').onclick=()=>d.close();d.querySelector('[data-save]').onclick=async function(){const pref=siReadSiteOptions();this.disabled=true;try{await siUpdateOwnCustomization(uid,c=>({...c,sitePreferences:pref}));if(ahUser?.id!==uid)return;s.sitePreferences=pref;localStorage.setItem(ahAppearanceKey(),pref.mode);save();d.close();render()}catch(e){d.querySelector('[role=status]').textContent='Could not save preferences.';this.disabled=false}};d.addEventListener('close',()=>d.remove());document.body.append(d);d.showModal()}
+function siSitePreferences(p=s){
+ const pref=p?.sitePreferences||{},hex=v=>/^#[0-9a-f]{6}$/i.test(v||'')?v.toLowerCase():null,angle=Number(pref.accentAngle??45);
+ return {mode:['dark','light','system'].includes(pref.mode)?pref.mode:'dark',accent:hex(pref.accent),accentMode:pref.accentMode==='gradient'?'gradient':'solid',accentSecond:hex(pref.accentSecond)||'#ed9ebc',accentAngle:Number.isFinite(angle)?Math.max(0,Math.min(360,Math.round(angle))):45,font:['Outfit','Urbanist','DM Sans','Quicksand','Plus Jakarta Sans'].includes(pref.font)?pref.font:'Outfit'}
+}
+function siAccentVisual(pref,light){
+ const a=pref.accent||'#a6a0f4',b=pref.accentMode==='gradient'?pref.accentSecond:a,angle=pref.accentAngle,gradient='linear-gradient('+angle+'deg,'+a+','+b+')';
+ const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),lum=h=>rgb(h).map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((v,x,i)=>v+x*[.2126,.7152,.0722][i],0),ratio=(x,y)=>(Math.max(lum(x),lum(y))+.05)/(Math.min(lum(x),lum(y))+.05);
+ const dark='#000000',white='#ffffff',start=rgb(a),end=rgb(b);
+ const samples=Array.from({length:17},(_,i)=>'#'+start.map((v,j)=>Math.round(v+(end[j]-v)*i/16).toString(16).padStart(2,'0')).join(''));
+ const minimum=t=>Math.min(...samples.map(x=>ratio(x,t))),darkMin=minimum(dark),whiteMin=minimum(white),canGradient=Math.max(darkMin,whiteMin)>=4.5;
+ const onAccent=canGradient?(darkMin>=whiteMin?dark:white):(ratio(a,dark)>=ratio(a,white)?dark:white);
+ const background=light?'#faf9fb':'#17171b',ink=light?'#212128':'#f5f3f7';
+ return {a,b,gradient,fill:pref.accentMode==='gradient'&&canGradient?gradient:a,onAccent,accentInk:ratio(a,background)>=4.5?a:ink,background,ink}
+}
+function siSiteOptions(p={}){
+ const pref=siSitePreferences(p),a=pref.accent||'#a6a0f4',isGradient=pref.accentMode==='gradient',light=ahAppearanceResolved(pref.mode)==='light',v=siAccentVisual(pref,light);
+ const values=[['lavender','#a6a0f4'],['rose','#ed9ebc'],['coral','#f4a18d'],['sky','#93c5fd'],['mint','#9ad9bb'],['amber','#efc37c'],['teal','#65c7c9'],['neutral','#bcad99']];
+ const opt=(value,label,selected)=>'<option value="'+value+'" '+(selected?'selected':'')+'>'+label+'</option>';
+ const update=' onchange="siUpdateAccentPreview(this.closest(\'.siSiteOptions\'))"';
+ return '<div class="siSiteOptions"><label>appearance.<select id="siSiteMode"'+update+'>'+opt('dark','dark',pref.mode==='dark')+opt('light','light',pref.mode==='light')+opt('system','match device',pref.mode==='system')+'</select></label>'
+ +'<fieldset class="siAccentSettings"><legend>accent color.</legend><div class="siAccentPresets" aria-label="Preset accent colors">'+values.map(([name,hex])=>'<button type="button" class="siAccentPreset" data-accent="'+hex+'" aria-label="'+name+'" aria-pressed="'+(hex===a)+'" style="--swatch:'+hex+'" onclick="siSelectAccentPreset(this)"><span class="siAccentSwatch" aria-hidden="true"></span><span>'+name+'</span></button>').join('')+'</div>'
+ +'<label class="siAccentColorField"><span>custom color <output data-accent-hex="first">'+a+'</output></span><input type="color" id="siSiteAccent" value="'+a+'" oninput="siUpdateAccentPreview(this.closest(\'.siSiteOptions\'))"></label>'
+ +'<label>accent style.<select id="siSiteAccentMode"'+update+'>'+opt('solid','solid',!isGradient)+opt('gradient','gradient',isGradient)+'</select></label>'
+ +'<div class="siAccentGradientFields" '+(isGradient?'':'hidden')+'><label class="siAccentColorField"><span>second color <output data-accent-hex="second">'+pref.accentSecond+'</output></span><input type="color" id="siSiteAccentSecond" value="'+pref.accentSecond+'" oninput="siUpdateAccentPreview(this.closest(\'.siSiteOptions\'))"></label><label>gradient direction <output data-accent-angle>'+pref.accentAngle+'°</output><input type="range" id="siSiteAccentAngle" min="0" max="360" step="1" value="'+pref.accentAngle+'" oninput="siUpdateAccentPreview(this.closest(\'.siSiteOptions\'))"></label></div>'
+ +'<div class="siAccentPreview" aria-label="Live accent preview" style="--ap-bg:'+v.background+';--ap-ink:'+v.ink+';--ap-accent:'+v.accentInk+';--ap-gradient:'+v.gradient+';--ap-fill:'+v.fill+';--ap-on:'+v.onAccent+'"><div class="siAccentPreviewHeader"><strong>socialish<span>.</span></strong><span class="siAccentPreviewTag">preview</span></div><div class="siAccentPreviewBar"></div><div class="siAccentPreviewRow"><span class="siAccentPreviewLink">the feed.</span><span class="siAccentPreviewButton">new post.</span></div></div></fieldset>'
+ +'<label>site font.<select id="siSiteFont">'+['Outfit','Urbanist','DM Sans','Quicksand','Plus Jakarta Sans'].map(f=>opt(f,f,f===pref.font)).join('')+'</select></label></div>'
+}
+function siReadSiteOptions(root=document){
+ const val=id=>root.querySelector('#'+id)?.value;
+ return siSitePreferences({sitePreferences:{mode:val('siSiteMode')||'dark',accent:val('siSiteAccent')||'#a6a0f4',accentMode:val('siSiteAccentMode')||'solid',accentSecond:val('siSiteAccentSecond')||'#ed9ebc',accentAngle:Number(val('siSiteAccentAngle')??45),font:val('siSiteFont')||'Outfit'}})
+}
+function siSelectAccentPreset(button){const root=button.closest('.siSiteOptions');if(!root)return;root.querySelector('#siSiteAccent').value=button.dataset.accent;siUpdateAccentPreview(root)}
+function siUpdateAccentPreview(root){
+ if(!root)return;const pref=siReadSiteOptions(root),a=pref.accent||'#a6a0f4',v=siAccentVisual(pref,ahAppearanceResolved(pref.mode)==='light'),preview=root.querySelector('.siAccentPreview');
+ root.querySelector('.siAccentGradientFields').hidden=pref.accentMode!=='gradient';
+ root.querySelector('[data-accent-hex="first"]').textContent=a;root.querySelector('[data-accent-hex="second"]').textContent=pref.accentSecond;root.querySelector('[data-accent-angle]').textContent=pref.accentAngle+'°';
+ root.querySelectorAll('[data-accent]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.accent===a)));
+ for(const [k,x] of Object.entries({'--ap-bg':v.background,'--ap-ink':v.ink,'--ap-accent':v.accentInk,'--ap-gradient':v.gradient,'--ap-fill':v.fill,'--ap-on':v.onAccent}))preview.style.setProperty(k,x)
+}
+function siPreferencesOpen(){if(!ahUser)return;const uid=ahUser.id;const d=document.createElement('dialog');d.className='nfsharesheet siHomeDialog siSitePreferencesDialog';d.innerHTML='<h2>preferences.</h2><p>These settings follow you around Socialish. Page designs are separate.</p>'+siSiteOptions({sitePreferences:{...siSitePreferences(),mode:ahAppearancePreference()}})+'<p role="status"></p><div class="siHomeEditActions"><button data-cancel>cancel.</button><button data-save>save.</button></div>';d.querySelector('[data-cancel]').onclick=()=>d.close();d.querySelector('[data-save]').onclick=async function(){const pref=siReadSiteOptions(d);this.disabled=true;try{await siUpdateOwnCustomization(uid,c=>({...c,sitePreferences:pref}));if(ahUser?.id!==uid)return;s.sitePreferences=pref;localStorage.setItem(ahAppearanceKey(),pref.mode);save();d.close();render()}catch(e){d.querySelector('[role=status]').textContent='Could not save preferences.';this.disabled=false}};d.addEventListener('close',()=>d.remove());document.body.append(d);d.showModal()}
 
 function siProfileStyleFor(p={},saved){
  if(saved&&typeof saved==='object'&&/^#[0-9a-f]{6}$/i.test(saved.outer||''))return saved;
@@ -1946,14 +1980,14 @@ body:not([data-page="Welcome"]) #app{--accent:var(--ah-user-accent)}
 body:not([data-page="Welcome"]) .sectiondot,body:not([data-page="Welcome"]) .branddot{color:color-mix(in srgb,var(--accent) var(--ah-lt-accent-weight,100%),#211e1c)!important;background-image:var(--ah-user-gradient);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 body:not([data-page="Welcome"]) .myprofile .sectiondot{background-image:var(--profilegradient,var(--ah-user-gradient));color:color-mix(in srgb,var(--profileaccent,var(--accent)) var(--ah-lt-accent-weight,100%),#211e1c)!important}
 body:not([data-page="Welcome"]) nav button.active{color:color-mix(in srgb,var(--accent) var(--ah-lt-accent-weight,100%),#211e1c)!important}
-body:not([data-page="Welcome"]) .primary{background:var(--ah-user-gradient)!important;border-color:var(--accent)!important;color:var(--ah-lt-ink,#fff)!important}
+body:not([data-page="Welcome"]) .primary{background:var(--si-ui-accent-fill,var(--ah-user-gradient))!important;border-color:var(--accent)!important;color:var(--si-ui-on-accent,#111)!important}
 body:not([data-page="Welcome"]) .ahSharedWall button{accent-color:var(--profileaccent,var(--accent))}
 body:not([data-page="Welcome"]) .ahExploreEditorial .sectiondot{color:color-mix(in srgb,var(--accent) var(--ah-lt-accent-weight,100%),#211e1c)!important}
 </style><script>
-function ahApplyGlobalAccent(p){const site=siSitePreferences(p),a=site.accent||ahAccentHex(p.accent),b=!site.accent&&p.accentMode==='gradient'?ahAccentHex(p.accentSecond,'#df719a'):a,n=Number(p.accentAngle??45),angle=Number.isFinite(n)?Math.max(0,Math.min(360,n)):45;document.body.style.setProperty('--si-site-font',site.font);document.body.style.setProperty('--ah-user-accent',a);document.body.style.setProperty('--ah-user-gradient','linear-gradient('+angle+'deg,'+a+','+b+')')}
+function ahApplyGlobalAccent(p){const site=siSitePreferences(p),v=siAccentVisual(site,document.body.dataset.ahTheme==='light');const body=document.body.style;body.setProperty('--si-site-font',site.font);body.setProperty('--ah-user-accent',v.a);body.setProperty('--ah-user-gradient',v.gradient);body.setProperty('--accent',v.a);document.documentElement.style.setProperty('--accent',v.a)}
 if(typeof s!=='undefined')ahApplyGlobalAccent(s);
 </script><style id="ah-gradient-surfaces-safe">
-body:not([data-page="Welcome"]) nav#nav button:nth-child(4) b,body:not([data-page="Welcome"]) .ahTea button.ahTeaSpill,body:not([data-page="Welcome"]) .ahTea .ahTeaFilters button.active,body:not([data-page="Welcome"]) .feedtabs button.active,body:not([data-page="Welcome"]) .ursAskBanner .ursAskButton,body:not([data-page="Welcome"]) #nfDialog [type=submit]{background:var(--ah-user-gradient,var(--accent))!important;color:#111!important}
+body:not([data-page="Welcome"]) nav#nav button:nth-child(4) b,body:not([data-page="Welcome"]) .ahTea button.ahTeaSpill,body:not([data-page="Welcome"]) .ahTea .ahTeaFilters button.active,body:not([data-page="Welcome"]) .feedtabs button.active,body:not([data-page="Welcome"]) .ursAskBanner .ursAskButton,body:not([data-page="Welcome"]) #nfDialog [type=submit]{background:var(--si-ui-accent-fill,var(--accent))!important;color:var(--si-ui-on-accent,#111)!important}
 body:not([data-page="Welcome"]) .myprofile .ahEditPage{background:var(--profilegradient,var(--ah-user-gradient,var(--accent)))!important;color:#111!important}
 body:not([data-page="Welcome"]) input[type="range"]{accent-color:var(--accent)}
 </style><style id="ah-feed-tab-refine">
@@ -4472,7 +4506,7 @@ html body dialog.siActionSheet[open]{display:flex!important;flex-direction:colum
 .siActionSheet .siActionFooter{flex:none;padding:10px 14px 12px;border-top:1px solid var(--si-ui-line)}
 .siActionSheet .siActionFooter [role=status]{color:var(--si-ui-ink)!important;margin:0 0 8px;font-size:12px;overflow-wrap:anywhere}
 .siActionSheet [role=status]:empty{display:none!important}
-.siActionSheet .siActionPrimary{width:100%!important;min-height:44px!important;border:0!important;padding:10px 14px!important;border-radius:11px!important;background:var(--si-ui-accent)!important;color:var(--si-ui-on-accent)!important;font-weight:750!important;font-size:14px!important;box-shadow:none!important;text-transform:lowercase}
+.siActionSheet .siActionPrimary{width:100%!important;min-height:44px!important;border:0!important;padding:10px 14px!important;border-radius:11px!important;background:var(--si-ui-accent-fill,var(--si-ui-accent))!important;color:var(--si-ui-on-accent)!important;font-weight:750!important;font-size:14px!important;box-shadow:none!important;text-transform:lowercase}
 .siActionSheet .siActionPrimary:disabled{opacity:.60!important}
 .siActionSheet :is(button,textarea):focus-visible{outline:2px solid var(--si-ui-accent-ink)!important;outline-offset:-2px!important}
 html body dialog.siShareSheet{padding:12px 16px 16px!important;overflow-y:auto!important}
@@ -4488,7 +4522,7 @@ html body dialog.siShareSheet{padding:12px 16px 16px!important;overflow-y:auto!i
 .siCommentSheet textarea::placeholder{color:var(--si-ui-muted)!important;opacity:1!important}
 html body .nfcomments .nfcommentcompose.siCommentEntry{display:flex!important;align-items:center!important;gap:8px!important;margin:8px 0 0!important}
 html body .nfcomments .siCommentEntry .siCommentPrompt{flex:1 1 auto!important;min-width:0!important;width:100%!important;min-height:44px!important;margin:0!important;padding:10px 12px!important;box-sizing:border-box!important;border:1px solid color-mix(in srgb,var(--si-control-ink,var(--si-ui-ink)) 35%,transparent)!important;border-radius:10px!important;background:var(--preset-panel,var(--si-ui-field))!important;color:var(--si-control-ink,var(--si-ui-ink))!important;text-align:left!important;font-size:14px!important;line-height:1.3!important;box-shadow:none!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-html body .nfcomments .siCommentEntry button.nfcommentsend{flex:0 0 48px!important;color:var(--si-ui-on-accent)!important;background:var(--si-ui-accent)!important;border:0!important;border-radius:10px!important;box-shadow:none!important}
+html body .nfcomments .siCommentEntry button.nfcommentsend{flex:0 0 48px!important;color:var(--si-ui-on-accent)!important;background:var(--si-ui-accent-fill,var(--si-ui-accent))!important;border:0!important;border-radius:10px!important;box-shadow:none!important}
 html body .nfcomments .siCommentEntry button.nfcommentsend svg{width:18px!important;height:18px!important}
 @media(max-width:350px){.siActionSheet .siReactionEmoji{font-size:26px}.siActionSheet .siReactionLabel{font-size:10px!important}.siActionSheet .siReactionGrid{gap:4px 1px;padding-inline:5px}}
 </style>
@@ -4544,7 +4578,7 @@ body[data-page="Home"] #app .ahOPFeedHead button{border-color:var(--si-home-rule
 .siActionSheet.ahOPDialog .ahOPComment small{color:var(--si-ui-muted)!important}
 .siActionSheet.ahOPDialog textarea{flex:none;box-sizing:border-box!important;width:100%!important;margin:0!important;min-height:64px!important;background:var(--si-ui-field)!important;color:var(--si-ui-ink)!important;border:1px solid var(--si-ui-line)!important;border-radius:10px!important;font-size:16px!important;box-shadow:none!important}
 .siActionSheet.ahOPDialog textarea::placeholder{color:var(--si-ui-muted)!important;opacity:1}
-.siActionSheet.ahOPDialog[data-kind="comments"] .ahOPDialogBody>button.primary{flex:none!important;background:var(--si-ui-accent)!important;color:var(--si-ui-on-accent)!important;border:0!important;border-radius:11px!important;min-height:44px!important}
+.siActionSheet.ahOPDialog[data-kind="comments"] .ahOPDialogBody>button.primary{flex:none!important;background:var(--si-ui-accent-fill,var(--si-ui-accent))!important;color:var(--si-ui-on-accent)!important;border:0!important;border-radius:11px!important;min-height:44px!important}
 .siActionSheet.ahOPDialog>[role=status]{flex:none;margin:0;padding:0 14px 12px;color:var(--si-ui-ink)!important;overflow-wrap:anywhere;font-size:12px}
 </style>
 
@@ -4578,7 +4612,7 @@ body[data-page="The Latest"] .siLatestControls .ahlatestintro b{font-size:16px!i
 body[data-page="The Latest"] .siLatestControls .ahlatestintro small{font-size:12px!important;color:var(--si-ui-muted)!important;margin-top:3px}
 body[data-page="The Latest"] .siLatestControls .ahLatestTools{display:flex!important;gap:6px!important;margin:0!important}
 body[data-page="The Latest"] .siLatestControls .ahLatestTools button{flex:1;min-width:0;min-height:38px!important;border:1px solid var(--si-ui-line)!important;background:var(--si-ui-bg)!important;color:var(--si-ui-ink)!important;border-radius:999px!important;font:500 13px/1.2 var(--si-site-font,Outfit),system-ui,sans-serif!important;box-shadow:none!important;padding:5px 8px!important}
-body[data-page="The Latest"] .siLatestControls .ahLatestTools button[aria-pressed="true"]{background:var(--si-ui-accent)!important;color:var(--si-ui-on-accent)!important;border-color:var(--si-ui-accent)!important;font-weight:600!important}
+body[data-page="The Latest"] .siLatestControls .ahLatestTools button[aria-pressed="true"]{background:var(--si-ui-accent-fill,var(--si-ui-accent))!important;color:var(--si-ui-on-accent)!important;border-color:var(--si-ui-accent)!important;font-weight:600!important}
 body[data-page="The Latest"] .siLatestActions{display:flex;justify-content:flex-end;gap:6px;margin-top:5px}
 body[data-page="The Latest"] .siLatestActions button{display:flex;align-items:center;justify-content:center;gap:5px;min-height:40px;min-width:44px;border:0!important;background:none!important;box-shadow:none!important;padding:4px 8px!important;font-size:12px!important;font-weight:500!important;color:var(--si-ui-accent-ink)!important}
 body[data-page="The Latest"] .siLatestActions button:disabled{color:var(--si-ui-muted)!important;opacity:.5!important}
@@ -4646,3 +4680,33 @@ app.addEventListener('scroll',schedule,{passive:true});window.addEventListener('
 new MutationObserver(schedule).observe(document.body,{attributes:true,attributeFilter:['data-page']});sync();
 })();
 </script>
+
+<style id="si-site-accent-preferences-v2">
+.siSitePreferencesDialog{width:min(94vw,420px)!important;max-height:86dvh!important;overflow-y:auto!important;overscroll-behavior:contain;padding:16px!important;box-sizing:border-box;background:var(--si-ui-bg)!important;color:var(--si-ui-ink)!important;border-color:var(--si-ui-line)!important}
+.siSiteOptions{gap:12px!important}
+.siSiteOptions .siAccentSettings{min-width:0;margin:0;padding:12px;border:1px solid var(--si-ui-line,#42404a);border-radius:12px;display:grid;gap:12px}
+.siAccentSettings legend{padding:0 5px;font-size:14px;font-weight:600}
+.siAccentPresets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.siAccentPreset{display:flex!important;align-items:center!important;flex-direction:column;justify-content:center!important;gap:4px!important;min-width:0!important;width:100%!important;min-height:54px!important;padding:5px 1px!important;margin:0!important;border:1px solid transparent!important;border-radius:9px!important;background:none!important;box-shadow:none!important;color:inherit!important;font-size:10px!important;line-height:1.2;}
+.siAccentPreset[aria-pressed="true"]{border-color:var(--si-ui-accent-ink,#a6a0f4)!important;background:var(--si-ui-field,#222229)!important}
+.siAccentSwatch{width:24px;height:24px;display:block;background:var(--swatch);border:1px solid color-mix(in srgb,currentColor 25%,transparent);border-radius:50%}
+.siSiteOptions .siAccentColorField{display:flex!important;align-items:center;justify-content:space-between;gap:8px}
+.siAccentColorField span{display:grid;gap:3px}
+.siAccentColorField output,.siAccentGradientFields output{font-size:11px;color:var(--si-ui-muted,#b9b7c2);letter-spacing:.2px}
+.siAccentColorField input[type=color]{width:60px!important;min-width:60px!important;height:40px!important;min-height:40px!important;padding:3px!important;margin:0!important;border:1px solid var(--si-ui-line,#45404a)!important;border-radius:8px!important;background:var(--si-ui-field,#222229)!important;cursor:pointer}
+.siAccentGradientFields{display:grid;gap:10px}
+.siAccentGradientFields[hidden]{display:none!important}
+.siAccentGradientFields input[type=range]{width:100%!important;height:28px;min-height:0!important;margin:0!important;padding:0!important;accent-color:var(--si-ui-accent,#a6a0f4)}
+.siAccentPreview{display:grid;gap:9px;padding:12px;border:1px solid var(--si-ui-line,#42404a);border-radius:11px;background:var(--ap-bg);color:var(--ap-ink)}
+.siAccentPreviewHeader,.siAccentPreviewRow{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.siAccentPreviewHeader strong{font:800 20px/1.1 "Plus Jakarta Sans",Outfit,sans-serif;letter-spacing:-1px}
+.siAccentPreviewHeader strong span,.siAccentPreviewLink{color:var(--ap-accent)}
+.siAccentPreviewTag{font-size:10px;opacity:.75}
+.siAccentPreviewBar{height:10px;border-radius:6px;background:var(--ap-gradient)}
+.siAccentPreviewLink{font-size:13px;font-weight:600}
+.siAccentPreviewButton{background:var(--ap-fill);color:var(--ap-on);font-size:12px;font-weight:600;padding:7px 10px;border-radius:7px}
+.siSitePreferencesDialog .siHomeEditActions{position:sticky;bottom:0;padding:8px 0 0;background:var(--si-ui-bg);z-index:1}
+body:not([data-page="Welcome"])>nav#nav button:nth-child(4) b{background:var(--si-ui-accent-fill,var(--si-ui-accent))!important;color:var(--si-ui-on-accent)!important;border-color:var(--si-ui-accent)!important}
+body[data-page="Home"]>header #siHomeBrandSignature .siHBPeriod{display:inline-block;background:var(--si-ui-gradient,var(--si-ui-accent));background-clip:text;-webkit-background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent}
+body[data-page="Home"] #app .ahLoungeSticky .sectiondot,body[data-page="The Latest"]>header #siProfileHeaderTitle .sectiondot{background:var(--si-ui-gradient,var(--si-ui-accent))!important}
+</style>
