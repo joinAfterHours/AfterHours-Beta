@@ -250,3 +250,39 @@
   @keyframes siRibbon { 0%, 100% { transform: translate(-4%, 3%) rotate(-5deg); } 50% { transform: translate(4%, -6%) rotate(5deg); } }
   @keyframes siBadgeShine { 0%, 100% { opacity: .46; } 50% { opacity: .95; } }
 }
+
+.siGraphicFilters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.siGraphicFilters input, .siGraphicFilters select { min-width: 0; width: 100%; }
+.siGraphicFilters input { grid-column: 1 / -1; }
+.siGraphicGallery > [role="status"] { grid-column: 1 / -1; }
+.siGraphicArt[data-finish="minimal"] { --badge-edge: #a0a39c; --badge-light: #444d4e; --badge-ink: #263435; --badge-bg: #e7e9dd; --badge-mid: #fcfff1; text-shadow: none; border-radius: 0; }
+.siGraphicArt[data-finish="slate"] { --badge-edge: #a3b9c9; --badge-light: #8db0b8; --badge-bg: #233541; --badge-mid: #3e5965; --badge-ink: #e6f3e9; }
+.siGraphicArt[data-finish="field"] { --badge-edge: #c1ad79; --badge-light: #d9cba0; --badge-bg: #393a2a; --badge-mid: #545b3e; --badge-ink: #ffedba; border-radius: 1px 8px; }
+.siGraphicArt[data-finish="ink"] { --badge-edge: #b789ab; --badge-light: #e9afdb; --badge-bg: #291e2a; --badge-mid: #493247; --badge-ink: #fae2f3; border-radius: 0; }
+.siGraphicArt[data-finish="postmark"] { --badge-edge: #a86d5e; --badge-light: #9b5f4e; --badge-bg: #efd7b9; --badge-mid: #fff1d5; --badge-ink: #603528; border-radius: 1em .2em .2em 1em; text-shadow: none; }
+.siGraphicArt[data-finish="letterpress"] { background: #f1ddbd; color: #50372c; border-block: .17em double #876449; font: 700 calc(var(--graphic-text, 16px) * 1)/1.3 Georgia, serif; letter-spacing: .12em; }
+.siGraphicArt[data-finish="stencil"] { color: #e3e9db; -webkit-text-stroke: .025em #222b2d; text-shadow: .06em .08em #435652; font: 900 calc(var(--graphic-text, 16px) * 1.55)/.98 Impact, sans-serif; text-transform: uppercase; letter-spacing: .09em; }
+.siGraphicArt[data-finish="newsprint"] { background: #efecdc; color: #2c2626; font: 900 calc(var(--graphic-text, 16px) * 1.5)/1 Georgia, serif; border-bottom: .12em solid #504341; transform: rotate(-3deg); }
+.siGraphicArt[data-finish="varsity"] { color: #ffdca0; -webkit-text-stroke: .025em #542d32; text-shadow: .05em .075em #643b3b, .1em .13em #331f30; font: 900 calc(var(--graphic-text, 16px) * 1.65)/.95 Georgia, serif; text-transform: uppercase; }
+.siGraphicArt[data-finish="marquee"] { color: #fbe9ee; background: #301f31; border: .12em dotted #eb87ab; font: 700 calc(var(--graphic-text, 16px) * 1.25)/1.03 var(--display); border-radius: .25em; letter-spacing: .04em; }
+.siGraphicArt[data-finish="ribbon"] { color: #692e41; background: #f3c4be; font: italic 700 calc(var(--graphic-text, 16px) * 1.7)/1 var(--romance); padding-inline: .55em; border-block: .09em solid #a96b6f; border-radius: 8% / 30%; }
+.siGraphicArt[data-finish="signature"] { color: #3c4655; text-shadow: 0 1px #f7ebe9; font: 700 calc(var(--graphic-text, 16px) * 1.9)/1 var(--script); border-bottom: .055em solid #87909d; transform: rotate(-4deg); }
+.siGraphicArt[data-finish="disc-label"] { color: #f5ecff; background: #3c3061; font: 700 calc(var(--graphic-text, 16px) * 1.06)/1.15 var(--pixel); border-inline: .26em solid #ae91d9; box-shadow: .1em .12em #211a33; }
+.siGraphicArt[data-finish="monogram"] { color: #324749; text-shadow: 0 1px #f3ede0; font: italic 700 calc(var(--graphic-text, 16px) * 2)/1 var(--romance); border: .065em double #758b88; min-width: 1.1em; border-radius: 50%; }
+.siGraphicArt[data-palette="cool"][data-group="5"] { filter: hue-rotate(35deg); }
+.siGraphicArt[data-palette="warm"][data-group="5"] { filter: hue-rotate(-20deg); }
+.siGraphicArt[data-palette="slate"][data-group="5"] { filter: saturate(.42); }
+.siGraphicArt[data-palette="mono"][data-group="5"] { filter: grayscale(1); }
+@media (prefers-reduced-motion: no-preference) {
+  .siGraphicArt[data-animation="spin"] { --graphic-motion: siRotate 8s linear infinite; }
+  .siGraphicArt[data-animation="glow"] { --graphic-motion: siGlow 4.4s ease-in-out infinite; }
+  .siGraphicArt[data-animation="bob"] { --graphic-motion: siBubbles 4.6s ease-in-out infinite; }
+  .siGraphicArt[data-animation="sway"] { --graphic-motion: siRibbon 5.4s ease-in-out infinite; }
+  .siGraphicArt[data-animation="pulse"] { --graphic-motion: siHeartbeat 3.6s ease-in-out infinite; }
+  .siGraphicArt[data-animation="flutter"] { --graphic-motion: siFlutter 3.6s ease-in-out infinite; }
+  .siGraphicArt[data-animation="drift"] { --graphic-motion: siPetals 4.8s ease-in-out infinite; }
+}
