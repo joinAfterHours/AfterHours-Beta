@@ -4150,7 +4150,13 @@ const siProfileViewport=()=>{
   if(!siViewportWasActive){siViewportWasActive=true;if(window.scrollY)window.scrollTo(0,0)}
   const set=(key,value)=>{if(b.style.getPropertyValue(key)!==value)b.style.setProperty(key,value)};
   const changed=b.style.getPropertyValue('--si-visible-profile-height')!==h+'px';if(keyboard){set("--si-visible-profile-height",h+"px");set("--si-shell-top","0px")}
-  else{b.style.removeProperty("--si-visible-profile-height");b.style.removeProperty("--si-shell-top")}
+  else{
+   b.style.removeProperty("--si-visible-profile-height");b.style.removeProperty("--si-shell-top");
+   if(b.classList.contains("siProfileKeyboard")){
+    const reset=()=>{if(!siViewportKeyboard){window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;siProfileViewport()}};
+    requestAnimationFrame(reset);[100,300,650].forEach(ms=>setTimeout(reset,ms));
+   }
+  }
   b.classList.toggle("siProfileKeyboard",keyboard);
   if(keyboard&&typing&&focus.closest("#app")&&!window.siScrollMoving?.()&&(changed||!['My Page','Friend Profile'].includes(b.dataset.page)))requestAnimationFrame(()=>{
    if(document.activeElement!==focus||!focus.isConnected||window.siScrollMoving?.())return;
