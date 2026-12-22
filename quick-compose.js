@@ -45,3 +45,29 @@
  const root=document.querySelector('.myprofile.siSharedPublished');
  if(root&&root.dataset.profileOwner)window.siQC(root,root.dataset.profileOwner)
 })();
+/* Prevent stale restoration and focus reveal from fighting native touch scrolling. */
+(()=>{
+ let movedAt=-Infinity;
+ window.siScrollEpoch=0;
+ const isProfile=()=>['My Page','Friend Profile'].includes(document.body.dataset.page);
+ const editable=el=>el?.matches?.('textarea,input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]):not([type=button]):not([type=submit]),[contenteditable=true]');
+ const scrollSurface=el=>el?.closest?.('.siProfileWorkspace,.siFeedStream');
+ const move=e=>{
+   if(!isProfile()||!scrollSurface(e.target))return;
+   movedAt=performance.now();window.siScrollEpoch++;
+   const focus=document.activeElement;
+   if(editable(focus)&&scrollSurface(focus)&&!document.body.classList.contains('siProfileKeyboard'))focus.blur();
+ };
+ document.addEventListener('touchmove',move,{passive:true,capture:true});
+ document.addEventListener('wheel',move,{passive:true,capture:true});
+ window.siScrollMoving=()=>isProfile()&&performance.now()-movedAt<900;
+ window.siRestoreScroll=(root,area)=>{
+   if(!root?.isConnected||!area||root.dataset.resumeScroll===undefined)return;
+   const y=Number(root.dataset.resumeScroll),epoch=root.scrollEpoch||0;
+   delete root.dataset.resumeScroll;
+   if(!Number.isFinite(y)||epoch!==window.siScrollEpoch)return;
+   requestAnimationFrame(()=>{
+     if(root.isConnected&&area.isConnected&&epoch===window.siScrollEpoch)area.scrollTop=Math.max(0,y);
+   });
+ };
+})();

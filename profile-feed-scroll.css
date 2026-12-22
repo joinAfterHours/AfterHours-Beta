@@ -120,3 +120,8 @@ body[data-page="Explore"] #app .ahExplorePausedCenter{min-height:200px!important
 :is(.siSharedPublished,.siStudioPreview) .siStudioMock.siHomepageLayout[data-profile-view="page"] .siQuickCompose :is(.siFeedControls,.ahSharedRows){display:none!important}
 :is(.siSharedPublished,.siStudioPreview) .siStudioMock.siHomepageLayout[data-profile-view="page"] .siQuickCompose .ahFeedComposer:not([hidden]){max-height:none!important;overflow:visible!important}
 :is(.siSharedPublished,.siStudioPreview) .siStudioMock.siHomepageLayout[data-profile-view="page"] .siQuickCompose .ahSharedStatus:not(:empty){padding:4px 9px;display:block;color:var(--shared-ink);overflow-wrap:anywhere}
+
+/* The browser owns the scroll position. Do not anchor to the composer or
+   auto-scroll when keyboard, media or asynchronous profile sections resize. */
+body:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublished :is(.siProfileWorkspace,.siFeedStream){overflow-anchor:none;scroll-behavior:auto!important}
+body:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublished .siProfileWorkspace>.siQuickCompose .siActivityTools{position:relative!important;top:auto!important;inset:auto!important;z-index:auto!important;background:transparent!important}
