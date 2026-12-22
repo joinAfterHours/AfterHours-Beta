@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>socialish. header preview</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111114;color:#f5f2ee;font:14px system-ui,sans-serif;display:flex;flex-direction:column;height:100dvh;overflow:hidden}.controls{flex:none;padding:9px 10px 8px;display:grid;gap:7px;border-bottom:1px solid #39363c;max-width:620px;width:100%;margin:0 auto}.top{display:flex;align-items:center;justify-content:space-between;gap:6px}.top strong{font-size:13px;font-weight:600}.top a{color:#dbd3ce;font-size:12px}.buttons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.buttons button{font:600 12px system-ui,sans-serif;color:#dfdbe3;background:#26252b;border:1px solid #49464e;padding:10px 2px;border-radius:8px;min-height:40px;white-space:nowrap;cursor:pointer}.buttons button[aria-pressed="true"]{background:#e9e3f4;color:#221d2a;border-color:#e9e3f4}.note{font-size:11px;color:#b9b5bf;line-height:1.3;margin:0}iframe{flex:1 1 0;min-height:0;width:100%;border:0;background:#09090b;display:block}button:focus-visible,a:focus-visible{outline:2px solid #b8a7f2;outline-offset:2px}
+</style></head>
+<body><div class="controls"><div class="top"><strong>socialish. header preview</strong><a href="./">exit preview</a></div><div class="buttons" aria-label="Header option"><button data-mode="1" aria-pressed="true">1 · full</button><button data-mode="2" aria-pressed="false">2 · integrated</button><button data-mode="4" aria-pressed="false">4 · compact</button><button data-mode="auto" aria-pressed="false">2 → 4</button></div><p class="note" id="note">Open home to try the designs. You're inside the real app; posts and messages are live.</p></div>
+<iframe id="appframe" title="Socialish live home feed" src="./index.html"></iframe>
+<script>
+(()=>{const frame=document.getElementById('appframe'), note=document.getElementById('note'), buttons=[...document.querySelectorAll('[data-mode]')];let mode='1',dispose=()=>{};
+const css=`
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600&family=Plus+Jakarta+Sans:wght@800;900&display=swap');
+html[data-si-header-preview="1"] body[data-page="Home"]>header #brand,html[data-si-header-preview="2"] body[data-page="Home"]>header #brand,html[data-si-header-preview="4"] body[data-page="Home"]>header #brand{display:none!important}
+html[data-si-header-preview] body[data-page="Home"]>header #siProfileHeaderTitle{display:none!important}
+html[data-si-header-preview] body[data-page="Home"]>header{min-height:58px!important;gap:2px!important;padding:4px 10px!important;justify-content:flex-start!important}
+html[data-si-header-preview] body[data-page="Home"]>header #menub{order:4!important}
+html[data-si-header-preview] body[data-page="Home"]>header>.row{order:3!important}
+#siHeaderComparison{display:none}
+html[data-si-header-preview] body[data-page="Home"]>header #siHeaderComparison{display:flex!important;order:-2!important;flex:1 1 0;min-width:0;height:48px;align-items:center;justify-content:flex-start;gap:2px;border:0!important;background:none!important;box-shadow:none!important;padding:0!important;margin:0 auto 0 0!important;color:var(--si-ui-ink,#fff)!important;text-align:left;overflow:visible;font-family:'Plus Jakarta Sans',Outfit,sans-serif;white-space:nowrap;}
+#siHeaderComparison .ph-variant{display:none;align-items:center;position:relative;max-width:100%;height:48px;flex-shrink:1;white-space:nowrap;}
+html[data-si-header-preview="1"] #siHeaderComparison .ph-one,html[data-si-header-preview="2"] #siHeaderComparison .ph-two,html[data-si-header-preview="4"] #siHeaderComparison .ph-four{display:flex}
+#siHeaderComparison .ph-symbol{width:39px!important;height:39px!important;flex:0 0 auto;display:block!important;filter:none!important;}
+#siHeaderComparison .ph-swoosh{fill:color-mix(in srgb,currentColor 20%,transparent)}
+#siHeaderComparison .ph-letter{fill:currentColor}
+#siHeaderComparison .ph-dot{fill:var(--si-ui-accent,var(--accent,#a6a0fa))}
+#siHeaderComparison .ph-word{font-size:clamp(20px,6.4vw,31px);font-weight:900;letter-spacing:-1.8px;line-height:1;display:block;padding-top:7px;position:relative}
+#siHeaderComparison .ph-one .ph-word{font-size:clamp(17px,5.4vw,25px);letter-spacing:-1.5px}
+#siHeaderComparison .ph-one{gap:3px}
+#siHeaderComparison .ph-two{gap:0}
+#siHeaderComparison .ph-two .ph-symbol{width:35px!important;height:39px!important;margin-right:-3px}
+#siHeaderComparison .ph-four .ph-symbol{height:43px!important;width:43px!important}
+#siHeaderComparison .ph-punctuation,#siHeaderComparison .ph-lol{color:var(--si-ui-accent-ink,var(--accent,#a6a0fa))!important}
+#siHeaderComparison .ph-lol{font:italic 600 13px/1 'Playfair Display',Georgia,serif;position:absolute;right:0;top:-5px;letter-spacing:0}
+#siHeaderComparison .ph-four .ph-lol{position:relative;top:-8px;font-size:21px;margin-left:1px}
+@media(max-width:375px){#siHeaderComparison .ph-one .ph-symbol{width:31px!important;height:31px!important}#siHeaderComparison .ph-two .ph-symbol{width:30px!important;height:35px!important}#siHeaderComparison .ph-one .ph-word{font-size:20px}#siHeaderComparison .ph-two .ph-word{font-size:23px}#siHeaderComparison .ph-lol{font-size:11px}html[data-si-header-preview] body[data-page="Home"]>header{padding-inline:7px!important}html[data-si-header-preview] body[data-page="Home"]>header :is(#menub,#ahMemberSearchButton,#bellb,#chatb){width:36px!important;min-width:36px!important;padding:5px!important}}
+@media(max-width:345px){#siHeaderComparison .ph-one .ph-word{font-size:17px}#siHeaderComparison .ph-two .ph-word{font-size:20px}#siHeaderComparison .ph-one .ph-symbol{width:27px!important;height:27px!important}html[data-si-header-preview] body[data-page="Home"]>header :is(#menub,#ahMemberSearchButton,#bellb,#chatb){width:32px!important;min-width:32px!important;}}
+`;
+function symbol(dot){return '<svg class="ph-symbol" viewBox="'+(dot?'0 0 120 120':'0 0 100 120')+'" aria-hidden="true"><g class="ph-swoosh"><ellipse cx="83" cy="27" rx="34" ry="15" transform="rotate(-33 83 27)"/><ellipse cx="78" cy="69" rx="35" ry="17" transform="rotate(-38 78 69)"/><ellipse cx="30" cy="84" rx="29" ry="14" transform="rotate(-37 30 84)"/></g><path class="ph-letter" d="M88 37C77 5 24 9 23 39C22 57 38 63 55 68C74 74 69 87 55 86C43 86 37 77 33 70L13 80C27 116 86 113 90 82C94 59 73 52 53 46C38 41 43 29 55 30C65 30 71 37 72 43Z"/>'+(dot?'<circle class="ph-dot" cx="103" cy="96" r="12"/>':'')+'</svg>'}
+const word=(name)=>'<span class="ph-word">'+name+'<span class="ph-punctuation">.</span><span class="ph-lol">lol</span></span>';
+function install(){dispose();let d;try{d=frame.contentDocument;if(!d||!d.documentElement)return}catch(e){note.textContent='The app could not be opened inside the preview.';return}let activeScroll=0;const scroll=e=>{const t=e.target; if(t===d||t===d.documentElement||t===d.body||t.id==='app'||t.closest?.('#app')){let n=t===d?(d.scrollingElement?.scrollTop||0):(t.scrollTop||0);activeScroll=n;apply()}};function apply(){const value=mode==='auto'?(activeScroll>45?'4':'2'):mode;if(d.documentElement.getAttribute('data-si-header-preview')!==value)d.documentElement.setAttribute('data-si-header-preview',value)}
+function sync(){if(!d.getElementById('siHeaderComparisonCSS')){const s=d.createElement('style');s.id='siHeaderComparisonCSS';s.textContent=css;(d.head||d.documentElement).append(s)}const h=d.querySelector('body>header');if(h&&!d.getElementById('siHeaderComparison')){const b=d.createElement('button');b.type='button';b.id='siHeaderComparison';b.setAttribute('aria-label','Socialish home');b.innerHTML='<span class="ph-variant ph-one">'+symbol(true)+word('socialish')+'</span><span class="ph-variant ph-two">'+symbol(false)+word('ocialish')+'</span><span class="ph-variant ph-four">'+symbol(true)+'<span class="ph-lol">lol</span></span>';b.addEventListener('click',()=>d.getElementById('brand')?.click());h.prepend(b)}apply()}
+const obs=new MutationObserver(sync);obs.observe(d.documentElement,{childList:true,subtree:true});d.addEventListener('scroll',scroll,true);frame._previewApply=apply;sync();dispose=()=>{obs.disconnect();d.removeEventListener('scroll',scroll,true)}}
+frame.addEventListener('load',install);buttons.forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));frame._previewApply?.();}));if(frame.contentDocument?.readyState==='complete')install()})();
+</script></body></html>
