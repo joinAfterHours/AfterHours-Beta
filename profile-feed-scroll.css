@@ -7,7 +7,8 @@
 /* The collapsed feed has one native scroll surface: the post list.
    The profile and feed controls participate in flex layout, never sticky painting. */
 body:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublished .siStudioMock.siHomepageLayout[data-profile-view="feed"] .siProfileWorkspace{overflow:hidden!important;gap:0!important;padding-bottom:0!important}
-body:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublished .siStudioMock.siHomepageLayout[data-profile-view="feed"] .siProfileWorkspace>.siActivityFeed{display:flex!important;flex:1 1 0!important;min-height:0!important;overflow:hidden!important}
+body:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublished .siStudioMock.siHomepageLayout[data-profile-view="feed"] .siProfileWorkspace>:is(.siHomeActivitySection,.siActivityFeed),
+body:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublished .siStudioMock.siHomepageLayout[data-profile-view="feed"] .siHomeActivitySection>.siActivityFeed{display:flex!important;flex-direction:column!important;flex:1 1 0%!important;min-height:0!important;height:100%!important;max-height:none!important;overflow:hidden!important}
 body:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublished .siStudioMock.siHomepageLayout[data-profile-view="feed"] .siActivityTools{position:relative!important;top:auto!important;flex:none!important;z-index:2!important}
 body:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublished .siStudioMock.siHomepageLayout[data-profile-view="feed"] .siProfileWorkspace .ahSharedRows{display:block!important;flex:1 1 0!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior-y:contain!important;touch-action:pan-y!important;-webkit-overflow-scrolling:touch;overflow-anchor:auto;scrollbar-width:none}
 body:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublished .siStudioMock.siHomepageLayout[data-profile-view="feed"] .siProfileWorkspace .ahSharedRows>article[data-wall-post]:not([hidden]){margin:0 0 9px!important}
@@ -19,3 +20,25 @@ body:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublis
 body.siProfileKeyboard #app .siSharedPublished .siStudioMock.siHomepageLayout[data-profile-view="feed"] .siActivityFeed:has(.ahFeedComposer:focus-within)>.siActivityTools{flex:1 1 0!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;touch-action:pan-y!important}
 body.siProfileKeyboard #app .siSharedPublished .siStudioMock.siHomepageLayout[data-profile-view="feed"] .siActivityFeed:has(.ahFeedComposer:focus-within)>.ahSharedRows{flex:0 0 0!important;overflow:hidden!important;padding:0!important;visibility:hidden!important}
 body:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublished .siStudioMock.siHomepageLayout[data-profile-view="feed"] .siActivityTools .ahFeedComposer:not([hidden]){max-height:none!important;overflow:visible!important}
+
+/* Site-level typography is neutral. Accent colors are reserved for interactive states. */
+body:not([data-page="Welcome"]){
+ --ah-lt-muted:var(--si-ui-muted,#aaa);
+ --ah-lt-soft:var(--si-ui-muted,#aaa);
+ --ah-lt-ink:var(--si-ui-ink,#f1efed);
+ --ah-lt-accentInk:var(--si-ui-accent-ink,#bcad99);
+}
+body:not([data-page="Welcome"]) #app>.siLiveProfileDock .siSharedTabs>button:not(.active),
+body:not([data-page="Welcome"]) #app>.siLiveProfileDock .siSharedTabs>button:not(.active) small{color:var(--si-ui-muted,#aaa)!important}
+body:not([data-page="Welcome"]) #app>.siLiveProfileDock .siSharedTabs>button.active,
+body:not([data-page="Welcome"]) #app>.siLiveProfileDock .siSharedTabs>button.active small{color:var(--si-ui-ink,#f1efed)!important}
+body[data-page="Local Tea"] #app .ahLocalComments button{color:var(--si-ui-accent-ink)!important}
+body[data-page="Local Tea"] #app .ahCommentAvatar{color:var(--si-ui-accent-ink)!important}
+body:not([data-page="Welcome"]) #app .initial:not(.siSharedPublished .initial){color:var(--si-ui-accent-ink)!important}
+/* The personalized profile keeps its own palette for its content, including muted text. */
+:is(.siSharedPublished,.siStudioPreview) .siStudioMock.siHomepageLayout{
+ --ah-lt-ink:var(--shared-ink);
+ --ah-lt-muted:color-mix(in srgb,var(--si-control-ink,var(--shared-ink)) 80%,var(--preset-panel));
+ --ah-lt-soft:var(--ah-lt-muted);
+ --ah-lt-accentInk:var(--si-control-accent,var(--preset-accent));
+}

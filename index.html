@@ -306,7 +306,7 @@ let nfRxOwner=null,nfRxData=new Map(),nfRxOpen='',nfRxFull=false,nfRxBusy=false,
 async function nfReactionLoad(rows,uid){if(!uid||uid!==ahUser?.id)return;await nfSavedLoad(uid);if(uid!==ahUser?.id)return;if(nfRxOwner!==uid){nfRxOwner=uid;nfRxData=new Map();nfRxOpen='';nfRxError=''}const ids=[...new Set(rows.map(q=>q.id))];for(let i=0;i<ids.length;i+=8){await Promise.all(ids.slice(i,i+8).map(async id=>{try{const {data,error}=await ahClient.rpc('nf_reaction_summary',{target_question:id});if(uid===ahUser?.id&&nfRxOwner===uid)nfRxData.set(id,error?null:data||[])}catch{if(uid===ahUser?.id&&nfRxOwner===uid)nfRxData.set(id,null)}}));if(uid!==ahUser?.id)return}}
 function siActionTheme(mode){
  const light=mode==='light',pref=siSitePreferences(),v=siAccentVisual(pref,light),root=document.documentElement;
- for(const [k,x] of Object.entries({'--si-ui-bg':v.background,'--si-ui-ink':v.ink,'--si-ui-muted':light?'#62616b':'#b9b7c2','--si-ui-line':light?'#d7d5df':'#393940','--si-ui-field':light?'#f0eff4':'#222229','--si-ui-accent':v.a,'--si-ui-accent-ink':v.accentInk,'--si-ui-on-accent':v.onAccent,'--si-ui-accent-fill':v.fill,'--si-ui-gradient':v.gradient,'--si-ui-font':pref.font}))root.style.setProperty(k,x);
+ for(const [k,x] of Object.entries({'--si-ui-bg':v.background,'--si-ui-ink':v.ink,'--si-ui-muted':light?'#626262':'#adadad','--si-ui-line':light?'#d7d5df':'#393940','--si-ui-field':light?'#f0eff4':'#222229','--si-ui-accent':v.a,'--si-ui-accent-ink':v.accentInk,'--si-ui-on-accent':v.onAccent,'--si-ui-accent-fill':v.fill,'--si-ui-gradient':v.gradient,'--si-ui-font':pref.font}))root.style.setProperty(k,x);
 }
 function siCopyIcon(){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>'}
 function siActionSheet(id,title){
@@ -499,7 +499,7 @@ function siAccentVisual(pref,light){
  const samples=Array.from({length:17},(_,i)=>'#'+start.map((v,j)=>Math.round(v+(end[j]-v)*i/16).toString(16).padStart(2,'0')).join(''));
  const minimum=t=>Math.min(...samples.map(x=>ratio(x,t))),darkMin=minimum(dark),whiteMin=minimum(white),canGradient=Math.max(darkMin,whiteMin)>=4.5;
  const onAccent=canGradient?(darkMin>=whiteMin?dark:white):(ratio(a,dark)>=ratio(a,white)?dark:white);
- const background=light?'#faf9fb':'#17171b',ink=light?'#212128':'#f5f3f7';
+ const background=light?'#faf9fb':'#17171b',ink=light?'#242424':'#f1efed';
  return {a,b,gradient,fill:pref.accentMode==='gradient'&&canGradient?gradient:a,onAccent,accentInk:ratio(a,background)>=4.5?a:ink,background,ink}
 }
 function siSiteOptions(p={}){
@@ -4847,4 +4847,4 @@ html body dialog.siCommentSheet textarea{display:block!important;min-height:78px
 html body dialog.siCommentSheet .siActionFooter{flex:none!important;padding:8px 14px 10px!important}
 </style>
 
-<link rel="stylesheet" href="./profile-feed-scroll.css?v=1">
+<link rel="stylesheet" href="./profile-feed-scroll.css?v=2">
