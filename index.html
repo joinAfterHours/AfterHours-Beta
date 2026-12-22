@@ -4149,7 +4149,7 @@ const siProfileViewport=()=>{
   if(!active){siViewportKeyboard=false;b.style.removeProperty("--si-visible-profile-height");b.style.removeProperty("--si-shell-top");b.classList.remove("siProfileKeyboard");siViewportWasActive=false;return}
   if(!siViewportWasActive){siViewportWasActive=true;if(window.scrollY)window.scrollTo(0,0)}
   const set=(key,value)=>{if(b.style.getPropertyValue(key)!==value)b.style.setProperty(key,value)};
-  const changed=b.style.getPropertyValue('--si-visible-profile-height')!==h+'px';if(keyboard){set("--si-visible-profile-height",h+"px");set("--si-shell-top","0px")}
+  const changed=b.style.getPropertyValue('--si-visible-profile-height')!==h+'px'||b.style.getPropertyValue("--si-shell-top")!==Math.round(v?.offsetTop||0)+"px";if(keyboard){set("--si-visible-profile-height",h+"px");set("--si-shell-top",Math.round(v?.offsetTop||0)+"px")}
   else{
    b.style.removeProperty("--si-visible-profile-height");b.style.removeProperty("--si-shell-top");
    if(b.classList.contains("siProfileKeyboard")){
@@ -4822,7 +4822,7 @@ body:is([data-page="My Page"],[data-page="Friend Profile"]) #app>.myprofile.siHo
 /* Prevent Safari from panning the document shell when a field opens the keyboard. */
 html:has(body:is([data-page="Local Tea"],[data-page="Post"],[data-page="Ask Me"],[data-page="Explore"],[data-page="Anonymous Activity"],[data-page="My Page"],[data-page="Friend Profile"])){height:100%;overflow:hidden!important;overscroll-behavior:none!important}
 body:is([data-page="Local Tea"],[data-page="Post"],[data-page="Ask Me"],[data-page="Explore"],[data-page="Anonymous Activity"],[data-page="My Page"],[data-page="Friend Profile"]){
- position:fixed!important;inset:var(--si-shell-top,0px) 0 auto!important;width:100%!important;margin:0!important;
+ position:absolute!important;inset:var(--si-shell-top,0px) 0 auto!important;width:100%!important;margin:0!important;
  height:var(--si-visible-profile-height,100dvh)!important;max-height:var(--si-visible-profile-height,100dvh)!important
 }
 body[data-page="Local Tea"] #app#app .ahTeaSticky+.ahTeaGuidelines{border-top:0!important}
