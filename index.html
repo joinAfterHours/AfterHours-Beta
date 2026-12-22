@@ -1877,7 +1877,7 @@ async function ahSharedReactionLoad(el,uid,seq){
 function ahSharedReactionRender(n){
  const rows=n.ahReactions||[],mine=rows.find(x=>x.member_id===ahUser?.id),counts=new Map();
  rows.forEach(x=>counts.set(x.reaction,(counts.get(x.reaction)||0)+1));
- n.innerHTML='<details><summary aria-label="See who reacted">'+esc([...counts].map(([k,v])=>k.split(' ')[0]+' '+v).join(' · ')||'0 reactions')+'</summary><div class="ahRxNames">'+(rows.map(x=>'<div>'+esc(x.reaction)+' · '+esc(ahSharedName(x.member_id))+'</div>').join('')||'No reactions yet.')+'</div></details><button type="button" class="siWallReactTrigger" aria-pressed="'+Boolean(mine)+'" aria-label="Choose reaction" onclick="siWallReactionOpen(this)">'+ahActionIcon('heart')+'</button><small role="status"></small>';
+ n.innerHTML='<details><summary aria-label="See who reacted">'+esc([...counts].map(([k,v])=>k.split(' ')[0]+' '+v).join(' · ')||'0 reactions')+'</summary><div class="ahRxNames">'+(rows.map(x=>'<div>'+esc(x.reaction)+' · '+esc(ahSharedName(x.member_id))+'</div>').join('')||'No reactions yet.')+'</div></details><button type="button" class="siWallReactTrigger" aria-pressed="'+Boolean(mine)+'" aria-label="Choose reaction" onclick="siWallReactionOpen(this)">'+ahActionIcon('heart')+'</button><small role="status"></small>';siWallAlignActions(n.closest('article'));
 }
 function siWallReactionOpen(trigger){
  const n=trigger.closest('.ahSharedReactions'),el=n?.closest('.ahSharedWall');if(!n||!el||n.ahBusy||!ahUser||document.getElementById('siWallReactionSheet'))return;
@@ -1912,7 +1912,7 @@ function ahSharedCommentRender(n){
  function item(x,depth){if(seen.has(x.id))return '';seen.add(x.id);return '<div class="ahComment" data-comment="'+esc(x.id)+'" style="margin-left:'+Math.min(depth,3)*9+'px"><b>'+esc(ahSharedName(x.author_id))+'</b> <small>'+esc(nfHomeTime(x.created_at))+'</small>'+(x.parent_id&&!ids.has(x.parent_id)?'<small> · reply to unavailable comment</small>':'')+'<p>'+esc(x.body)+'</p><button data-id="'+esc(x.id)+'" onclick="ahSharedReply(this)">reply.</button>'+((x.author_id===uid||n.dataset.owner===uid)?'<button data-id="'+esc(x.id)+'" onclick="ahSharedCommentDelete(this)">remove.</button>':'')+'</div>'+((children.get(x.id)||[]).map(y=>item(y,depth+1)).join(''))}
  const markup=(children.get('')||[]).map(x=>item(x,0)).join('');
  n.innerHTML='<details '+(open?'open':'')+'><summary>'+ahActionIcon('chat')+'<span>'+rows.length+'</span></summary><div>'+markup+'</div><div class="ahCommentReply"></div><div class="siWallCommentCompose"><textarea rows="1" maxlength="2000" aria-label="Write a comment" placeholder="add your thoughts…"></textarea><button type="button" aria-label="Post comment" onclick="ahSharedCommentSend(this)">'+ahActionIcon('send')+'</button></div><small role="status"></small></details>';
- n.querySelector('textarea').value=draft;n.ahParent=ids.has(parent)?parent:'';ahSharedReplyLabel(n);
+ n.querySelector('textarea').value=draft;n.ahParent=ids.has(parent)?parent:'';ahSharedReplyLabel(n);siWallAlignActions(n.closest('article'));
 }
 function ahSharedReplyLabel(n){const x=(n.ahComments||[]).find(x=>x.id===n.ahParent);n.querySelector('.ahCommentReply').innerHTML=x?'Replying to '+esc(ahSharedName(x.author_id))+' <button onclick="ahSharedReplyCancel(this)">cancel.</button>':''}
 function ahSharedReply(b){const n=b.closest('.ahSharedComments');n.ahParent=b.dataset.id;ahSharedReplyLabel(n);n.querySelector('textarea').focus()}
@@ -4877,4 +4877,23 @@ html body dialog.siCommentSheet .siActionFooter{flex:none!important;padding:8px 
 #app .siWallCommentCompose{max-width:360px;margin:6px auto!important}
 #app .ahWallPostMenu>summary{background:transparent!important;border:0!important;box-shadow:none!important;list-style:none!important}
 #app .ahWallPostMenu>button{background:transparent!important;color:inherit!important;box-shadow:none!important;border:0!important;font-size:13px!important}
+</style><script>
+function siWallAlignActions(article){
+ if(!article)return;const reactions=article.querySelector('.ahSharedReactions'),comments=article.querySelector('.ahSharedComments'),heart=reactions?.querySelector('.siWallReactTrigger'),details=comments?.querySelector('details'),summary=details?.querySelector('summary');if(!heart||!summary)return;
+ let row=article.querySelector('.siWallActionRow');if(!row){row=document.createElement('div');row.className='siWallActionRow';article.insertBefore(row,reactions)}
+ const react=document.createElement('button');react.type='button';react.setAttribute('aria-label','Choose reaction');react.setAttribute('aria-pressed',heart.getAttribute('aria-pressed'));react.innerHTML=ahActionIcon('heart')+'<span>'+String((reactions.ahReactions||[]).length)+'</span>';react.onclick=()=>heart.click();
+ const comment=document.createElement('button');comment.type='button';comment.setAttribute('aria-label','Show comments');comment.innerHTML=ahActionIcon('chat')+'<span>'+String((comments.ahComments||[]).length)+'</span>';comment.onclick=()=>{details.open=!details.open;comment.setAttribute('aria-expanded',String(details.open))};comment.setAttribute('aria-expanded',String(details.open));
+ const who=document.createElement('button');who.type='button';who.setAttribute('aria-label','See who reacted');who.innerHTML=ahActionIcon('people')+'<span>reactions</span>';who.onclick=()=>{const d=reactions.querySelector('details');if(d)d.open=!d.open};
+ row.replaceChildren(react,comment,who);article.classList.add('siWallAligned');
+}
+</script><style id="si-wall-dedicated-row">
+#app .siWallActionRow{display:flex!important;justify-content:center;align-items:center;gap:24px;margin:8px auto!important}
+#app .siWallActionRow button{display:flex!important;flex-direction:column;align-items:center;gap:3px;min-width:44px!important;padding:4px!important;background:transparent!important;border:0!important;box-shadow:none!important;color:var(--si-ui-muted,#888)!important;font:11px var(--si-ui-font,Outfit),sans-serif!important}
+#app .siWallActionRow button svg{width:22px;height:22px}
+#app .siWallActionRow button[aria-pressed=true]{color:var(--si-ui-accent-ink,var(--si-ui-accent))!important}
+#app .siWallActionRow button[aria-pressed=true] svg{fill:currentColor}
+#app .siWallAligned .siWallReactTrigger,#app .siWallAligned .ahSharedReactions>details>summary,#app .siWallAligned .ahSharedComments>details>summary{display:none!important}
+#app .siWallAligned .ahSharedReactions:has(>details:not([open])){margin:0!important}
+#app .ahSharedComments .ahComment button,#app .ahSharedComments .ahCommentReply button{background:transparent!important;border:0!important;box-shadow:none!important;color:inherit!important;font-size:12px!important;padding:3px 7px!important;min-height:0!important}
+#app .siWallCommentCompose textarea{height:32px!important;min-height:32px!important;padding:5px 8px!important}
 </style>
