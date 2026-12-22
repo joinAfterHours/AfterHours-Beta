@@ -1,9 +1,9 @@
 import {createStudioMedia} from './profile-studio-media.js';
 import {FONT_CATALOG,TYPOGRAPHY_DEFAULTS} from './profile-studio-fonts.js';
 import {
-  GRAPHICS_CATALOG, GRAPHIC_LIMIT, GRAPHIC_PLACEMENTS, getGraphicStyle, normalizeGraphic,
+  GRAPHICS_CATALOG, GRAPHIC_AESTHETICS, GRAPHIC_LIMIT, GRAPHIC_PLACEMENTS, getGraphicStyle, normalizeGraphic,
   profileGraphics, graphicArt, graphicSectionId, placeProfileGraphics, visibleGraphicSections
-} from './profile-studio-graphics.js?v=graphics-108';
+} from './profile-studio-graphics.js?v=graphics-305';
 import {DEFAULT_SECTIONS,normalizeSections,moveSection,CONTENT_TYPES} from './profile-studio-sections.js?v=homepage-3';
 import {PRESETS,MUSIC_PLAYERS} from './profile-studio-presets.js';
 import {createStudioState} from './profile-studio-state.js';
@@ -108,7 +108,7 @@ export async function openProfileStudio({client,userId,initial={},profile={},slo
  const fields=node('div');fields.className='siStudioFields';
  const actions=node('div');actions.className='siStudioActions';
  const status=node('p');status.className='siStudioStatus';status.setAttribute('role','status');
- let activeUploads=0;let fontTarget='nameFont',fontSearch='';let category=categories.includes(startCategory)?startCategory:'layouts',busy=false,graphicCollection='collection-1',graphicQuery='';
+ let activeUploads=0;let fontTarget='nameFont',fontSearch='';let category=categories.includes(startCategory)?startCategory:'layouts',busy=false,graphicCollection='collection-1',graphicQuery='',graphicAesthetic='';
  let paintFrame=0;const schedulePaint=()=>{if(!paintFrame)paintFrame=requestAnimationFrame(()=>{paintFrame=0;if(d.isConnected)paint()})};const state=createStudioState(stateInitial,storage,()=>{schedulePaint();status.textContent='draft updated.';syncHistory()},e=>{status.textContent='draft could not sync: '+e.message});
  const get=()=>({...defaults,...state.settings.studioStyle});
  const set=(key,value)=>state.replace({...state.settings,studioStyle:{...get(),[key]:value}},key);
@@ -181,15 +181,33 @@ export async function openProfileStudio({client,userId,initial={},profile={},slo
      group.append(option);
    }
 
+   const aesthetic = node('select');
+   aesthetic.setAttribute('aria-label', 'aesthetic');
+   for (const name of ['', ...GRAPHIC_AESTHETICS]) {
+     const option = node('option', name || 'all aesthetics');
+     option.value = name;
+     aesthetic.append(option);
+   }
+   aesthetic.value = graphicAesthetic;
    group.value = graphicCollection;
    search.value = graphicQuery;
    function list() {
      graphicCollection = group.value;
      graphicQuery = search.value;
+     graphicAesthetic = aesthetic.value;
      results.replaceChildren();
      const query = graphicQuery.trim().toLowerCase();
      const collection = GRAPHICS_CATALOG.find(collection => collection.id === graphicCollection);
-     for (const item of collection.styles.filter(style => style.name.includes(query))) {
+     const matches = collection.styles.filter(style =>
+       (!graphicAesthetic || style.aesthetic === graphicAesthetic) &&
+       [style.name, style.text].some(value => value?.toLowerCase().includes(query))
+     );
+     if (!matches.length) {
+       const empty = node('small', 'no graphics match these filters.');
+       empty.setAttribute('role', 'status');
+       results.append(empty);
+     }
+     for (const item of matches) {
        const tile = button('', () => {
          const items = profileGraphics(get().graphics);
          if (items.length >= GRAPHIC_LIMIT) return;
@@ -202,7 +220,11 @@ export async function openProfileStudio({client,userId,initial={},profile={},slo
    }
    search.oninput = list;
    group.onchange = list;
-   fields.append(node('p', 'tap a graphic to add it. choose a collection to explore.'), search, group, results);
+   aesthetic.onchange = list;
+   const filters = node('div');
+   filters.className = 'siGraphicFilters';
+   filters.append(search, group, aesthetic);
+   fields.append(filters, results);
    list();
 
    const items = profileGraphics(s.graphics);
@@ -225,6 +247,9 @@ export async function openProfileStudio({client,userId,initial={},profile={},slo
        ['alignment', ['left', 'center', 'right']],
        ['sectionId', sectionOptions, 'section', sectionId]
      ];
+     if (style.alternate) {
+       selectFields.push(['variant', [['original', 'original'], ['alternate', 'soft tones']], 'color', item.variant || 'original']);
+     }
      for (const [key, options, title = key, value = item[key]] of selectFields) {
        const label = node('label', title);
        const select = node('select');

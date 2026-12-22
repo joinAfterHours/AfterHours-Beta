@@ -1,4 +1,7 @@
+import {GRAPHICS_DETAILS, GRAPHIC_AESTHETICS} from './profile-studio-graphics-catalog.js?v=graphics-305';
 import {normalizeSections} from './profile-studio-sections.js';
+
+export {GRAPHIC_AESTHETICS};
 
 // Collection and style order defines the IDs stored in profile customization.
 const collections = [
@@ -129,20 +132,25 @@ const collections = [
 ];
 
 const imageSizes = {1: [240, 184], 3: [576, 88], 4: [160, 144], 6: [240, 184], 7: [200, 160]};
+const STYLE_COUNTS = [25, 40, 35, 50, 60, 30, 40, 25];
 export const GRAPHICS_CATALOG = collections.map(([name, styles], collectionIndex) => {
   const group = collectionIndex + 1;
   return {
     id: 'collection-' + group,
     name,
-    styles: styles.map((entry, index) => {
-      const [name, text, finish] = typeof entry === 'string' ? [entry] : entry;
+    styles: Array.from({length: STYLE_COUNTS[collectionIndex]}, (_, index) => {
+      const entry = styles[index];
+      const [name, text, finish] = typeof entry === 'string' ? [entry] : entry || [];
+      const id = 'g' + group + '-' + (index + 1);
+      const details = GRAPHICS_DETAILS[id];
       return {
-        id: 'g' + group + '-' + (index + 1),
+        id,
         group,
         name,
         text,
         finish,
-        imageSize: imageSizes[group],
+        ...details,
+        imageSize: details.asset ? (group === 3 ? [320, 54] : [80, 68]) : imageSizes[group],
         animated: group === 6,
         editable: group === 5 || group === 8 || (group === 2 && index === 11)
       };
@@ -167,6 +175,7 @@ export function normalizeGraphic(item) {
     alignment: ['left', 'center', 'right'].includes(item.alignment) ? item.alignment : 'center',
     opacity: Math.max(0, Math.min(100, Number.isFinite(opacity) ? opacity : 100)),
     animated: item.animated === true,
+    ...(style.alternate && item.variant === 'alternate' ? {variant: 'alternate'} : {}),
     text: typeof item.text === 'string' ? item.text.slice(0, 120) : ''
   };
 }
@@ -199,6 +208,8 @@ export function graphicArt(graphic, {gallery = false} = {}) {
   art.className = 'siGraphicArt';
   art.dataset.art = style.id;
   art.dataset.group = style.group;
+  if (style.motion) art.dataset.animation = style.motion;
+  if (style.palette) art.dataset.palette = style.palette;
   if (gallery) art.setAttribute('aria-hidden', 'true');
   if (style.animated || style.group === 2) {
     art.dataset.motion = gallery ? 'preview' : style.group === 2 || graphic.animated ? 'on' : 'off';
@@ -211,7 +222,8 @@ export function graphicArt(graphic, {gallery = false} = {}) {
     img.alt = gallery ? '' : style.name;
     img.loading = 'lazy';
     img.decoding = 'async';
-    img.src = new URL('./assets/profile-graphics/' + style.id + '.webp', import.meta.url).href;
+    const asset = (graphic.variant === 'alternate' && style.alternate) || style.asset || style.id + '.webp';
+    img.src = new URL('./assets/profile-graphics/' + asset, import.meta.url).href;
     art.append(img);
   } else {
     art.dataset.finish = style.finish;
