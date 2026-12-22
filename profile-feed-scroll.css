@@ -125,3 +125,11 @@ body[data-page="Explore"] #app .ahExplorePausedCenter{min-height:200px!important
    auto-scroll when keyboard, media or asynchronous profile sections resize. */
 body:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublished :is(.siProfileWorkspace,.siFeedStream){overflow-anchor:none;scroll-behavior:auto!important}
 body:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublished .siProfileWorkspace>.siQuickCompose .siActivityTools{position:relative!important;top:auto!important;inset:auto!important;z-index:auto!important;background:transparent!important}
+
+/* Maintain the visible app surface through the native keyboard's animation.
+   Only during typing, keep the app header compact and reclaim the tab space. */
+body.siProfileKeyboard:is([data-page="My Page"],[data-page="Friend Profile"]) #app>.siLiveProfileDock{flex-basis:34px!important;height:34px!important;min-height:34px!important;max-height:34px!important}
+body.siProfileKeyboard:is([data-page="My Page"],[data-page="Friend Profile"]) #app>.siLiveProfileDock .siSharedTabs>button{padding-block:3px!important}
+body.siProfileKeyboard:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublished .ahFeedComposer textarea{font-size:16px!important}
+#app .siSuggestedMore[hidden]{display:none!important}
+#app .siProfileCircle>.siSuggested{--si-ui-bg:var(--preset-panel);--si-ui-field:color-mix(in srgb,var(--preset-panel) 91%,var(--shared-ink));--si-ui-ink:var(--shared-ink);--si-ui-muted:var(--si-control-ink,var(--shared-ink));--si-ui-line:color-mix(in srgb,var(--preset-panel) 70%,var(--shared-ink));--si-ui-accent-ink:var(--si-control-ink,var(--shared-ink));--si-ui-accent:var(--si-control-accent,var(--preset-accent));--si-ui-accent-fill:var(--shared-ink);--si-ui-on-accent:var(--preset-panel);margin:8px 0 12px}

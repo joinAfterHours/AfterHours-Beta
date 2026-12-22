@@ -1,11 +1,11 @@
 /* Member suggestions use server-authorized discovery and never create fake profiles. */
 (()=>{
-  let owner='',rows=[],loadedAt=0,pending=null,failed=false,dismissed=new Set(),sending=new Set(),sent=new Set();
+  let owner='',rows=[],loadedAt=0,pending=null,failed=false,expandedCircle=false,dismissed=new Set(),sending=new Set(),sent=new Set();
   const valid=id=>typeof id==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
   const current=()=>typeof ahUser!=='undefined'?ahUser?.id:null;
   const key=uid=>'siSuggestedDismissed:'+uid;
   function reset(uid){
-    owner=uid;rows=[];loadedAt=0;pending=null;failed=false;sending=new Set();sent=new Set();
+    owner=uid;rows=[];loadedAt=0;pending=null;failed=false;expandedCircle=false;sending=new Set();sent=new Set();
     try{dismissed=new Set(JSON.parse(localStorage.getItem(key(uid))||'[]').filter(valid))}catch{dismissed=new Set()}
   }
   function make(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt)n.textContent=txt;return n}
@@ -16,13 +16,13 @@
     return ids;
   }
   function paint(){
-    const root=document.querySelector('#app>.siSuggested,#app .ahExplorePaused>.siSuggested');
+    const root=document.querySelector('#app .siSuggested');
     if(!root||owner!==current())return;
     const home=document.body.dataset.page==='Home',list=root.querySelector('.siSuggestedList'),status=root.querySelector('.siSuggestedStatus');
-    const skip=excluded(),visible=rows.filter(x=>!skip.has(x.id)).slice(0,home?3:12);
+    const skip=excluded(),eligible=rows.filter(x=>!skip.has(x.id)),visible=eligible.slice(0,home||!expandedCircle?3:12);
     root.hidden=home&&!visible.length;list.replaceChildren();
     status.textContent=visible.length?'':pending?'Finding members…':failed?'Suggestions unavailable right now.':'No suggestions right now.';
-    status.hidden=!!visible.length;
+    status.hidden=!!visible.length;const more=root.querySelector('.siSuggestedMore');if(more&&!home){more.hidden=eligible.length<=3;more.textContent=expandedCircle?'see fewer.':'see all.';more.setAttribute('aria-expanded',String(expandedCircle))}
     for(const m of visible){
       const card=make('div','siSuggestedCard'),avatar=make('span','siSuggestedAvatar',Array.from(m.display_name||m.username||'?')[0].toUpperCase());
       avatar.setAttribute('aria-hidden','true');
@@ -54,13 +54,13 @@
   }
   window.siSuggestedMount=()=>{
     const uid=current(),view=document.body.dataset.page,app=document.getElementById('app');
-    if(!uid||!app||!['Home','Explore'].includes(view))return;
+    const circle=view==='My Circle'||(view==='My Page'&&typeof mySection!=='undefined'&&mySection==='friends'&&!ahGuestPreview);if(!uid||!app||!(view==='Home'||circle))return;
     if(owner!==uid)reset(uid);
     if(app.querySelector('.siSuggested')){paint();void fetchRows(uid);return}
-    const anchor=view==='Home'?app.querySelector('.ahLoungeSticky'):app.querySelector('.ahExplorePaused>.ahPageTitle');
+    const anchor=view==='Home'?app.querySelector('.ahLoungeSticky'):app.querySelector('.siProfileCircle .siCircleSearch,.circlebody .ahCircleStats');
     if(!anchor)return;
     const section=make('section','siSuggested'),head=make('div','siSuggestedHead'),title=make('h2','',"suggested");
-    title.append(make('span','sectiondot','.'));head.append(title,button('',view==='Home'?'see all.':'find members.',()=>view==='Home'?go('Explore'):openMemberSearch()));
+    title.append(make('span','sectiondot','.'));head.append(title,button('siSuggestedMore','see all.',()=>{if(view==='Home'){expandedCircle=true;go('My Circle')}else{expandedCircle=!expandedCircle;paint()}}));
     section.setAttribute('aria-label','Suggested members');section.append(head,make('div','siSuggestedList'),make('p','siSuggestedStatus','Finding members…'));
     anchor.after(section);paint();void fetchRows(uid);
   };

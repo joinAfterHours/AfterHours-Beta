@@ -4144,9 +4144,9 @@ const siProfileViewport=()=>{
   if(w!==siViewportWidth){siViewportWidth=w;siViewportBaseline=Math.max(h,window.innerHeight);siViewportKeyboard=false}
   if(!typing&&!siViewportKeyboard)siViewportBaseline=Math.max(h,window.innerHeight);
   else siViewportBaseline=Math.max(siViewportBaseline,h,window.innerHeight);
-  const keyboard=typing&&Math.max(siViewportBaseline,window.innerHeight)-h>120;
+  const keyboard=(typing||siViewportKeyboard)&&Math.max(siViewportBaseline,window.innerHeight)-h>(siViewportKeyboard?100:120);
   siViewportKeyboard=keyboard;
-  if(!active){b.style.removeProperty("--si-visible-profile-height");b.style.removeProperty("--si-shell-top");b.classList.remove("siProfileKeyboard");siViewportWasActive=false;return}
+  if(!active){siViewportKeyboard=false;b.style.removeProperty("--si-visible-profile-height");b.style.removeProperty("--si-shell-top");b.classList.remove("siProfileKeyboard");siViewportWasActive=false;return}
   if(!siViewportWasActive){siViewportWasActive=true;if(window.scrollY)window.scrollTo(0,0)}
   const set=(key,value)=>{if(b.style.getPropertyValue(key)!==value)b.style.setProperty(key,value)};
   const changed=b.style.getPropertyValue('--si-visible-profile-height')!==h+'px';if(keyboard){set("--si-visible-profile-height",h+"px");if(changed||!['My Page','Friend Profile'].includes(b.dataset.page))set("--si-shell-top",Math.round(v?.offsetTop||0)+"px")}
@@ -4846,8 +4846,8 @@ html body dialog.siCommentSheet textarea{display:block!important;min-height:78px
 html body dialog.siCommentSheet .siActionFooter{flex:none!important;padding:8px 14px 10px!important}
 </style>
 
-<link rel="stylesheet" href="./profile-feed-scroll.css?v=8">
+<link rel="stylesheet" href="./profile-feed-scroll.css?v=9">
 
-<script src="./suggested.js?v=1"></script>
+<script src="./suggested.js?v=2"></script>
 
 <script src="./quick-compose.js?v=2"></script>
