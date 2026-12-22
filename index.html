@@ -586,7 +586,7 @@ const tabs=slots.tabs;
 const panel=/^#[0-9a-f]{6}$/i.test(style.panel)?style.panel:'#f1ede5',ink=/^#[0-9a-f]{6}$/i.test(style.ink)?style.ink:'#181512',accent=/^#[0-9a-f]{6}$/i.test(style.accent)?style.accent:'#bcad99';
 const important=(el,props)=>{if(el)for(const [k,v] of Object.entries(props))el.style.setProperty(k,v,'important')};
 const sectionGrid=mock.querySelector('.siStudioSectionGrid');
-const wall=slots.wall;if(wall){siConfigureFeed(wall,p);if(view==='feed'){const stream=document.createElement('div');stream.className='siFeedStream';stream.append(wall.querySelector('.ahSharedRows'));wall.append(stream)}}
+const wall=slots.wall;if(wall){siConfigureFeed(wall,p);if(view==='feed'){const stream=document.createElement('div');stream.className='siFeedStream';for(const sel of ['.siActivityTools','.siWallComposer','.ahSharedStatus','.ahSharedRows']){const node=wall.querySelector(sel);if(node)stream.append(node)}wall.append(stream)}}
 if(view==='other'&&(visitor||ahGuestPreview)&&slots.content){const target=slots.content.querySelector('.siVisitorCircle');if(target&&slots.favorites){const has=visitor?slots.favorites.ahFavoriteIds?.length:slots.favorites.querySelector('.ahTopFriendLink');if(has){target.querySelector('.siCircleEmpty')?.remove();slots.favorites.open=true;target.append(slots.favorites)}}}
 
 const liveDock=mock.querySelector('.siProfileDock');
@@ -4847,6 +4847,6 @@ html body dialog.siCommentSheet textarea{display:block!important;min-height:78px
 html body dialog.siCommentSheet .siActionFooter{flex:none!important;padding:8px 14px 10px!important}
 </style>
 
-<link rel="stylesheet" href="./profile-feed-scroll.css?v=5">
+<link rel="stylesheet" href="./profile-feed-scroll.css?v=6">
 
 <script src="./suggested.js?v=1"></script>
