@@ -1877,7 +1877,7 @@ async function ahSharedReactionLoad(el,uid,seq){
 function ahSharedReactionRender(n){
  const rows=n.ahReactions||[],mine=rows.find(x=>x.member_id===ahUser?.id),counts=new Map();
  rows.forEach(x=>counts.set(x.reaction,(counts.get(x.reaction)||0)+1));
- n.innerHTML='<details><summary>'+esc([...counts].map(([k,v])=>k.split(' ')[0]+' '+v).join(' · ')||'0 reactions')+' · who reacted.</summary><div class="ahRxNames">'+(rows.map(x=>'<div>'+esc(x.reaction)+' · '+esc(ahSharedName(x.member_id))+'</div>').join('')||'No reactions yet.')+'</div></details><button type="button" class="siWallReactTrigger" aria-label="Choose reaction" onclick="siWallReactionOpen(this)">'+ahActionIcon('heart')+'</button><small role="status"></small>';
+ n.innerHTML='<details><summary>'+esc([...counts].map(([k,v])=>k.split(' ')[0]+' '+v).join(' · ')||'0 reactions')+' · who reacted.</summary><div class="ahRxNames">'+(rows.map(x=>'<div>'+esc(x.reaction)+' · '+esc(ahSharedName(x.member_id))+'</div>').join('')||'No reactions yet.')+'</div></details><button type="button" class="siWallReactTrigger" aria-pressed="'+Boolean(mine)+'" aria-label="Choose reaction" onclick="siWallReactionOpen(this)">'+ahActionIcon('heart')+'</button><small role="status"></small>';
 }
 function siWallReactionOpen(trigger){
  const n=trigger.closest('.ahSharedReactions'),el=n?.closest('.ahSharedWall');if(!n||!el||n.ahBusy||!ahUser||document.getElementById('siWallReactionSheet'))return;
@@ -4867,4 +4867,4 @@ html body dialog.siCommentSheet .siActionFooter{flex:none!important;padding:8px 
 #app .siWallCommentCompose{display:flex;align-items:center;gap:6px;padding:0 5px;background:transparent!important;border:1px solid currentColor!important;border-color:color-mix(in srgb,currentColor 24%,transparent)!important;border-radius:18px!important;box-shadow:none!important;color:inherit!important}
 #app .siWallCommentCompose textarea{flex:1;min-width:0;width:100%;min-height:36px!important;height:36px;padding:8px!important;font:16px var(--si-ui-font,Outfit),sans-serif!important;color:inherit!important;background:transparent!important;border:0!important;outline:0!important;box-shadow:none!important;resize:vertical}
 #app .siWallCommentCompose textarea::placeholder{color:currentColor!important;opacity:.65}
-</style>
+</style><style id="si-wall-action-neutral">#app .ahSharedReactions .siWallReactTrigger{color:var(--si-ui-muted,#888)!important}#app .ahSharedReactions .siWallReactTrigger[aria-pressed=true]{color:var(--si-ui-accent-ink,var(--si-ui-accent))!important}#app .ahSharedReactions .siWallReactTrigger[aria-pressed=true] svg{fill:currentColor}#app .ahSharedReactions,#app .ahSharedComments>details>summary{text-align:center!important}#app .ahSharedReactions .ahRxNames,#app .ahSharedComments .ahComment{text-align:left!important}</style>
