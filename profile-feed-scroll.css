@@ -1,0 +1,21 @@
+
+:is(.siSharedPublished,.siStudioPreview) .siStudioMock.siHomepageLayout .siActivityFeed .ahFeedComposer textarea:is(:focus,:focus-visible){outline:0!important;box-shadow:none!important;border:1px solid var(--si-control-ink,var(--shared-ink))!important}
+:is(.siSharedPublished,.siStudioPreview) .siStudioMock.siHomepageLayout .siComposeType{position:relative}
+:is(.siSharedPublished,.siStudioPreview) .siStudioMock.siHomepageLayout .siComposeType select{appearance:none!important;-webkit-appearance:none!important;padding-inline-end:23px!important}
+:is(.siSharedPublished,.siStudioPreview) .siStudioMock.siHomepageLayout .siComposeType:has(select)::after{content:"";position:absolute;right:9px;top:50%;width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-75%) rotate(45deg);pointer-events:none}
+
+/* The collapsed feed has one native scroll surface: the post list.
+   The profile and feed controls participate in flex layout, never sticky painting. */
+body:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublished .siStudioMock.siHomepageLayout[data-profile-view="feed"] .siProfileWorkspace{overflow:hidden!important;gap:0!important;padding-bottom:0!important}
+body:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublished .siStudioMock.siHomepageLayout[data-profile-view="feed"] .siProfileWorkspace>.siActivityFeed{display:flex!important;flex:1 1 0!important;min-height:0!important;overflow:hidden!important}
+body:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublished .siStudioMock.siHomepageLayout[data-profile-view="feed"] .siActivityTools{position:relative!important;top:auto!important;flex:none!important;z-index:2!important}
+body:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublished .siStudioMock.siHomepageLayout[data-profile-view="feed"] .siProfileWorkspace .ahSharedRows{display:block!important;flex:1 1 0!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior-y:contain!important;touch-action:pan-y!important;-webkit-overflow-scrolling:touch;overflow-anchor:auto;scrollbar-width:none}
+body:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublished .siStudioMock.siHomepageLayout[data-profile-view="feed"] .siProfileWorkspace .ahSharedRows>article[data-wall-post]:not([hidden]){margin:0 0 9px!important}
+body:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublished .siStudioMock.siHomepageLayout[data-profile-view="feed"] .siProfileWorkspace .ahSharedRows>article[data-wall-post][hidden]{display:none!important}
+body:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublished .siStudioMock.siHomepageLayout[data-profile-view="feed"] .ahWallGallery.slideshow>button:not([hidden]){aspect-ratio:1/1!important;max-height:380px!important}
+body:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublished .siStudioMock.siHomepageLayout[data-profile-view="feed"] .ahWallGallery.slideshow>button img{height:100%!important;object-fit:contain!important}
+
+/* Typing: give the composer the available viewport while keeping app and profile tabs pinned. */
+body.siProfileKeyboard #app .siSharedPublished .siStudioMock.siHomepageLayout[data-profile-view="feed"] .siActivityFeed:has(.ahFeedComposer:focus-within)>.siActivityTools{flex:1 1 0!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;touch-action:pan-y!important}
+body.siProfileKeyboard #app .siSharedPublished .siStudioMock.siHomepageLayout[data-profile-view="feed"] .siActivityFeed:has(.ahFeedComposer:focus-within)>.ahSharedRows{flex:0 0 0!important;overflow:hidden!important;padding:0!important;visibility:hidden!important}
+body:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublished .siStudioMock.siHomepageLayout[data-profile-view="feed"] .siActivityTools .ahFeedComposer:not([hidden]){max-height:none!important;overflow:visible!important}
