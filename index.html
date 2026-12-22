@@ -4155,8 +4155,9 @@ const siProfileViewport=()=>{
    if(document.activeElement!==focus||!focus.isConnected)return;
    let sc=focus.parentElement;while(sc&&sc!==b&&!/auto|scroll/.test(getComputedStyle(sc).overflowY))sc=sc.parentElement;
    if(!sc||sc===b)return;
-   const r=focus.getBoundingClientRect(),s=sc.getBoundingClientRect();
-   if(r.bottom>s.bottom-12)sc.scrollTop+=r.bottom-s.bottom+12;
+   const r=focus.getBoundingClientRect(),s=sc.getBoundingClientRect(),tools=focus.closest(".ahFeedComposer")?.querySelector(".siComposeIconRow");
+   const bottom=tools&&tools.getBoundingClientRect().bottom-r.top<s.height-24?Math.max(r.bottom,tools.getBoundingClientRect().bottom):r.bottom;
+   if(bottom>s.bottom-12)sc.scrollTop+=bottom-s.bottom+12;
    else if(r.top<s.top+12)sc.scrollTop-=s.top+12-r.top;
   });
  });
@@ -4843,4 +4844,11 @@ html body dialog.siCommentSheet .siCommentForm{flex:1 1 auto!important;min-heigh
 html body dialog.siCommentSheet .siCommentEditorBody{flex:1 1 auto!important;min-height:82px!important;overflow:auto!important;padding:4px 14px 8px!important}
 html body dialog.siCommentSheet textarea{display:block!important;min-height:78px!important;height:92px!important;max-height:none!important;resize:none!important}
 html body dialog.siCommentSheet .siActionFooter{flex:none!important;padding:8px 14px 10px!important}
+</style>
+
+<style id="si-profile-composer-keyboard-polish">
+:is(.siSharedPublished,.siStudioPreview) .siStudioMock.siHomepageLayout .siActivityFeed .ahFeedComposer textarea:is(:focus,:focus-visible){outline:0!important;box-shadow:none!important;border:1px solid var(--si-control-ink,var(--shared-ink))!important}
+:is(.siSharedPublished,.siStudioPreview) .siStudioMock.siHomepageLayout .siComposeType{position:relative}
+:is(.siSharedPublished,.siStudioPreview) .siStudioMock.siHomepageLayout .siComposeType select{appearance:none!important;-webkit-appearance:none!important;padding-inline-end:23px!important}
+:is(.siSharedPublished,.siStudioPreview) .siStudioMock.siHomepageLayout .siComposeType:has(select)::after{content:"";position:absolute;right:9px;top:50%;width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-75%) rotate(45deg);pointer-events:none}
 </style>
