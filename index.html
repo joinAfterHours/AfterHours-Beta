@@ -5036,3 +5036,25 @@ function siHumanAI(p){return p?.ai_generated===true||p?.content_origin==='ai_gen
 function siHumanOpen(){const uid=ahUser?.id,d=siActionSheet('siHuman','keep it human.'),b=document.createElement('div'),p=siHumanPrefs();b.className='siVibeBody';b.innerHTML='<p>more control over what you see.</p><label class="siVibeRow"><span>show labeled AI-generated content.</span><input type="checkbox" data-pref="ai" '+(p.ai?'checked':'')+'></label><label class="siVibeRow"><span>show suggested official pages.</span><input type="checkbox" data-pref="suggestions" '+(p.suggestions?'checked':'')+'></label><h3>how suggestions work.</h3><p>Home currently mixes pages you follow with a limited selection of other official pages. These suggestions are not individually ranked by a personal recommendation model. Turning suggestions off keeps the followed pages.</p><p>AI visibility applies only to content with an explicit AI label. It does not detect unlabeled AI content.</p><button class="siVibeSave">save.</button><small role="status"></small>';d.append(b);b.querySelector('button').onclick=()=>{if(!uid||uid!==ahUser?.id)return;b.querySelectorAll('[data-pref]').forEach(el=>p[el.dataset.pref]=el.checked);try{localStorage.setItem('si-human:'+uid,JSON.stringify(p));d.close();render()}catch{b.querySelector('[role=status]').textContent='Could not save preferences.'}};siShowActionSheet(d)}
 function siHumanWhy(){const d=siActionSheet('siHumanWhy','why am i seeing this?'),b=document.createElement('div');b.className='siVibeBody';b.innerHTML='<p>This is a suggested official page you do not currently follow. Home includes a small selection of official pages to help you discover them.</p><button class="siVibeSave">manage suggestions.</button>';d.append(b);b.querySelector('button').onclick=()=>{d.close();siHumanOpen()};siShowActionSheet(d)}
 </script><style>#app .siHumanWhy{border:0;background:transparent;color:inherit;opacity:.7;font-size:11px;padding:4px 0}#app .siHumanLabel{display:inline-block;font-size:11px;opacity:.8;margin:4px 0}</style>
+<style id="si-feed-density-mobile">
+@media(max-width:600px){
+body[data-page="Home"] #app article.circlepost{padding:8px 10px 4px!important;margin:8px 0!important}
+body[data-page="Home"] #app article.circlepost :is(.posthead,.ahOPHeader){margin-bottom:5px!important}
+body[data-page="Home"] #app article.circlepost>p{margin-block:6px!important}
+body[data-page="Home"] #app article.circlepost .nfhomequestion{padding:6px 9px!important}
+body[data-page="Home"] #app article.circlepost .nfhomequestion p{margin-block:3px!important}
+body[data-page="Home"] #app article.circlepost .circleactions{padding-top:0!important;margin-top:3px!important}
+body[data-page="Home"] .ahLoungeSticky .circlecompose{padding:3px 8px 1px!important}
+body[data-page="Home"] .ahLoungeSticky .circlecompose .shortcuts{margin-top:0!important;padding-top:0!important}
+:is(.siSharedPublished,.siStudioPreview) .siStudioMock.siHomepageLayout .siActivityFeed .siFeedControls{padding:3px 6px 4px!important;gap:3px!important}
+:is(.siSharedPublished,.siStudioPreview) .siStudioMock.siHomepageLayout .siFeedControls .siActivityTitle{padding-bottom:2px!important}
+:is(.siSharedPublished,.siStudioPreview) .siStudioMock.siHomepageLayout .siFeedControls .siActivityFilters button{padding-block:2px!important}
+:is(.siSharedPublished,.siStudioPreview) .siStudioMock.siHomepageLayout .ahSharedRows>article:is([data-wall-post],[data-public-answer]){padding:8px 10px 5px!important;margin-block:0!important}
+:is(.siSharedPublished,.siStudioPreview) .siStudioMock.siHomepageLayout .ahSharedRows>article .ahWallPostHead{margin-bottom:4px!important;gap:7px!important}
+:is(.siSharedPublished,.siStudioPreview) .siStudioMock.siHomepageLayout .ahSharedRows>article .ahWallPostAvatar{width:32px!important;height:32px!important}
+:is(.siSharedPublished,.siStudioPreview) .siStudioMock.siHomepageLayout .ahSharedRows>article[data-public-answer] :is(.nfhomequestion,.nfreply){margin-block:5px!important;padding:7px 9px!important}
+:is(.siSharedPublished,.siStudioPreview) .siStudioMock.siHomepageLayout .ahSharedRows>article[data-public-answer] :is(.nfhomequestion,.nfreply) p{margin-top:3px!important}
+:is(.siSharedPublished,.siStudioPreview) .siStudioMock.siHomepageLayout .siHomePinned .siHomePinnedCard{padding:8px!important}
+:is(.siSharedPublished,.siStudioPreview) .siStudioMock.siHomepageLayout .siHomePinned .nfreply{padding:7px 9px!important;margin-block:5px!important}
+}
+</style>
