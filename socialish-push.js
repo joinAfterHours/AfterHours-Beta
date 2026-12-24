@@ -103,13 +103,112 @@ function siPushBadge(count) {
  const result=count?navigator.setAppBadge?.(count):navigator.clearAppBadge?.();
  result?.catch(()=>{});
 }
+const siPushId = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+let siPushLinkNotice = '';
+let siPushCount = null, siPushOwner = null, siPushCountRequest = 0, siPushOpenRequest = 0;
+function siPushResetBadge() {
+ ++siPushCountRequest;siPushOwner=null;siPushCount=null;siPushBadge(0);
+}
+function siPushUnread() {
+ return ahUser ? (siPushOwner===ahUser.id?siPushCount:null) : 0;
+}
+async function siPushRefreshBadge() {
+ const uid=ahUser?.id, request=++siPushCountRequest;
+ if(!uid)return;
+ const {data,error}=await ahClient.rpc('si_push_unread_count');
+ if(error||uid!==ahUser?.id||request!==siPushCountRequest||!Number.isSafeInteger(data)||data<0)return;
+ siPushOwner=uid;siPushCount=data;ahLatestBadge();
+ const mark=document.querySelector('.siLatestActions button');
+ if(page==='The Latest'&&mark)mark.disabled=!data&& !ahLatestRows.some(row=>!row.is_read);
+}
+function siPushFocus(id) {
+ const target=document.querySelector('[data-notification-target="'+CSS.escape(id)+'"]');
+ if(!target)return false;
+ target.scrollIntoView({block:'nearest'});
+ target.tabIndex=-1;
+ target.focus({preventScroll:true});
+ return true;
+}
+async function siPushOpenActivity(id) {
+ const uid=ahUser?.id, token=++siPushOpenRequest;
+ let expected=page;
+ const active=()=>uid===ahUser?.id&&token===siPushOpenRequest&&page===expected;
+ const navigate=route=>{go(route);expected=page};
+ const unavailable=()=>{
+  if(!active())return;
+  navigate('The Latest');
+  siPushLinkNotice='This activity is no longer available.';
+  render();
+ };
+ if(!uid)return;
+ const row=ahLatestOwner===uid&&siPushId.test(id)&&ahLatestRows.find(x=>x.id===id);
+ if(!row||!siPushId.test(row.reference_id))return unavailable();
+ const type=row.event_type, ref=row.reference_id;
+ try{
+  const result=await ahClient.rpc(type==='dm_tap'?'si_mark_tap_read':'ah_mark_notification_read',{notification_id:id});
+  if(!active())return;
+  if(result.error)return unavailable();
+  row.is_read=true;void siPushRefreshBadge();
+  if(type.startsWith('wall_')){
+   if(!await ahOpenWallActivity(row,uid))unavailable();
+   return;
+  }
+  let parent=ref;
+  if(type==='dm_message'||type==='nf_comment'){
+   const {data,error}=await ahClient.rpc('si_notification_parent',{notification_id:id});
+   if(!active())return;
+   if(error||!siPushId.test(data||''))return unavailable();
+   parent=data;
+  }
+  if(['dm_message','dm_request','dm_tap'].includes(type)){
+   dmTab=type==='dm_request'?'Requests':'All';
+   realDMReset();navigate('Inbox');await realDMList();
+   if(!active())return;
+   const status=type==='dm_request'?'pending':'accepted';
+   if(rdOwner!==uid||!rdRows.some(item=>item.id===parent&&item.member_status===status))return unavailable();
+   await rdOpen(parent);
+   if(active()&&(rdError||rdChat?.id!==parent))unavailable();
+   return;
+  }
+  if(type==='nf_answer'){
+   dmTab='Ask Me';realDMReset();navigate('Inbox');await nfInboxLoad();
+   if(active()&&!await nfInboxOpen(ref))unavailable();
+   return;
+  }
+  if(['nf_question','nf_reaction','nf_comment'].includes(type)){
+   askAwayTab=type==='nf_question'?'Received':'Answered';
+   navigate('Ask Me');await nfLoad();
+   if(!active())return;
+   if(nfOwner!==uid||!nfRows.some(item=>item.id===parent&&(type==='nf_question'||item.visibility==='public')))return unavailable();
+   if(type==='nf_comment'){
+    nfCommentReset();nfCommentOpen=parent;await nfCommentLoad(parent,uid);
+    if(!active())return;
+    if(!nfCommentRows.get(parent)?.some(comment=>comment.id===ref))return unavailable();
+    render();
+   }
+   if(!siPushFocus(type==='nf_comment'?ref:parent))unavailable();
+   return;
+  }
+  if(type==='friend_request'||type==='friend_accepted'){
+   const pending=type==='friend_request';
+   const {data,error}=await ahClient.from('friendships').select('id,status,recipient_id,requester_id').eq('id',ref).maybeSingle();
+   if(!active())return;
+   if(error||!data||(pending?data.status!=='pending'||data.recipient_id!==uid:data.status!=='accepted'||data.requester_id!==uid))return unavailable();
+   fcTab=pending?1:0;navigate('My Circle');await fcLoad();
+   if(active()&&(fcError||!siPushFocus(ref)))unavailable();
+   return;
+  }
+  unavailable();
+ }catch{unavailable()}
+}
 async function siPushOpenLink() {
  const url=new URL(location.href), id=url.searchParams.get('notification');
- if(!id||!ahUser||ahNeedsProfile)return;
+ if(id===null||!ahUser||ahNeedsProfile)return;
  url.searchParams.delete('notification');history.replaceState(history.state,'',url);
- const uid=ahUser.id;
+ const uid=ahUser.id, origin=page;
  await ahLatestLoad();
- if(uid!==ahUser?.id)return;
- if(ahLatestRows.some(row=>row.id===id))await ahLatestOpen(id);
- else go('The Latest');
+ if(uid===ahUser?.id&&page===origin){
+  go('The Latest');
+  await siPushOpenActivity(id);
+ }
 }

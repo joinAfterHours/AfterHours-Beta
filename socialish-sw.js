@@ -10,16 +10,17 @@ self.addEventListener('push',event=>{
  let payload={};
  try {payload=event.data?.json()||{}} catch {}
  const url=new URL('/',self.location.origin);
- if(/^[0-9a-f-]{36}$/i.test(payload.notificationId||''))url.searchParams.set('notification',payload.notificationId);
+ url.searchParams.set('notification',/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(payload.notificationId||'')?payload.notificationId:'');
  event.waitUntil(Promise.all([
   self.registration.showNotification('socialish.',{body:'you have a new update.',icon:'/socialish-home-icon.png',data:{url:url.href}}),
-  Number.isSafeInteger(payload.badge)&&payload.badge>0 ? self.navigator.setAppBadge?.(payload.badge)?.catch(()=>{}) : undefined
+  Number.isSafeInteger(payload.badge)&&payload.badge>=0
+   ? (payload.badge ? self.navigator.setAppBadge?.(payload.badge) : self.navigator.clearAppBadge?.())?.catch(()=>{}) : undefined
  ]));
 });
 self.addEventListener('notificationclick',event=>{
  event.notification.close();
  event.waitUntil((async()=>{
-  let destination=new URL('/',self.location.origin);
+  let destination=new URL('/?notification=',self.location.origin);
   try {const candidate=new URL(event.notification.data?.url,destination);if(candidate.origin===destination.origin&&candidate.pathname==='/')destination=candidate} catch {}
   const windows=await self.clients.matchAll({type:'window',includeUncontrolled:true});
   for(const client of windows){
