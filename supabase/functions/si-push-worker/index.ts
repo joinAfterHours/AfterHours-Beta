@@ -3,7 +3,8 @@ import webpush from "npm:web-push@3.6.7";
 const categories:Record<string,string>={nf_question:"ask_questions",nf_answer:"ask_answers",nf_reaction:"reactions",nf_comment:"comments",friend_request:"friend_requests",friend_accepted:"accepted_requests",wall_reaction:"reactions",wall_comment:"comments",wall_reply:"comments"};
 Deno.serve(async req=>{
 const secret=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-if(req.method!=="POST"||!secret||req.headers.get("Authorization")!=="Bearer "+secret)return new Response(null,{status:403});
+const scheduler=Deno.env.get("SI_PUSH_WORKER_SECRET");
+if(req.method!=="POST"||!secret||!scheduler||scheduler.length<32||req.headers.get("x-si-worker-secret")!==scheduler)return new Response(null,{status:403});
 const db=createClient(Deno.env.get("SUPABASE_URL")!,secret,{auth:{persistSession:false}});
 const vapidDetails={subject:Deno.env.get("VAPID_SUBJECT")!,publicKey:Deno.env.get("VAPID_PUBLIC_KEY")!.replace(/\s/g,""),privateKey:Deno.env.get("VAPID_PRIVATE_KEY")!.replace(/\s/g,"")};
 const {error:recoveryError}=await db.rpc("si_recover_push_jobs");if(recoveryError)return Response.json({error:"recovery failed"},{status:500});
