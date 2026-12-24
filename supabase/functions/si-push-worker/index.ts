@@ -16,16 +16,16 @@ const {data:pref,error:pe}=await db.from("si_push_preferences").select("*").eq("
 if(pe)throw Error();
 if(!category||!pref?.enabled||!pref[category])outcome="skipped";
 else{
-const {data:subs,error:se}=await db.from("si_push_subscriptions").select("endpoint,p256dh,auth_secret").eq("user_id",j.recipient_id).limit(10);
+const {data:subs,error:se}=await db.rpc("si_push_pending_devices",{job:j.notification_id,attempt:j.attempts});
 if(se)throw Error();
 let sent=0,failed=0;
 for(const s of subs||[]){try{
 const u=new URL(s.endpoint);if(u.protocol!=="https:"||u.username||u.password||u.port||!(u.hostname==="fcm.googleapis.com"||u.hostname==="updates.push.services.mozilla.com"||u.hostname.endsWith(".push.apple.com")))continue;
 const r=webpush.generateRequestDetails({endpoint:s.endpoint,keys:{p256dh:s.p256dh,auth:s.auth_secret}},JSON.stringify({title:"socialish.",body:"you have a new update."}),{TTL:120,vapidDetails});
 const res=await fetch(r.endpoint,{method:"POST",headers:r.headers,body:r.body,redirect:"error",signal:AbortSignal.timeout(5000)});
-if(res.ok)sent++;else if(res.status===404||res.status===410)await db.from("si_push_subscriptions").delete().eq("endpoint",s.endpoint).eq("user_id",j.recipient_id);else failed++;
+if(res.ok){const {error}=await db.rpc("si_push_record_device",{job:j.notification_id,attempt:j.attempts,device:s.endpoint,outcome:"sent"});if(error)throw Error();sent++;}else if(res.status===404||res.status===410)await db.from("si_push_subscriptions").delete().eq("endpoint",s.endpoint).eq("user_id",j.recipient_id);else failed++;
 }catch{failed++}}
-outcome=sent?"sent":failed?"retry":"skipped";
+outcome=failed?"retry":"sent";
 }
 }catch{}
 const {error:finishError}=await db.rpc("si_finish_push_job",{job:j.notification_id,attempt:j.attempts,outcome});results.push(finishError?"finish_error":outcome);
