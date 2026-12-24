@@ -6,6 +6,7 @@ const secret=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
 if(req.method!=="POST"||!secret||req.headers.get("Authorization")!=="Bearer "+secret)return new Response(null,{status:403});
 const db=createClient(Deno.env.get("SUPABASE_URL")!,secret,{auth:{persistSession:false}});
 const vapidDetails={subject:Deno.env.get("VAPID_SUBJECT")!,publicKey:Deno.env.get("VAPID_PUBLIC_KEY")!.replace(/\s/g,""),privateKey:Deno.env.get("VAPID_PRIVATE_KEY")!.replace(/\s/g,"")};
+const {error:recoveryError}=await db.rpc("si_recover_push_jobs");if(recoveryError)return Response.json({error:"recovery failed"},{status:500});
 const {data:jobs,error}=await db.rpc("si_claim_push_jobs");if(error)return Response.json({error:"claim failed"},{status:500});
 const results=[];
 for(const j of jobs||[]){
