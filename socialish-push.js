@@ -12,11 +12,21 @@ async function siPushPrefs(uid) {
  return data || Object.fromEntries(Object.keys(siPushOptions).map(k=>[k,k!=='enabled'&&k!=='local_tea']));
 }
 async function siPushCall(action,sub) {
- const {error}=await ahClient.functions.invoke('si-push-subscribe',{body:{action,...sub.toJSON(),...sub.toJSON().keys}});
- if(error)throw error;
+ const payload=sub.toJSON();
+ const {data,error}=await ahClient.functions.invoke('si-push-subscribe',{body:{action,endpoint:sub.endpoint,...(action==='register'?payload.keys:{})}});
+ if(error){
+  const response=error.context;
+  const body=await response?.json?.().catch(()=>null);
+  if(response?.status===401)throw Error('Your session expired. Sign in again.');
+  if(body?.error==='enable notifications first')throw Error('Turn on push notifications first.');
+  if(response?.status===409)throw Error('This subscription belongs to another account. Reinstall this preview to register it here.');
+  throw Error('Could not '+(action==='status'?'check':'update')+' device registration'+(response?.status?' (HTTP '+response.status+')':'')+'. Try again.');
+ }
+ if(!data?.ok)throw Error('The server did not confirm device registration.');
+ return data;
 }
 async function siPushRegister() {
- const permission=await Notification.requestPermission();
+ const permission=Notification.permission==='granted'?'granted':await Notification.requestPermission();
  if(permission!=='granted')throw Error('Allow notifications on this device and try again.');
  const {data,error}=await ahClient.functions.invoke('si-push-public-key',{method:'GET'});
  if(error||!/^B[A-Za-z0-9_-]{86}$/.test(data?.publicKey||''))throw Error('Push setup is unavailable.');
@@ -24,7 +34,7 @@ async function siPushRegister() {
  if(!reg?.active)throw Error('Reload the app and try again.');
  const existing=await reg.pushManager.getSubscription();
  const sub=existing||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:data.publicKey});
- try {await siPushCall('register',sub)} catch(e) {if(!existing)await sub.unsubscribe().catch(()=>{});throw e}
+ try {const result=await siPushCall('register',sub);if(!result.registered)throw Error('The server did not confirm registration.')} catch(e) {if(!existing)await sub.unsubscribe().catch(()=>{});throw e}
 }
 async function siPushRemove() {
  const reg=await navigator.serviceWorker?.getRegistration();
@@ -38,32 +48,56 @@ async function siPushRemove() {
 async function siPushSettings() {
  const uid=ahUser?.id;
  if(!uid)return;
- await ahTapSettingsOpen('notifications');
+ void ahTapSettingsOpen('notifications');
  const tap=$('siTapSetting');
- if(uid!==ahUser?.id||!tap)return;
- const panel=document.createElement('div');
- panel.className='panel';
- panel.innerHTML=Object.entries(siPushOptions).map(([k,label])=>'<label class="ahPresenceToggle"><span>'+label+'</span><input type="checkbox" name="'+k+'" disabled><span class="ahToggleTrack"></span></label>').join('')+'<button type="button" disabled>enable on this device.</button><p role="status">loading…</p>';
- const container=tap.closest('.ahSettingsSub')||$('app');
+ if(!tap)return;
+ const container=tap.closest('.ahSettingsSub');
+ container.classList.add('siPushSettings');
  container.querySelector('.ahSettingNote')?.remove();
- container.append(panel);
- const status=panel.querySelector('[role=status]'), button=panel.querySelector('button');
+ const tapPanel=tap.closest('.panel');
+ const panel=document.createElement('div');
+ const row=([k,label])=>'<label class="ahPresenceToggle"><span>'+label+'</span><input type="checkbox" name="'+k+'" disabled><span class="ahToggleTrack"></span></label>';
+ panel.innerHTML='<div class="panel siPushMaster">'+row(['enabled',siPushOptions.enabled])+
+ '<button type="button" disabled>checking this device…</button><p role="status" aria-live="polite">loading…</p></div>'+
+ '<div class="panel siPushCategories">'+Object.entries(siPushOptions).filter(([k])=>k!=='enabled').map(row).join('')+'</div>';
+ tapPanel.before(panel);
+ const status=panel.querySelector('[role=status]'),button=panel.querySelector('button');
  const fields=[...panel.querySelectorAll('input')];
  try {
   const prefs=await siPushPrefs(uid);
   if(uid!==ahUser?.id||!panel.isConnected)return;
   const supported='Notification' in window&&'PushManager' in window&&'serviceWorker' in navigator;
-  const sync=()=>{for(const field of fields){field.checked=prefs[field.name];field.disabled=siPushBusy}button.disabled=siPushBusy||!supported||!prefs.enabled};
-  const perform=async(work)=>{if(siPushBusy||uid!==ahUser?.id)return;siPushBusy=true;sync();try{await work();status.textContent='saved.'}catch{status.textContent='could not complete this change. try again.'}finally{siPushBusy=false;sync()}};
+  let registered=false, checking=supported&&prefs.enabled;
+  const sync=()=>{
+   for(const field of fields){field.checked=prefs[field.name];field.disabled=siPushBusy||checking}
+   button.disabled=siPushBusy||checking||!supported||!prefs.enabled||registered;
+   button.textContent=checking?'checking this device…':registered&&prefs.enabled?'enabled on this device.':'enable on this device.';
+  };
+  const perform=async(work,success)=>{
+   if(siPushBusy||checking||uid!==ahUser?.id)return;
+   siPushBusy=true;sync();
+   try{await work();status.textContent=success}catch(e){status.textContent=e instanceof Error?e.message:'Could not save. Try again.'}
+   finally{siPushBusy=false;sync()}
+  };
   for(const field of fields)field.onchange=()=>{const next=field.checked;void perform(async()=>{
    const {error}=await ahClient.from('si_push_preferences').upsert({user_id:uid,[field.name]:next},{onConflict:'user_id'});
-   if(error)throw error;prefs[field.name]=next;
-   if(field.name==='enabled'&&!next){siPushBadge(0);await siPushRemove()}
-  })};
-  button.onclick=()=>void perform(siPushRegister);
-  status.textContent=supported?'':'to use push on iPhone, open Socialish from your home screen.';
+   if(error)throw Error('Could not save this preference. Try again.');
+   prefs[field.name]=next;
+   if(field.name==='enabled'&&!next){registered=false;siPushBadge(0);await siPushRemove()}
+  },'Preference saved.')};
+  button.onclick=()=>void perform(async()=>{await siPushRegister();registered=true},'Notifications are enabled on this device.');
+  status.textContent=supported?'':'On iPhone, open Socialish from your home screen to enable push.';
   sync();
- }catch{status.textContent='notification settings unavailable.'}
+  if(checking){
+   try{
+    const reg=await navigator.serviceWorker.getRegistration();
+    const sub=await reg?.pushManager?.getSubscription();
+    if(sub&&Notification.permission==='granted')registered=(await siPushCall('status',sub)).registered===true;
+    if(registered)status.textContent='Notifications are enabled on this device.';
+   }catch(e){status.textContent=e.message||'Could not check this device. Try again.'}
+   finally{checking=false;sync()}
+  }
+ }catch{button.textContent='enable on this device.';status.textContent='Could not load notification preferences.'}
 }
 function siPushBadge(count) {
  const result=count?navigator.setAppBadge?.(count):navigator.clearAppBadge?.();

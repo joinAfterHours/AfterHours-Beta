@@ -13,17 +13,22 @@ Deno.serve(async req => {
  if(!b||typeof b.endpoint!=="string"||b.endpoint.length>2048)return reply(400,{error:"invalid endpoint"});
  let u;try{u=new URL(b.endpoint)}catch{return reply(400,{error:"invalid endpoint"})}
  if(u.protocol!=="https:"||u.username||u.password||u.port||!(u.hostname==="fcm.googleapis.com"||u.hostname==="updates.push.services.mozilla.com"||u.hostname.endsWith(".push.apple.com")||u.hostname==="web.push.apple.com"))return reply(400,{error:"unsupported push provider"});
+ if(b.action==="status"){
+  const {data,error}=await db.from("si_push_subscriptions").select("user_id").eq("endpoint",b.endpoint).eq("user_id",user.id).maybeSingle();
+  return error?reply(500,{error:"unable to check registration"}):reply(200,{ok:true,registered:!!data});
+ }
  if(b.action==="remove"){
  const {error}=await db.from("si_push_subscriptions").delete().eq("endpoint",b.endpoint).eq("user_id",user.id);
  return error?reply(500,{error:"unable to remove"}):reply(200,{ok:true});
  }
  if(b.action!=="register"||typeof b.p256dh!=="string"||typeof b.auth!=="string"||! /^[A-Za-z0-9_-]{87}$/.test(b.p256dh)||! /^[A-Za-z0-9_-]{22}$/.test(b.auth))return reply(400,{error:"invalid subscription"});
  const {data:pref,error:pe}=await db.from("si_push_preferences").select("enabled").eq("user_id",user.id).maybeSingle();
- if(pe||!pref?.enabled)return reply(403,{error:"enable notifications first"});
+ if(pe)return reply(500,{error:"unable to check notification preferences"});
+ if(!pref?.enabled)return reply(403,{error:"enable notifications first"});
  const {error:insertError}=await db.from("si_push_subscriptions").insert({endpoint:b.endpoint,user_id:user.id,p256dh:b.p256dh,auth_secret:b.auth});
  if(insertError?.code==="23505"){
  const {data,error}=await db.from("si_push_subscriptions").update({p256dh:b.p256dh,auth_secret:b.auth}).eq("endpoint",b.endpoint).eq("user_id",user.id).select("endpoint");
- return error||!data?.length?reply(409,{error:"subscription unavailable"}):reply(200,{ok:true});
+ return error||!data?.length?reply(409,{error:"subscription unavailable"}):reply(200,{ok:true,registered:true});
  }
- return insertError?reply(500,{error:"unable to register"}):reply(200,{ok:true});
+ return insertError?reply(500,{error:"unable to register"}):reply(200,{ok:true,registered:true});
 });
