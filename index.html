@@ -2835,9 +2835,9 @@ body[data-page="Home"] .circleactions button.ahsignature{min-height:44px!importa
 <style id="ah-home-lounge-sticky">
 /* Keep the Home controls in the normal flow until they reach the navigation header. */
 body[data-page="Home"] header{z-index:4}
-body[data-page="Home"] .ahLoungeSticky{position:sticky;top:var(--ah-home-header-height,62px);z-index:2;background:var(--ah-lt-bg,#050505);margin-inline:-12px;padding-inline:12px;isolation:isolate}
+body[data-page="Home"] .ahLoungeSticky{position:sticky;top:0;z-index:2;background:var(--ah-lt-bg,#050505);margin-inline:-12px;padding-inline:12px;isolation:isolate}
 body[data-page="Home"] .ahLoungeSticky .ahLoungeHeading{margin-top:0;padding-top:3px}
-body[data-page="Home"] .ahLoungeSticky .ahHomeLatestDetails{max-height:24vh;overflow-y:auto;overscroll-behavior:contain}
+body[data-page="Home"] .ahLoungeSticky .ahHomeLatestDetails{max-height:none;overflow:visible}
 @media(max-height:430px){body[data-page="Home"] .ahLoungeSticky{position:relative;top:auto}}
 </style>
 <script>
@@ -2857,7 +2857,6 @@ body[data-page="Home"] > header{padding-block:2px!important;min-height:48px!impo
 body[data-page="Home"] > header button{min-height:44px}
 body[data-page="Home"] > header #ahMemberSearchButton{min-height:44px}
 body[data-page="Home"] > header #brand{font-size:clamp(20px,6.4vw,26px)!important}
-body[data-page="Home"] #app{padding-top:1px}
 body[data-page="Home"] .ahLoungeSticky .ahLoungeHeading{margin-bottom:0;padding-top:0}
 body[data-page="Home"] .ahLoungeSticky .ahLoungeHeading h2{font-size:clamp(24px,7vw,30px);letter-spacing:-1.2px}
 body[data-page="Home"] .ahLoungeSticky .circlecompose{margin:0;padding:0 0 4px}
@@ -2971,7 +2970,7 @@ html body .ahTea .ahLaunchGroups button.ahTeaGroupRow{border-radius:13px!importa
 
 <style id="ah-local-tea-sticky">
 body[data-page="Local Tea"] header{z-index:4}
-body[data-page="Local Tea"] .ahTeaSticky{position:sticky;top:var(--ah-home-header-height,62px);z-index:3;background:var(--ah-lt-bg,#050505);isolation:isolate;margin-inline:-12px;padding:4px 12px 6px;border-bottom:1px solid var(--ah-lt-line,#302c30)}
+body[data-page="Local Tea"] .ahTeaSticky{position:sticky;top:0;z-index:3;background:var(--ah-lt-bg,#050505);isolation:isolate;margin-inline:-12px;padding:4px 12px 6px;border-bottom:1px solid var(--ah-lt-line,#302c30)}
 body[data-page="Local Tea"] .ahTeaSticky .ahTeaTitle{margin:0 0 4px;font-size:clamp(28px,8vw,36px)}
 body[data-page="Local Tea"] .ahTeaSticky .ahTeaLocationPicker{margin:0!important}
 body[data-page="Local Tea"] .ahTeaSticky .ahTeaLocationPicker>summary{min-height:30px}
@@ -3054,7 +3053,7 @@ body[data-ah-theme="light"]:not([data-page="Welcome"]) > header{background:#e5d5
 body[data-ah-theme="light"]:not([data-page="Welcome"]) > header #brand .siHeaderDark{display:none}
 body[data-ah-theme="light"]:not([data-page="Welcome"]) > header #brand .siHeaderLight{display:block}
 body[data-ah-theme="light"]:not([data-page="Welcome"]) > header button{color:color-mix(in srgb,var(--ah-user-accent,#a78268) 55%,#39271e)!important}
-body[data-page="Home"] .ahLoungeSticky{top:var(--ah-home-header-height,50px)}
+body[data-page="Home"] .ahLoungeSticky{top:0}
 
 body:not([data-page="Welcome"]) > header #brand .siHeaderDark svg > g{fill:#292929!important}
 body:not([data-page="Welcome"]) > header #brand .siHeaderDark svg > path{fill:#ffffff!important}
@@ -3110,11 +3109,11 @@ body[data-page="Welcome"]:has(.siAuthApproved) #app{padding:0!important}
 .rdChatActive .rdbubble small{background:transparent!important}
 </style>
 <style id="si-compact-sticky-page-headings">
-/* The measured logo bar is the common sticky offset. Keep header background opaque. */
+/* Page headings stick to the start of the content row. */
 body:not([data-page="Welcome"]){--si-page-head-bg:var(--ah-lt-bg,#050505);--si-page-head-line:var(--ah-lt-line,#292929)}
 body:not([data-page="Welcome"]) > header{z-index:10!important}
 #app > h1.ahPageTitle,#app :is(.siPageHeading,.askhead,.ahOPDirectoryHead,.ahInbox:not(.rdChatActive)>.dmheading,.ahSettings>h1,.ahlatest>h1,.ahExplorePaused>h1,.mypageheading,.exitHeading, .exheading, .explorehead, .ahTeaSticky){
- position:sticky!important;top:var(--ah-home-header-height,50px)!important;z-index:5!important;
+ position:sticky!important;top:0!important;z-index:5!important;
  background:var(--si-page-head-bg)!important;border-bottom:1px solid var(--si-page-head-line)!important;border-image:none!important;
  margin:0 0 8px!important;padding:4px 0!important;box-sizing:border-box;isolation:isolate;min-height:46px;
 }
@@ -3135,7 +3134,7 @@ body[data-page="Local Tea"] #app .ahTeaSticky h1.ahTeaTitle{
 #app .ahInbox:not(.rdChatActive) .dmheading small{display:none!important}
 #app .ahInbox:not(.rdChatActive) .dmheading>div{min-width:0;flex:1}
 #app .ahInbox:not(.rdChatActive) .dmheading button{min-height:44px;min-width:44px}
-body[data-page="Home"] #app .ahLoungeSticky{top:var(--ah-home-header-height,50px)!important;z-index:5!important;background:var(--si-page-head-bg)!important}
+body[data-page="Home"] #app .ahLoungeSticky{top:0!important;z-index:5!important;background:var(--si-page-head-bg)!important}
 body[data-page="Home"] #app .ahLoungeSticky .ahLoungeHeading h2{font:700 25px/1.15 Outfit,system-ui,sans-serif!important;letter-spacing:-.8px!important}
 body[data-page="Local Tea"] #app .ahTeaSticky{padding:4px 0 6px!important}
 #app .ahLocalGroupSticky .ahTeaBack{min-height:36px!important;padding:4px 0!important}
@@ -3148,7 +3147,7 @@ body[data-page="Inbox"] #app .rdChatActive .rdheader{flex:none;position:relative
 @media(max-height:430px){body[data-page="Home"] #app .ahLoungeSticky{position:relative!important;top:auto!important}}
 
 /* Keep existing visitor back control accessible without duplicating the member name. */
-body[data-page="Friend Profile"] #app>.ahVisitorBack{position:sticky!important;top:var(--ah-home-header-height,50px)!important;z-index:5!important;display:block!important;background:var(--si-page-head-bg)!important;min-width:44px!important;min-height:44px!important;margin:0!important;padding:4px 12px!important}
+body[data-page="Friend Profile"] #app>.ahVisitorBack{position:sticky!important;top:0!important;z-index:5!important;display:block!important;background:var(--si-page-head-bg)!important;min-width:44px!important;min-height:44px!important;margin:0!important;padding:4px 12px!important}
 </style>
 <style id="si-chat-safari-stability">
 /* Keep the chat in normal document flow. Only the message list scrolls; there is no root scroll lock or fixed viewport offset. */
@@ -3225,12 +3224,6 @@ body[data-page="Inbox"].siChatOpen #app .rdChatActive .rdcompose{padding-block:4
 #app .rdChatActive .rdheader .siFriendPresence i{width:6px;height:6px;box-shadow:none;outline:none}
 </style>
 <style id="si-inbox-scroll-containment">
-html:has(body[data-page="Inbox"]),body[data-page="Inbox"]{overscroll-behavior-y:none!important}
-body[data-page="Inbox"]:not(.siChatOpen) #app{
- height:calc(100vh - 50px);height:calc(100dvh - 50px);
- min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:none;
- padding-top:0!important;box-sizing:border-box;
-}
 body[data-page="Inbox"]:not(.siChatOpen) #app .siInboxRefresh>.dmheading{top:0!important}
 body[data-page="Inbox"].siChatOpen #app .rdChatActive #rdThread{overscroll-behavior-y:none}
 </style>
@@ -3258,13 +3251,6 @@ dialog#ahInboxPresenceDialog::backdrop{background:#0007}
 </style>
 <style id="si-home-scroll-containment">
 /* Match the verified Inbox scroll model: native content scrolling, no document pull-to-refresh or touch cancellation. */
-html:has(body[data-page="Home"]),body[data-page="Home"]{overscroll-behavior-y:none!important}
-body[data-page="Home"] #app{
- height:calc(100vh - var(--ah-home-header-height,50px));
- height:calc(100dvh - var(--ah-home-header-height,50px));
- min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:none;
- padding-top:0!important;box-sizing:border-box;
-}
 @media(min-height:431px){
  body[data-page="Home"] #app .ahLoungeSticky{top:0!important}
 }
@@ -3770,7 +3756,7 @@ body[data-page="My Page"] .myprofile .ahProfileButtons button{display:flex!impor
 body[data-page="My Page"] .myprofile .ahProfileButtons .ahEditPage svg{color:inherit!important;width:16px;height:16px}
 body[data-page="My Page"] .myprofile .ahProfileButtons .siGuestPreview{border:0!important;background:var(--ah-lt-surface,#191719)!important}
 body[data-page="My Page"] .myprofile .ahProfileButtons .siProfileSaved{border:0!important;background:none!important}
-body[data-page="My Page"] .myprofile .myshortcuts{position:sticky!important;top:calc(var(--ah-home-header-height,50px) + 50px)!important;z-index:4!important;isolation:isolate;background:var(--si-page-head-bg,#050505)!important;margin:5px 0 8px!important}
+body[data-page="My Page"] .myprofile .myshortcuts{position:sticky!important;top:50px!important;z-index:4!important;isolation:isolate;background:var(--si-page-head-bg,#050505)!important;margin:5px 0 8px!important}
 body[data-page="My Page"] .myprofile .ahSharedWall>.row>small,body[data-page="My Page"] .myprofile .ahSharedWall>.row>button[onclick^="ahSharedLoad"]{display:none!important}
 body[data-page="My Page"] .myprofile .ahSharedWall>.row{justify-content:flex-end;margin:0!important}
 body[data-page="My Page"] .myprofile .ahSharedWall>.row:not(:has(>button[onclick^="ahWallPrivacyOpen"])){display:none!important}
@@ -3834,32 +3820,16 @@ body[data-page] .myprofile.siSharedPublished .siStudioMock .ahProfileButtons but
 
 body[data-page="My Page"] #app .myprofile.siPublishedStudio .ahProfileButtons{display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:center!important;gap:6px!important;padding:6px!important;height:auto!important;min-height:0!important}
 body[data-page="My Page"] #app .myprofile.siPublishedStudio .ahProfileButtons>button{flex:0 1 auto!important;width:auto!important;min-width:0!important;height:auto!important;min-height:36px!important;padding:7px 9px!important;font-size:12px!important;white-space:nowrap!important;line-height:1.2!important}
-body[data-page="My Page"] #app .myprofile.siPublishedStudio .myshortcuts{position:sticky!important;z-index:4!important;top:calc(var(--ah-home-header-height,50px) + 50px)!important;isolation:isolate}
-body[data-page="My Page"] #app .myprofile.siPublishedStudio .siPublishedSections>section{scroll-margin-top:calc(var(--ah-home-header-height,50px) + 110px)}
+body[data-page="My Page"] #app .myprofile.siPublishedStudio .myshortcuts{position:sticky!important;z-index:4!important;top:50px!important;isolation:isolate}
+body[data-page="My Page"] #app .myprofile.siPublishedStudio .siPublishedSections>section{scroll-margin-top:110px}
 
-/* Profile pages use document scrolling, avoiding nested viewport-height scrollers on iOS.
-   Keep the logo, page title and profile shortcuts sticky in the same scroll coordinate system. */
-html:has(body:is([data-page="My Page"],[data-page="Edit Profile"])){
- overflow-y:auto!important;overscroll-behavior-y:auto!important;
-}
-body:is([data-page="My Page"],[data-page="Edit Profile"]){
- height:auto!important;min-height:100vh;overflow-y:visible!important;overscroll-behavior-y:auto!important;
-}
-body:is([data-page="My Page"],[data-page="Edit Profile"]) #app{
- height:auto!important;max-height:none!important;min-height:0;
- overflow:visible!important;box-sizing:border-box;padding-top:0!important;
- padding-bottom:calc(100px + env(safe-area-inset-bottom))!important;
-}
-body:is([data-page="My Page"],[data-page="Edit Profile"]) > header{
- position:sticky!important;top:0!important;z-index:8!important;
-}
 body[data-page="My Page"] #app>.mypageheading,
 body[data-page="Edit Profile"] #app .ahCustomize>.siPageHeading{
- position:sticky!important;top:var(--ah-home-header-height,50px)!important;z-index:5!important;
+ position:sticky!important;top:0!important;z-index:5!important;
 }
-body[data-page="My Page"] #app .myprofile .myshortcuts{top:calc(var(--ah-home-header-height,50px) + 50px)!important}
+body[data-page="My Page"] #app .myprofile .myshortcuts{top:50px!important}
 body[data-page="Edit Profile"] #app .ahCustomize>.siPageHeading{height:50px!important;min-height:50px!important;padding:2px 0!important}
-body[data-page="Edit Profile"] #app .ahEditSectionTitle{scroll-margin-top:calc(var(--ah-home-header-height,50px) + 50px)}
+body[data-page="Edit Profile"] #app .ahEditSectionTitle{scroll-margin-top:50px}
 </style>
 
 <script>
@@ -3965,22 +3935,6 @@ await mod.openProfileStudio({client:ahClient,userId:uid,startCategory,defaultSty
 <style id="si-pinned-profile-pages">
 /* Own and visitor profiles are viewport-bound. Only the profile workspace
    scrolls, not Safari's document, page title, tabs or personal card. */
-html:has(body:is([data-page="My Page"],[data-page="Friend Profile"])){
- height:100%;overflow:hidden!important;overscroll-behavior:none!important;
-}
-body:is([data-page="My Page"],[data-page="Friend Profile"]){
- display:flex!important;flex-direction:column!important;align-items:center;justify-content:flex-start;
- height:100vh!important;height:100dvh!important;min-height:0!important;max-height:100dvh!important;
- overflow:hidden!important;overscroll-behavior:none!important;
-}
-body:is([data-page="My Page"],[data-page="Friend Profile"])>header{
- position:relative!important;top:auto!important;flex:0 0 auto!important;z-index:10!important;
- margin:0 auto!important;
-}
-body:is([data-page="My Page"],[data-page="Friend Profile"])>nav#nav{
- position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;transform:none!important;
- flex:0 0 auto!important;margin:0 auto!important;z-index:10!important;
-}
 body:is([data-page="My Page"],[data-page="Friend Profile"]) #app{
  display:flex!important;flex-direction:column;flex:1 1 0!important;height:auto!important;
  min-height:0!important;max-height:none!important;overflow:hidden!important;
@@ -4138,7 +4092,6 @@ body[data-page="My Page"] .mypageheading .sectiondot,body[data-page="Friend Prof
 .siActivityFeed .ahWallPostIdentity time{color:var(--preset-accent)!important}
 .siActivityFeed .ahSharedRows>article[data-wall-post] p{margin:8px 0!important;white-space:pre-wrap;overflow-wrap:anywhere}
 .siFeedEmpty{padding:12px;text-align:center;opacity:.75}
-body:is([data-page="My Page"],[data-page="Friend Profile"]){height:var(--si-visible-profile-height,100dvh)!important;max-height:var(--si-visible-profile-height,100dvh)!important}
 body.siProfileKeyboard:is([data-page="My Page"],[data-page="Friend Profile"])>nav#nav{display:none!important}
 @media(max-width:350px){:is(.siSharedPublished,.siStudioPreview) .siStudioMock.siHomepageLayout .siProfileWorkspace{padding-inline:9px!important}:is(.siSharedPublished,.siStudioPreview) .siStudioMock.siHomepageLayout .siProfileDock .siSharedTabs button{font-size:10px!important;gap:2px!important}.siActivityFilters button{font-size:10px!important;padding-inline:6px!important}}
 @media(min-width:720px){:is(.siSharedPublished,.siStudioPreview) .siStudioMock.siHomepageLayout[data-profile-view=page] .siProfileWorkspace{max-width:660px;margin:auto}:is(.siSharedPublished,.siStudioPreview) .siStudioMock.siHomepageLayout[data-profile-view=feed] .siProfileWorkspace{max-width:600px;margin:auto}}
@@ -4153,7 +4106,7 @@ const siProfileViewport=()=>{
  if(siViewportFrame)return;
  siViewportFrame=requestAnimationFrame(()=>{
   siViewportFrame=0;
-  const v=window.visualViewport,b=document.body,active=["My Page","Friend Profile","Local Tea","Post","Ask Me","Explore","Anonymous Activity"].includes(b.dataset.page);
+  const v=window.visualViewport,b=document.body,active=!!b.dataset.page&&b.dataset.page!=="Welcome";
   const focus=document.activeElement,typing=!!focus?.closest?.("#app")&&!focus.closest("dialog")&&!!focus?.matches?.('textarea,input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]):not([type=button]):not([type=submit]),[contenteditable=true]');
   const h=Math.round(v?.height||window.innerHeight),w=document.documentElement.clientWidth;
   if(w!==siViewportWidth){siViewportWidth=w;siViewportBaseline=Math.max(h,window.innerHeight);siViewportKeyboard=false}
@@ -4312,9 +4265,6 @@ body:is([data-page="My Page"],[data-page="Friend Profile"]) #app>.myprofile.siSh
 /* A single compact app header. No empty heading row above profile tabs. */
 .siProfileSemanticHeading{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
 .siProfileHeaderTitle[hidden]{display:none!important}
-body:is([data-page="My Page"],[data-page="Friend Profile"])>header{
- gap:5px!important;justify-content:flex-start!important;width:100%!important;
-}
 body:is([data-page="My Page"],[data-page="Friend Profile"])>header #brand{margin-inline:0!important;flex:0 0 39px!important;width:39px!important}
 body:is([data-page="My Page"],[data-page="Friend Profile"])>header #siProfileHeaderTitle{
  order:-1!important;display:block!important;flex:1 1 0%!important;min-width:0!important;
@@ -4593,7 +4543,6 @@ body[data-page="Home"]>header #brand{margin-inline:0!important;flex:0 0 39px!imp
 body[data-page="Home"]>header #siProfileHeaderTitle{order:-1!important;display:block!important;flex:1 1 0%!important;min-width:0!important;color:var(--si-ui-ink,var(--ah-lt-ink))!important;-webkit-text-fill-color:var(--si-ui-ink,var(--ah-lt-ink))!important;font:800 21px/1.15 Outfit,system-ui,sans-serif!important;letter-spacing:-.65px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
 body[data-page="Home"]>header #siProfileHeaderTitle .sectiondot,body[data-page="Home"] #app .sectiondot{display:inline-block!important;width:.19em;height:.19em;vertical-align:.03em;margin-left:.03em;background:var(--si-ui-accent,var(--accent))!important;-webkit-text-fill-color:transparent!important;color:transparent!important;border-radius:50%!important}
 body[data-page="Home"]>header>.row{flex:none!important;gap:0!important}
-body[data-page="Home"] #app{background:var(--si-home-canvas)!important;color:var(--si-ui-ink)!important;padding-inline:12px!important}
 body[data-page="Home"] #app .ahLoungeSticky{background:var(--si-home-canvas)!important;color:var(--si-ui-ink)!important;margin-inline:-12px!important;padding:8px 12px 9px!important;border-bottom:1px solid var(--si-home-rule)!important;box-shadow:none!important}
 body[data-page="Home"] .ahLoungeSticky .ahLoungeHeading{gap:6px!important;min-width:0;min-height:44px;border:1px solid var(--si-home-rule);border-radius:11px;padding:0 8px!important;margin:0 0 8px!important;background:var(--si-home-panel);color:var(--si-ui-ink)}
 body[data-page="Home"] .ahLoungeSticky .ahLoungeHeading h2{font:800 19px/1.2 var(--si-site-font,Outfit),system-ui,sans-serif!important;letter-spacing:-.45px!important;color:var(--si-ui-ink)!important;min-width:0;overflow:hidden;text-overflow:ellipsis}
@@ -4652,15 +4601,13 @@ body[data-page="Home"] #app article.circlepost .ahOPHeader>button:not(.ahOPIdent
 
 /* Notifications: the same viewport-bound shell as the approved profile. The header,
    history filters and actions stay outside the only scroll container. */
-html:has(body[data-page="The Latest"]){height:100%;overflow:hidden!important;overscroll-behavior:none!important}
-body[data-page="The Latest"]{display:flex!important;flex-direction:column!important;align-items:center;justify-content:flex-start;height:100vh!important;height:100dvh!important;min-height:0!important;max-height:100dvh!important;overflow:hidden!important;overscroll-behavior:none!important;background:var(--si-latest-canvas)!important;--si-latest-canvas:#0b0b0d}
+body[data-page="The Latest"]{background:var(--si-latest-canvas)!important;--si-latest-canvas:#0b0b0d}
 body[data-page="The Latest"][data-ah-theme="light"]{--si-latest-canvas:#efedf0}
 body[data-page="The Latest"]>header{position:relative!important;top:auto!important;flex:0 0 auto!important;z-index:10!important;margin:0 auto!important;gap:5px!important;justify-content:flex-start!important;width:100%!important}
 body[data-page="The Latest"]>header #brand{margin-inline:0!important;flex:0 0 39px!important;width:39px!important}
 body[data-page="The Latest"]>header #siProfileHeaderTitle{order:-1!important;display:block!important;flex:1 1 0%!important;min-width:0!important;color:var(--si-ui-ink)!important;-webkit-text-fill-color:var(--si-ui-ink)!important;font:650 21px/1.15 Outfit,system-ui,sans-serif!important;letter-spacing:-.5px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
 body[data-page="The Latest"]>header #siProfileHeaderTitle .sectiondot{display:inline-block!important;width:.19em;height:.19em;vertical-align:.03em;margin-left:.03em;background:var(--si-ui-accent,var(--accent))!important;color:transparent!important;-webkit-text-fill-color:transparent!important;border-radius:50%!important}
 body[data-page="The Latest"]>header>.row{flex:none!important;gap:0!important}
-body[data-page="The Latest"]>nav#nav{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;transform:none!important;flex:0 0 auto!important;margin:0 auto!important;z-index:10!important}
 body[data-page="The Latest"] #app{display:flex!important;flex-direction:column;flex:1 1 0!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:hidden!important;padding:0 12px!important;box-sizing:border-box;overscroll-behavior:none!important;background:var(--si-latest-canvas)!important;color:var(--si-ui-ink)!important}
 body[data-page="The Latest"] #app .siLatestPage{display:flex!important;flex-direction:column;flex:1 1 0;min-height:0;min-width:0;width:100%;margin:0!important;padding:0!important;overflow:hidden!important;color:var(--si-ui-ink)!important}
 body[data-page="The Latest"] .siLatestControls{flex:0 0 auto;background:var(--si-latest-canvas)!important;padding:9px 0 6px;border-bottom:1px solid var(--si-ui-line)}
@@ -4770,25 +4717,7 @@ body[data-page="Home"] #app .ahLoungeSticky .sectiondot,body[data-page="The Late
 
 <style id="si-single-scroll-shell-v1">
 /* Keep one native vertical scrolling surface, with app chrome outside it. */
-html:has(body:is([data-page="Local Tea"],[data-page="Post"],[data-page="Ask Me"],[data-page="Explore"],[data-page="Anonymous Activity"])){height:100%;overflow:hidden!important;overscroll-behavior-y:none}
-body:is([data-page="Local Tea"],[data-page="Post"],[data-page="Ask Me"],[data-page="Explore"],[data-page="Anonymous Activity"]){
- display:flex!important;flex-direction:column!important;align-items:center;justify-content:flex-start;
- height:100vh!important;height:var(--si-visible-profile-height,100dvh)!important;max-height:var(--si-visible-profile-height,100dvh)!important;
- min-height:0!important;overflow:hidden!important;overscroll-behavior-y:none!important;
-}
-body:is([data-page="Local Tea"],[data-page="Post"],[data-page="Ask Me"],[data-page="Explore"],[data-page="Anonymous Activity"])>header{
- position:relative!important;top:auto!important;flex:0 0 auto!important;z-index:10!important;margin:0 auto!important;width:100%!important
-}
-body:is([data-page="Local Tea"],[data-page="Post"],[data-page="Ask Me"],[data-page="Explore"],[data-page="Anonymous Activity"])>nav#nav{
- position:relative!important;inset:auto!important;left:auto!important;right:auto!important;bottom:auto!important;transform:none!important;
- flex:0 0 auto!important;margin:0 auto!important;z-index:10!important
-}
 body.siProfileKeyboard:is([data-page="Local Tea"],[data-page="Post"],[data-page="Ask Me"],[data-page="Explore"],[data-page="Anonymous Activity"])>nav#nav{display:none!important}
-body:is([data-page="Local Tea"],[data-page="Post"],[data-page="Ask Me"],[data-page="Explore"],[data-page="Anonymous Activity"])>#app{
- flex:1 1 0%!important;display:block!important;width:100%!important;max-width:480px!important;min-height:0!important;height:auto!important;max-height:none!important;
- margin:0 auto!important;padding-top:0!important;padding-bottom:18px!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior-y:contain;
- -webkit-overflow-scrolling:touch;touch-action:auto;box-sizing:border-box;scroll-padding-bottom:12px
-}
 body[data-page="Local Tea"] #app .ahTea{overflow:visible!important;min-height:100%;padding-top:0!important}
 body[data-page="Local Tea"] #app#app .ahTeaSticky,
 body[data-page="Post"] #app#app>.exitHeading,
@@ -4834,12 +4763,6 @@ body:is([data-page="My Page"],[data-page="Friend Profile"]) #app .siSharedPublis
 }
 body:is([data-page="My Page"],[data-page="Friend Profile"]) #app>.myprofile.siHomepageLoadFailed{overflow-y:auto!important;overscroll-behavior-y:contain!important;touch-action:auto!important}
 
-/* Prevent Safari from panning the document shell when a field opens the keyboard. */
-html:has(body:is([data-page="Local Tea"],[data-page="Post"],[data-page="Ask Me"],[data-page="Explore"],[data-page="Anonymous Activity"],[data-page="My Page"],[data-page="Friend Profile"])){height:100%;overflow:hidden!important;overscroll-behavior:none!important}
-body:is([data-page="Local Tea"],[data-page="Post"],[data-page="Ask Me"],[data-page="Explore"],[data-page="Anonymous Activity"],[data-page="My Page"],[data-page="Friend Profile"]){
- position:absolute!important;inset:var(--si-shell-top,0px) 0 auto!important;width:100%!important;margin:0!important;
- height:var(--si-visible-profile-height,100dvh)!important;max-height:var(--si-visible-profile-height,100dvh)!important
-}
 body[data-page="Local Tea"] #app#app .ahTeaSticky+.ahTeaGuidelines{border-top:0!important}
 body[data-page="Local Tea"] #app .ahLocalGroupTools .ahTeaFilters button.active{border-bottom:2px solid var(--si-ui-accent)!important;color:var(--si-ui-ink)!important}
 body[data-page="Local Tea"] #app .ahLocalGroupTools button.ahTeaSpill,
@@ -5114,45 +5037,22 @@ html body #app .siSharedPublished .siStudioMock.siHomepageLayout .ahSharedRows>a
 #app .siPushSettings .siPushMaster button{min-height:44px;padding:5px 12px;border-color:var(--ah-lt-line);font-size:13px}
 #app .siPushSettings [role="status"]{display:block;margin:4px 0;font-size:12px;color:var(--ah-lt-muted)}
 #app .siPushSettings [role="status"]:empty{display:none}
-@media(display-mode:standalone){
- html:has(body[data-page]:not([data-page="Welcome"],.siChatOpen)){height:100%;overflow:hidden}
- html body[data-page]:not([data-page="Welcome"],.siChatOpen){
-  display:flex!important;flex-direction:column!important;align-items:stretch!important;
-  height:100vh!important;height:100dvh!important;max-height:100dvh!important;overflow:hidden!important;
- }
- html body[data-page]:not([data-page="Welcome"],.siChatOpen)>header{
-  position:relative!important;top:auto!important;flex:0 0 auto!important;margin:0 auto!important;
-  box-sizing:border-box!important;height:calc(50px + env(safe-area-inset-top,0px))!important;
-  min-height:calc(50px + env(safe-area-inset-top,0px))!important;
-  padding-top:env(safe-area-inset-top,0px)!important;
- }
- html body[data-page]:not([data-page="Welcome"],.siChatOpen)>nav#nav{
-  position:relative!important;inset:auto!important;transform:none!important;
-  flex:0 0 auto!important;height:auto!important;margin:0 auto!important;
-  padding-bottom:max(8px,env(safe-area-inset-bottom,0px))!important;
- }
- html body[data-page]:not([data-page="Welcome"],.siChatOpen)>main#app{
-  flex:1 1 0!important;min-height:0!important;height:auto!important;max-height:none!important;
-  margin:0 auto!important;
- }
- html body[data-page]:not([data-page="Welcome"],[data-page="My Page"],[data-page="Friend Profile"],[data-page="The Latest"],.siChatOpen)>main#app{
-  overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:contain;
-  padding-bottom:12px!important;
- }
- html body[data-page="Home"] #app .ahLoungeSticky,html body[data-page="Local Tea"] #app .ahTeaSticky{top:0!important}
- html body[data-page="Settings"] #app .siPushSettings>.siPageHeading{
-  position:sticky;top:0;z-index:5;background:var(--si-page-head-bg,var(--ah-lt-bg));
- }
-}
+
 </style>
-<script>
-document.addEventListener('DOMContentLoaded',()=>{
- if(!matchMedia('(display-mode: standalone)').matches)return;
- const app=document.getElementById('app');
- let previous=document.body.dataset.page;
- new MutationObserver(()=>{
-  const current=document.body.dataset.page;
-  if(current!==previous){previous=current;app?.scrollTo(0,0)}
- }).observe(document.body,{attributes:true,attributeFilter:['data-page']});
-});
-</script>
+
+<link rel="stylesheet" href="/socialish-viewport.css">
+<script>(() => {
+ const app=document.getElementById('app'), body=document.body;
+ const workspaces=new Set(['My Page','Friend Profile','The Latest']);
+ let previous, previousView;
+ function sync(){
+  const current=body.dataset.page;
+  const owner=workspaces.has(current)||body.classList.contains('siChatOpen')?'workspace':'main';
+  if(app.dataset.scrollOwner!==owner)app.dataset.scrollOwner=owner;
+  const view=current==='Settings'?app.querySelector('.ahSettings>h1,.ahSettingsSub>.siPageHeading h1')?.textContent:undefined;
+  if(current!==previous||view!==previousView){previous=current;previousView=view;app.scrollTop=0;}
+ }
+ new MutationObserver(sync).observe(body,{attributes:true,attributeFilter:['data-page','class']});
+ new MutationObserver(sync).observe(app,{childList:true});
+ sync();
+})();</script>

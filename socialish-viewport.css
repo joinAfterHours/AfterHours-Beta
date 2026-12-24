@@ -1,0 +1,47 @@
+/* App chrome occupies its own viewport rows. A page uses main or an existing
+   bounded workspace (profile, activity or chat) as its sole vertical scroller. */
+html:has(body[data-page]:not([data-page="Welcome"])){
+ overflow:hidden!important;overscroll-behavior:none;
+}
+html body[data-page]:not([data-page="Welcome"]){
+ display:grid!important;grid-template-rows:auto minmax(0,1fr) auto;
+ align-items:stretch!important;justify-items:stretch;
+ position:absolute!important;inset:var(--si-shell-top,0px) 0 auto!important;
+ width:100%;height:100vh!important;height:var(--si-visible-profile-height,100dvh)!important;
+ min-height:0!important;max-height:none!important;overflow:hidden!important;overscroll-behavior:none;
+ margin:0!important;
+}
+html body[data-page]:not([data-page="Welcome"])>header,
+html body[data-page]:not([data-page="Welcome"])>nav#nav{
+ position:relative!important;inset:auto!important;transform:none!important;
+ width:100%;margin:0 auto!important;z-index:10!important;
+}
+html body[data-page]:not([data-page="Welcome"])>header{
+ grid-row:1;
+ height:calc(50px + env(safe-area-inset-top,0px))!important;
+ min-height:calc(50px + env(safe-area-inset-top,0px))!important;
+ padding-block:env(safe-area-inset-top,0px) 0!important;
+}
+html body[data-page]:not([data-page="Welcome"])>nav#nav{
+ grid-row:3;height:auto!important;min-height:0!important;
+ padding-bottom:max(8px,env(safe-area-inset-bottom,0px))!important;
+}
+html body[data-page]:not([data-page="Welcome"])>main#app{
+ grid-row:2;width:100%;min-width:0;height:auto!important;min-height:0!important;max-height:none!important;
+ margin:0 auto!important;padding-block:0 12px!important;
+ overflow:hidden auto!important;overscroll-behavior-y:contain!important;isolation:isolate;
+}
+html body[data-page]:not([data-page="Welcome"])>main#app[data-scroll-owner="workspace"]{
+ overflow:hidden!important;padding-block:0!important;
+}
+html body[data-page].siChatOpen>main#app[data-scroll-owner="workspace"]{
+ padding-block:max(6px,env(safe-area-inset-top,0px)) max(7px,env(safe-area-inset-bottom,0px))!important;
+}
+html body.siProfileKeyboard>nav#nav{display:none!important}
+#app :is(.ahSettings,.ahSettingsSub,.ahInbox:not(.rdChatActive)){overflow:visible}
+#app :is(.siPageHeading,.askhead,.ahSettings>h1,.ahInbox:not(.rdChatActive)>.dmheading){
+ top:0!important;
+}
+/* Expanded Home activity scrolls with the feed so it cannot consume the
+   entire content viewport on a small screen. */
+#app .ahLoungeSticky:has(.ahHomeLatestDetails){position:relative!important;top:auto!important}
