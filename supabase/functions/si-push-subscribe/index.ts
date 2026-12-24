@@ -1,6 +1,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 Deno.serve(async req => {
- const headers={"Content-Type":"application/json","Cache-Control":"no-store"};
+ const headers={"Content-Type":"application/json","Cache-Control":"no-store","Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"authorization, apikey, content-type, x-client-info","Access-Control-Allow-Methods":"POST, OPTIONS"};
+ if(req.method==="OPTIONS")return new Response(null,{status:204,headers});
  const reply=(status:number,data:unknown)=>new Response(JSON.stringify(data),{status,headers});
  if(req.method!=="POST")return reply(405,{error:"method"});
  const token=req.headers.get("Authorization")?.match(/^Bearer (.+)$/i)?.[1];

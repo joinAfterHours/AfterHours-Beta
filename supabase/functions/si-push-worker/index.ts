@@ -1,6 +1,6 @@
 import {createClient} from "npm:@supabase/supabase-js@2.49.4";
 import webpush from "npm:web-push@3.6.7";
-const categories:Record<string,string>={nf_question:"ask_questions",nf_answer:"ask_answers",nf_reaction:"reactions",nf_comment:"comments",friend_request:"friend_requests",friend_accepted:"accepted_requests",wall_reaction:"reactions",wall_comment:"comments",wall_reply:"comments"};
+const categories:Record<string,string>={nf_question:"ask_questions",nf_answer:"ask_answers",nf_reaction:"reactions",nf_comment:"comments",friend_request:"friend_requests",friend_accepted:"accepted_requests",wall_reaction:"reactions",wall_comment:"comments",wall_reply:"comments",wall_post:"comments",dm_message:"messages",dm_request:"message_requests",mention:"mentions",local_tea:"local_tea"};
 Deno.serve(async req=>{
 const secret=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
 const scheduler=Deno.env.get("SI_PUSH_WORKER_SECRET");
@@ -20,10 +20,11 @@ if(!category||!pref?.enabled||!pref[category])outcome="skipped";
 else{
 const {data:subs,error:se}=await db.rpc("si_push_pending_devices",{job:j.notification_id,attempt:j.attempts});
 if(se)throw Error();
+const {count}=await db.from("ah_notifications").select("id",{count:"exact",head:true}).eq("recipient_id",j.recipient_id).is("read_at",null);
 let sent=0,failed=0;
 for(const s of subs||[]){try{
 const u=new URL(s.endpoint);if(u.protocol!=="https:"||u.username||u.password||u.port||!(u.hostname==="fcm.googleapis.com"||u.hostname==="updates.push.services.mozilla.com"||u.hostname.endsWith(".push.apple.com")))continue;
-const r=webpush.generateRequestDetails({endpoint:s.endpoint,keys:{p256dh:s.p256dh,auth:s.auth_secret}},JSON.stringify({title:"socialish.",body:"you have a new update."}),{TTL:120,vapidDetails});
+const r=webpush.generateRequestDetails({endpoint:s.endpoint,keys:{p256dh:s.p256dh,auth:s.auth_secret}},JSON.stringify({title:"socialish.",body:"you have a new update.",notificationId:j.notification_id,badge:count||1}),{TTL:120,vapidDetails});
 const res=await fetch(r.endpoint,{method:"POST",headers:r.headers,body:r.body,redirect:"error",signal:AbortSignal.timeout(5000)});
 if(res.ok){const {error}=await db.rpc("si_push_record_device",{job:j.notification_id,attempt:j.attempts,device:s.endpoint,outcome:"sent"});if(error)throw Error();sent++;}else if(res.status===404||res.status===410)await db.from("si_push_subscriptions").delete().eq("endpoint",s.endpoint).eq("user_id",j.recipient_id);else failed++;
 }catch{failed++}}
