@@ -1,0 +1,34 @@
+import {createClient} from "npm:@supabase/supabase-js@2.49.4";
+import webpush from "npm:web-push@3.6.7";
+const categories:Record<string,string>={nf_question:"ask_questions",nf_answer:"ask_answers",nf_reaction:"reactions",nf_comment:"comments",friend_request:"friend_requests",friend_accepted:"accepted_requests",wall_reaction:"reactions",wall_comment:"comments",wall_reply:"comments"};
+Deno.serve(async req=>{
+const secret=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+if(req.method!=="POST"||!secret||req.headers.get("Authorization")!=="Bearer "+secret)return new Response(null,{status:403});
+const db=createClient(Deno.env.get("SUPABASE_URL")!,secret,{auth:{persistSession:false}});
+const vapidDetails={subject:Deno.env.get("VAPID_SUBJECT")!,publicKey:Deno.env.get("VAPID_PUBLIC_KEY")!.replace(/\s/g,""),privateKey:Deno.env.get("VAPID_PRIVATE_KEY")!.replace(/\s/g,"")};
+const {data:jobs,error}=await db.rpc("si_claim_push_jobs");if(error)return Response.json({error:"claim failed"},{status:500});
+const results=[];
+for(const j of jobs||[]){
+let outcome="retry";
+try{
+const category=categories[j.event_type];
+const {data:pref,error:pe}=await db.from("si_push_preferences").select("*").eq("user_id",j.recipient_id).maybeSingle();
+if(pe)throw Error();
+if(!category||!pref?.enabled||!pref[category])outcome="skipped";
+else{
+const {data:subs,error:se}=await db.from("si_push_subscriptions").select("endpoint,p256dh,auth_secret").eq("user_id",j.recipient_id).limit(10);
+if(se)throw Error();
+let sent=0,failed=0;
+for(const s of subs||[]){try{
+const u=new URL(s.endpoint);if(u.protocol!=="https:"||u.username||u.password||u.port||!(u.hostname==="fcm.googleapis.com"||u.hostname==="updates.push.services.mozilla.com"||u.hostname.endsWith(".push.apple.com")))continue;
+const r=webpush.generateRequestDetails({endpoint:s.endpoint,keys:{p256dh:s.p256dh,auth:s.auth_secret}},JSON.stringify({title:"socialish.",body:"you have a new update."}),{TTL:120,vapidDetails});
+const res=await fetch(r.endpoint,{method:"POST",headers:r.headers,body:r.body,redirect:"error",signal:AbortSignal.timeout(5000)});
+if(res.ok)sent++;else if(res.status===404||res.status===410)await db.from("si_push_subscriptions").delete().eq("endpoint",s.endpoint).eq("user_id",j.recipient_id);else failed++;
+}catch{failed++}}
+outcome=sent?"sent":failed?"retry":"skipped";
+}
+}catch{}
+const {error:finishError}=await db.rpc("si_finish_push_job",{job:j.notification_id,attempt:j.attempts,outcome});results.push(finishError?"finish_error":outcome);
+}
+return Response.json({processed:results.length,outcomes:results});
+});
