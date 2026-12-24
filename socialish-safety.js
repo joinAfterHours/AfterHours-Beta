@@ -32,9 +32,55 @@ function siSafetyDelete(){
   ahUser=null;ahNeedsProfile=false;siPushResetBadge();login=false;step=0;go('Welcome');
  },'delete account.');
 }
+function siSafetyRow(icon,label,route,danger=false){
+ const content='<span class="siSafetyIcon" aria-hidden="true">'+(glyph[icon]||glyph.flag)+'</span><span>'+label+'</span><span class="siSafetyChevron" aria-hidden="true">›</span>';
+ const className='siSafetyRow'+(danger?' siSafetyDanger':'');
+ return route.startsWith('/')?'<a class="'+className+'" href="'+route+'">'+content+'</a>':'<button type="button" class="'+className+'" onclick="'+route+'">'+content+'</button>';
+}
+function siSafetyConcern(){
+ const dialog=document.createElement('dialog');
+ dialog.className='ahSheet siSafetyDialog';
+ dialog.setAttribute('aria-labelledby','siSafetyConcernTitle');
+ dialog.innerHTML='<form method="dialog"><h2 id="siSafetyConcernTitle">report a concern.</h2><p>Open the profile, post, comment, message or Ask Me question and choose report. Pick the reason and add any details you want the safety team to review.</p><p>The reported member won’t see who submitted the report. General support tickets aren’t available in this preview.</p><button>close.</button></form>';
+ document.body.append(dialog);
+ dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+ dialog.showModal();
+}
+async function siSafetyBlocked(backToSafety=false){
+ const uid=ahUser?.id;
+ if(!uid)return;
+ $('app').innerHTML=ahSettingsSub('blocked members.','<div class="panel" id="siSafetyBlockedList" role="status">loading blocked members…</div>');
+ if(backToSafety)$('app').querySelector('.siPageHeading button').onclick=()=>void siSafetyCenter();
+ const list=$('siSafetyBlockedList');
+ const {data,error}=await ahClient.from('member_blocks').select('blocked_id,created_at').eq('blocker_id',uid).order('created_at',{ascending:false}).limit(101);
+ if(uid!==ahUser?.id||!list.isConnected)return;
+ if(error){list.textContent='could not load blocked members. try reopening this page.';return;}
+ if(!data.length){list.textContent='you haven’t blocked any members.';return;}
+ list.removeAttribute('role');
+ list.replaceChildren();
+ const rows=document.createElement('ul');rows.className='siSafetyBlockedRows';
+ for(const item of data.slice(0,100)){
+  const row=document.createElement('li');
+  const date=new Date(item.created_at).toLocaleDateString();
+  row.textContent='blocked member · '+date;
+  rows.append(row);
+ }
+ list.append(rows);
+ const note=document.createElement('small');
+ note.textContent=(data.length>100?'showing the 100 most recent blocks. ':'')+'Member names and unblocking aren’t available here yet.';
+ list.append(note);
+}
 async function siSafetyCenter(){
  const uid=ahUser?.id;if(!uid)return;
- $('app').innerHTML=ahSettingsSub('safety center.','<div class="panel">'+siLegalLinks+'<button onclick="siSafetyDelete()">delete account.</button><div id="siSafetyNotices"></div><div id="siSafetyOwner"></div></div>');
+ const safetyRows=siSafetyRow('people','community guidelines.','/community-guidelines.html')+
+  siSafetyRow('accountGear','terms of service.','/terms-of-service.html')+
+  siSafetyRow('vaultIcon','privacy policy.','/privacy-policy.html')+
+  siSafetyRow('people','blocked members.','siSafetyBlocked(true)')+
+  siSafetyRow('flag','report a concern.','siSafetyConcern()');
+ $('app').innerHTML=ahSettingsSub('safety center.',
+  '<div class="siSafetyCenter"><section aria-labelledby="siSafetyMatters"><h2 id="siSafetyMatters">your safety matters.</h2><div class="siSafetyRows">'+safetyRows+'</div></section>'+
+  '<section aria-labelledby="siAccountSafety"><h2 id="siAccountSafety">account safety.</h2><div class="siSafetyRows">'+siSafetyRow('flag','delete account.','siSafetyDelete()',true)+'</div></section>'+
+  '<div class="panel" id="siSafetyNotices"></div><div class="panel" id="siSafetyOwner"></div></div>');
  const notices=$('siSafetyNotices'), owner=$('siSafetyOwner');
  const results=await Promise.all([ahClient.rpc('si_safety_my_actions'),ahClient.rpc('si_safety_review')]);
  if(uid!==ahUser?.id||!owner.isConnected)return;

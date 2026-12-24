@@ -29,3 +29,11 @@ Development uses Supabase Auth, database, and private profile and wall media buc
 ## Verification
 
 JavaScript syntax checked. Development database migration applied. Disposable transactional checks covered reporting, owner-only access, reporter omission, warnings, appeals, policy fail-closed behavior, friendship blocking, restricted grants and account cleanup. The deletion Edge Function was deployed only to development. No production release.
+
+## Safety Center layout follow-up
+
+The private Safety Center uses stacked, full-width rows. The existing delete confirmation, report intake, and moderation RPCs are unchanged. The blocked-members screen lists outgoing blocks through the existing member-scoped database policy. Display names and unblocking are unavailable there. Report a concern explains how to report an item through the existing flow. A general ticket inbox is unavailable.
+
+A new rolled-back disposable fixture exercised report submission, reporter omission, owner authorization, warning resolution, appeal intake, backend block enforcement, and deletion scope, including session and push-preference cleanup. The physical iPhone dashboard and the live password plus media deletion flow were not retested.
+
+The project conversation confirms all three drafts were approved. The full text still could not be retrieved. The private policy routes retain their existing status text and explicitly flag missing operator information and effective dates. No personal identity or residential address was added.
