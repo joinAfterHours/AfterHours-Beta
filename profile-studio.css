@@ -605,3 +605,53 @@ body[data-page="Friend Profile"] .siSharedPublished .siStudioMock.siHomepageLayo
 .siStudioMock.siHomepageLayout[data-look=midnight][data-post-display=tiles][data-post-columns="3"]{
  --profile-post-cols:3;
 }
+
+/* Profile compositions share member content and controls across each look. */
+.siStudioMock.siHomepageLayout[data-profile-view=page][data-look]>.siProfileIdentityArea{
+ width:100%;box-sizing:border-box;
+}
+.siStudioMock.siHomepageLayout[data-profile-view=page][data-look=lovely] .siProfileWorkspace:has(>.siProfileSidebar){
+ display:grid!important;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start;
+}
+.siHomepageLayout[data-look=lovely] .siProfileSidebar{grid-column:2;grid-row:1}
+.siHomepageLayout[data-look=lovely] .siStudioSectionGrid{grid-column:1;grid-row:1}
+.siStudioMock.siHomepageLayout[data-look=lovely] .siProfileSidebar .siStudioHero{grid-template-columns:minmax(0,1fr)!important}
+.siStudioMock.siHomepageLayout[data-look=lovely] .siProfileSidebar .siProfilePersonalContent{border:0;padding:0}
+.siStudioMock.siHomepageLayout[data-look=throwback] :is(.siProfileIdentityArea,.siStudioSectionGrid>section){
+ border-radius:0!important;border-color:var(--preset-accent);
+}
+.siHomepageLayout[data-look=throwback] .siProfileWorkspace>section{border:1px solid var(--preset-accent);padding:8px}
+.siStudioMock.siHomepageLayout[data-look=personal] .siProfileIdentityArea .siProfileDock{position:static!important;width:100%;padding:0!important}
+.siHomepageLayout[data-look=personal] .siProfilePersonalContent .siSharedTabs{display:grid!important;grid-template-columns:1fr!important}
+.siStudioMock.siHomepageLayout[data-look=hub] .siProfileDock :is(.siSharedTabs,.myshortcuts){
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px!important;padding-block:6px!important;
+}
+.siStudioMock.siHomepageLayout[data-look=hub] .siProfileDock button{border:1px solid var(--homepage-rule)!important;border-radius:8px!important}
+.siProfileCoverArt{
+ min-height:clamp(140px,40cqw,310px);display:grid;align-items:end;
+ background-color:var(--preset-outer);background-size:cover;background-position:center;
+}
+.siProfileCoverArt .siProfileTitleRow{
+ color:white;background:linear-gradient(transparent,#000b);padding:24px 10px 10px;border:0;
+}
+.siHomepageLayout[data-look=cover] .siProfileCoverArt h2{color:white!important}
+.siStudioMock.siHomepageLayout[data-look=cover] .siProfileIdentityArea:has(.siProfileCoverArt){padding:0 0 8px!important;overflow:hidden!important}
+.siStudioMock.siHomepageLayout[data-look=cover] .siProfileIdentityArea:has(.siProfileCoverArt) .siStudioHero{padding-inline:10px!important}
+.siHomepageLayout[data-look=words] .ahSharedRows>article:first-child{column-span:all}
+.siHomepageLayout[data-look=words] :is(.siSharedPostClipping,.siWallSharedPost){margin:8px 0;border-inline-start:2px solid var(--preset-accent);padding-inline:10px}
+.siStudioMock.siHomepageLayout[data-profile-view=page][data-look=offline]:has(>.siProfileDock){
+ display:grid!important;grid-template-columns:minmax(66px,24%) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-items:start;
+}
+.siHomepageLayout[data-profile-view=page][data-look=offline]>.siProfileIdentityArea{grid-column:1/-1}
+.siHomepageLayout[data-profile-view=page][data-look=offline]>.siProfileDock{grid-column:1;grid-row:2}
+.siHomepageLayout[data-profile-view=page][data-look=offline]>.siProfileWorkspace{grid-column:2;grid-row:2}
+.siStudioMock.siHomepageLayout[data-profile-view=page][data-look=offline]>.siProfileDock :is(.siSharedTabs,.myshortcuts){
+ display:flex!important;flex-direction:column;align-items:stretch;counter-reset:offline-tab;
+}
+.siStudioMock.siHomepageLayout[data-profile-view=page][data-look=daydream]>.siProfileIdentityArea{
+ width:min(85%,460px);margin:18px auto!important;
+}
+.siHomepageLayout[data-look=daydream] .siProfileWorkspace>.siStudioSectionGrid{
+ background:var(--preset-panel);border:1px solid var(--homepage-rule);border-radius:14px;padding:10px;
+}
+.siStudioFields details:has(.siCustomSource){border:1px solid var(--studio-line);border-radius:8px;padding:8px}

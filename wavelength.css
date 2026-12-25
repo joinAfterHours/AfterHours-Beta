@@ -167,3 +167,10 @@ body[data-ah-theme="light"] .siWaveBody { color-scheme:light }
   .siWaveBody:is([data-editorial=quiz],[data-editorial=matches]) h2 { animation:wave-headline .2s ease-out }
   @keyframes wave-headline { from {opacity:.4;transform:translateY(3px)} }
 }
+
+.siWaveBody[data-editorial=cover]{padding-block:20px;color:var(--mag-ink)}
+.siWaveWelcome .siWaveArt{width:min(56%,160px)}
+.siWaveBody[data-editorial=quiz] .siWaveProgress{border-block:1px solid var(--wave-line);padding-block:6px}
+.siWaveBody[data-editorial=quiz] .siWaveChoices button[aria-pressed=true]{
+ box-shadow:inset 3px 0 var(--wave-accent);padding-inline-start:10px
+}

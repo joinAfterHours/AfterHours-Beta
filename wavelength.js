@@ -471,7 +471,8 @@ async function home() {
     body.insertAdjacentHTML('afterbegin',waves);
     const headline=make('h3','different lives.',body);
     headline.append(document.createElement('br'),document.createTextNode('similar vibes.'));
-    make('p','a few oddly specific questions. a chance to meet someone who just gets you.',body);
+    const intro=make('p','a few oddly specific questions.',body);
+    intro.append(document.createElement('br'),document.createTextNode('a chance to meet someone who just gets you.'));
     make('small','about 2 minutes · completely optional',body);
     button(body,'find my people.',()=>preferences()).className='siWavePrimary';
     button(body,'skip for now.',exit);
