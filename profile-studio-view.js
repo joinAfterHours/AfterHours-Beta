@@ -586,7 +586,9 @@ function renderProfileDesign({preview,settings,profile={},media,mediaPreview,liv
    if(LOOKS.some(look=>look.look===s.look))mock.dataset.look=s.look;
    if(s.pageWidth)mock.style.setProperty('--studio-profile-width',clamp(s.pageWidth,480,1080,900)+'px');
    if(view==='page'){
-    workspace.append(identity);if(slots.feedLink&&!(lookStartsWithPosts(s.look)&&slots.wall))workspace.append(slots.feedLink);
+    workspace.append(identity);
+    const hasFeedTab=mock.dataset.look&&slots.tabs?.querySelector('[data-profile-route="feed"]');
+    if(slots.feedLink&&!hasFeedTab&&!(lookStartsWithPosts(s.look)&&slots.wall))workspace.append(slots.feedLink);
     if(pinned)moveSectionWithGraphics(pinned,sidebar);
     if(favorites)moveSectionWithGraphics(favorites,sidebar);
     if(sidebar.childElementCount)workspace.append(sidebar);
