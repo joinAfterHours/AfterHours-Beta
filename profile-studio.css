@@ -664,3 +664,23 @@ body[data-page="Friend Profile"] .siSharedPublished .siStudioMock.siHomepageLayo
 .siStudioFontPicker + label input[type=file]{max-width:100%}
 .siStudioFields details:has(.siCustomSource) summary{cursor:pointer;padding-block:6px;font-weight:650}
 .siStudioFields .siCustomSource{font:13px/1.5 ui-monospace,monospace}
+
+/* Keep navigation inside the shared look layout on member profiles and in Studio. */
+.siStudioMock.siHomepageLayout[data-look] .siProfileIdentityArea>.siStudioPortrait{justify-self:center}
+.siStudioMock.siHomepageLayout[data-look] .siProfileDock .siLookTabHint{display:block;font-size:.75em;opacity:.78}
+.siStudioMock.siHomepageLayout[data-look=hub] .siProfileDock .siSharedTabs>button{min-height:56px!important}
+.siStudioMock.siHomepageLayout[data-look=personal] .siProfilePersonalContent .siSharedTabs{counter-reset:portfolio-route}
+.siStudioMock.siHomepageLayout[data-look=personal] .siProfilePersonalContent .siSharedTabs>button{
+ counter-increment:portfolio-route;justify-content:flex-start!important;
+}
+.siStudioMock.siHomepageLayout[data-look=personal] .siProfilePersonalContent .siSharedTabs>button::before{
+ content:counter(portfolio-route,decimal-leading-zero);color:var(--preset-accent);margin-inline-end:4px;
+}
+.siStudioMock.siHomepageLayout[data-look][data-profile-view=feed]{
+ display:flex!important;flex-direction:column;min-height:100%;height:auto!important;overflow:visible!important;
+}
+.siStudioMock.siHomepageLayout[data-look][data-profile-view=feed] .siProfileWorkspace{height:auto!important}
+.siStudioMock.siHomepageLayout[data-look=midnight][data-post-display=tiles] .ahSharedRows{gap:4px}
+.siStudioMock.siHomepageLayout[data-look=words] .ahSharedRows>article:first-of-type .ahSharedBody{
+ font-size:clamp(1rem,2.7cqw,1.4rem);line-height:1.45;
+}

@@ -53,7 +53,21 @@ export function cloneProfileSlots(slots={}) {
  return copies;
 }
 
-function styleSharedControls(slots){
+const lookNavigation={
+ minimal:[['feed','posts.'],['page','about.'],['photos','photos.'],['circle','circle.']],
+ lovely:[['feed','diary.'],['photos','photos.'],['page','about.']],
+ midnight:[['page','All'],['photos','Photos'],['feed','Posts']],
+ throwback:[['page','home'],['feed','blog'],['photos','photos'],['circle','friends']],
+ personal:[['page','Home'],['feed','Journal'],['photos','Photography'],['circle','My people']],
+ hub:[['page','home.','welcome in'],['feed','posts.','my thoughts'],['photos','photos.','little moments'],['circle','circle.','my people'],['answers','ask me.','your questions']],
+ cover:[['feed','posts.'],['page','about.'],['photos','photos.'],['circle','circle.']],
+ words:[['page','The latest'],['feed','Journal'],['photos','Photos']],
+ offline:[['feed','feed'],['page','about'],['photos','photos'],['circle','circle'],['answers','answers']],
+ daydream:[['page','home.'],['feed','posts.'],['photos','photos.'],['circle','circle.']]
+};
+export function lookStartsWithPosts(look){return ['lovely','midnight','words','cover','offline'].includes(look);}
+export function profileLookTab(look,route){return lookNavigation[look]?.find(tab=>tab[0]===route);}
+function styleSharedControls(slots,look){
  const actions=slots.actions,tabs=slots.tabs;
  if(actions){
    actions.classList.remove('ahProfileButtons');actions.classList.add('siSharedActions');
@@ -66,6 +80,19 @@ function styleSharedControls(slots){
  if(tabs){
    tabs.classList.remove('myshortcuts','profiletabs');tabs.classList.add('siSharedTabs');
    for(const el of [tabs,...tabs.querySelectorAll('button,small,svg')])el.removeAttribute('style');
+   for(const [route,label,description] of lookNavigation[look]||[]){
+     const button=tabs.querySelector('[data-profile-route="'+route+'"]');
+     if(!button)continue;
+     const caption=button.querySelector('small');
+     if(caption)caption.textContent=label;
+     button.setAttribute('aria-label',label);
+     button.querySelector('.siLookTabHint')?.remove();
+     if(description){const hint=node('span',description);hint.className='siLookTabHint';button.append(hint);}
+     tabs.append(button);
+   }
+   for(const button of [...tabs.children]){
+     if(!profileLookTab(look,button.dataset.profileRoute))tabs.append(button);
+   }
  }
 }
 
@@ -487,7 +514,7 @@ function renderProfileDesign({preview,settings,profile={},media,mediaPreview,liv
    const sectionGrid=node('div');sectionGrid.className='siStudioSectionGrid';if(s.columns===2)sectionGrid.dataset.columns='2';mock.append(sectionGrid);
    const graphics = profileGraphics(s.graphics);
    const graphicSections = normalizeSections(s.sections).filter(section=>section.visible);
-   for(const entry of graphicSections){if(entry.kind==='about'&&profile.hideAbout||entry.kind==='music'&&profile.hideMusic||entry.kind==='favorites'&&(profile.hideFriends||live&&!slots.favorites&&!profile.showFavorites))continue;if(entry.kind==='wall'&&profile.view!=='feed'&&!profile.sampleLook)continue;if(entry.kind==='pinned'&&!slots.pinned&&live)continue;const heading=entry.title;const content=({about:profile.bio||'no bio yet.',music:'your profile song.',favorites:profile.friendCaption||'your favorite people.',wall:'wall posts are not shown in this draft preview.',pinned:'pin a special wall post to keep it here.'})[entry.kind]||'this section is optional! give it your own name, add text, photos, graphics & more, or remove it from your page completely.';
+   for(const entry of graphicSections){if(entry.kind==='about'&&profile.hideAbout||entry.kind==='music'&&profile.hideMusic||entry.kind==='favorites'&&(profile.hideFriends||live&&!slots.favorites&&!profile.showFavorites))continue;if(entry.kind==='wall'&&profile.view!=='feed'&&!profile.sampleLook&&!(lookStartsWithPosts(s.look)&&slots.wall))continue;if(entry.kind==='pinned'&&!slots.pinned&&live)continue;const heading=entry.title;const content=({about:profile.bio||'no bio yet.',music:'your profile song.',favorites:profile.friendCaption||'your favorite people.',wall:'wall posts are not shown in this draft preview.',pinned:'pin a special wall post to keep it here.'})[entry.kind]||'this section is optional! give it your own name, add text, photos, graphics & more, or remove it from your page completely.';
      const section=node('section');const h=node('h3',heading);h.style.fontFamily=font(s.headingFont,defaults.headingFont)+', sans-serif';h.style.fontSize=clamp(s.headingSize,12,36,18)+'px';h.style.fontWeight=clamp(s.headingWeight,100,900,600);h.style.letterSpacing=clamp(s.headingSpacing,-3,8,0)+'px';h.style.textShadow=s.headingShadow?'1px 2px 3px #0004':'none';
      const style={...s,...(s.sectionStyles?.[entry.id]||{})};section.style.setProperty('--homepage-card-bg',hex(style.panel,defaults.panel));section.style.background=studioBackground(style.panelMode,style.panel,style.panelSecond,style.panelAngle,style.panelScale,style.opacity);
      section.style.border=clamp(style.borderWidth,0,8,1)+'px '+(['none','solid','dashed','dotted','double'].includes(style.borderStyle)?style.borderStyle:'solid')+' '+hex(style.accent,defaults.accent);
@@ -518,7 +545,7 @@ function renderProfileDesign({preview,settings,profile={},media,mediaPreview,liv
    if(!personal.childElementCount)hero.classList.add('siProfilePhotoOnly');
    if(slots.stamps&&!s.plainDefault)titleRow.append(slots.stamps);
    if(slots.actions)identity.append(slots.actions);
-   styleSharedControls(slots);
+   styleSharedControls(slots,s.look);
    const studio=slots.studioAction||slots.actions?.querySelector('.siPrimaryProfileAction');
    if(studio){studio.classList.add('siHomepageStudioAction');titleRow.append(studio)}
    if(slots.actions&&!slots.actions.childElementCount)slots.actions.remove();
@@ -561,7 +588,7 @@ function renderProfileDesign({preview,settings,profile={},media,mediaPreview,liv
    }
    let dock=null;if(slots.tabs){dock=node('div');dock.className='siProfileDock';dock.append(slots.tabs)}
    const look=s.look;
-   const hasLookLayout=view==='page'&&Boolean(mock.dataset.look);
+   const hasLookLayout=Boolean(mock.dataset.look);
    if(hasLookLayout&&['minimal','midnight','daydream','words'].includes(look)&&hero.dataset.photoSide==='center'){
      identity.prepend(frame);
    }
@@ -569,7 +596,7 @@ function renderProfileDesign({preview,settings,profile={},media,mediaPreview,liv
      sidebar.prepend(identity);
      if(!sidebar.isConnected&&sidebar.parentElement!==workspace)workspace.prepend(sidebar);
    }
-   if(hasLookLayout&&look==='throwback'&&favorites)workspace.prepend(favorites);
+   if(hasLookLayout&&view==='page'&&look==='throwback'&&favorites)workspace.prepend(favorites);
    if(hasLookLayout&&look==='personal'&&dock){
      personal.append(dock);
      hero.classList.remove('siProfilePhotoOnly');
@@ -585,7 +612,7 @@ function renderProfileDesign({preview,settings,profile={},media,mediaPreview,liv
      look==='lovely'&&identity.parentElement===sidebar?[dock,workspace]:
      [identity,look==='personal'?null:dock,workspace];
    mock.replaceChildren(...layout.filter(Boolean));preview.append(mock);bindProfileDock(preview,live);
-   const backdrop=node('div');backdrop.className='siFixedProfileBackdrop';backdrop.setAttribute('aria-hidden','true');const syncBackground=()=>{backdrop.style.background=preview.style.background;backdrop.style.backgroundSize=preview.style.backgroundSize;backdrop.style.backgroundPosition=preview.style.backgroundPosition;};syncBackground();preview.prepend(backdrop);if(!s.wallpaperPath&&(s.defaultProfile&&!s.plainDefault||profile.sampleLook&&s.look==='daydream')&&validProfileImage(profile.wallpaperUrl)){const paper=node('img');paper.src=profile.wallpaperUrl;paper.alt='';paper.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover';paper.style.opacity=clamp(profile.wallpaperOpacity,0,1,.35);paper.style.objectPosition=['top','center','bottom'].includes(profile.wallpaperPosition)?profile.wallpaperPosition:'center';backdrop.append(paper)}if(s.wallpaperPath)media.url(s.wallpaperPath).then(url=>{if(backdrop.isConnected&&preview.dataset.wallpaperPath===s.wallpaperPath){const layer=node('div');layer.className='siStudioWallpaperLayer';
+   const backdrop=node('div');backdrop.className='siFixedProfileBackdrop';backdrop.setAttribute('aria-hidden','true');const syncBackground=()=>{backdrop.style.background=preview.style.background;backdrop.style.backgroundSize=preview.style.backgroundSize;backdrop.style.backgroundPosition=preview.style.backgroundPosition;};syncBackground();preview.prepend(backdrop);if(!s.wallpaperPath&&(s.defaultProfile&&!s.plainDefault||s.look==='daydream')&&validProfileImage(profile.wallpaperUrl)){const paper=node('img');paper.src=profile.wallpaperUrl;paper.alt='';paper.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover';paper.style.opacity=clamp(profile.wallpaperOpacity,0,1,.35);paper.style.objectPosition=['top','center','bottom'].includes(profile.wallpaperPosition)?profile.wallpaperPosition:'center';backdrop.append(paper)}if(s.wallpaperPath)media.url(s.wallpaperPath).then(url=>{if(backdrop.isConnected&&preview.dataset.wallpaperPath===s.wallpaperPath){const layer=node('div');layer.className='siStudioWallpaperLayer';
  const fit=['contain','repeat'].includes(s.wallpaperFit)?s.wallpaperFit:'cover';
  layer.style.backgroundImage='url('+JSON.stringify(url)+')';
  layer.style.backgroundRepeat=fit==='repeat'?'repeat':'no-repeat';
