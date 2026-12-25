@@ -45,6 +45,7 @@ function view(title) {
   body.classList.remove('siWaveWelcome');
   const heading = make('h2', title, body);
   heading.tabIndex = -1;
+  body.dataset.editorial=title==='same wavelength.'?'cover':title.includes('people.')||title.includes('chemistry.')?'matches':'inside';
   heading.focus({preventScroll:true});
   document.getElementById('app').scrollTop = 0;
   return body;
@@ -262,6 +263,7 @@ function question(q, title, next, back, progress) {
     bar.setAttribute('aria-label','quiz progress');
   }
   make('small',title,meta);
+  body.dataset.editorial='quiz';
   body.prepend(meta);
   const saved = state.answers[q.id];
   const selected = new Set(saved?.values || []);

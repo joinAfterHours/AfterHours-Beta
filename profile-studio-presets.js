@@ -13,5 +13,10 @@ const rows=[
 ['main character','#d4d3d1','#f8f7f5','#252525','#77736e','Playfair Display','Space Grotesk','Urbanist','square','solid',0,'minimal','none'],
 ['pixel paradise','#c5b9e6','#f3eeff','#534477','#927ac2','Courier Prime','Space Grotesk','Courier Prime','square','solid',0,'cassette','pixel checker']
 ];
-export const PRESETS=Object.freeze(rows.map(([name,outer,panel,ink,accent,nameFont,headingFont,bodyFont,photoShape,borderStyle,radius,player,pattern])=>Object.freeze({name,outer,panel,ink,accent,nameFont,headingFont,bodyFont,photoShape,borderStyle,radius,player,pattern})));
+const design = {
+ 'classic y2k': {photoSide:'right',sidebarSide:'left',postDisplay:'tiles',postColumns:'3',backgroundMode:'checker',backgroundSecond:'#f8dcef',backgroundScale:24,player:'the mixtape'},
+ 'after dark': {photoSide:'banner',sidebarSide:'right',postDisplay:'masonry',postColumns:'2',backgroundMode:'gradient',backgroundSecond:'#3a2543',backgroundAngle:142,player:'vinyl record'},
+ 'hopeless romantic': {photoSide:'center',sidebarSide:'below',postDisplay:'cards',postColumns:'2',backgroundMode:'floral',backgroundSecond:'#bd8499',backgroundScale:38,player:'little music box'}
+};
+export const PRESETS=Object.freeze(rows.map(([name,outer,panel,ink,accent,nameFont,headingFont,bodyFont,photoShape,borderStyle,radius,player,pattern])=>Object.freeze({name,outer,panel,ink,accent,nameFont,headingFont,bodyFont,photoShape,borderStyle,radius,player,pattern,...design[name]})));
 export const MUSIC_PLAYERS=Object.freeze(['vinyl record','the mixtape','compact disc','little music box','retro mp3','heart player','mini boombox','less is more','pixel player','soundwave','album artwork','floating glass']);

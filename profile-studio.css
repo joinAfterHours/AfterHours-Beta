@@ -452,3 +452,56 @@ body[data-page="Friend Profile"] .siSharedPublished .siStudioMock.siHomepageLayo
  .siStudioBody:has(.siStudioDrawer:not([data-size=collapsed])) .siStudioPreview .siPinnedProfileCard{max-height:none;overflow:visible!important}
  .siStudioBody:has(.siStudioDrawer:not([data-size=collapsed])) .siStudioPreview .siProfileWorkspace{flex:none;overflow:visible!important}
 }
+
+/* Keep the editing surface and the live profile in separate scroll regions. */
+.siStudioShell[open] { height:var(--si-visible-height,100dvh);top:var(--si-visible-top,0px);bottom:auto }
+.siStudioShell .siStudioPreview:has(.siHomepageLayout) { overflow:auto!important;display:block!important }
+.siStudioShell .siStudioPreview .siStudioMock.siHomepageLayout { height:auto!important;min-height:100%!important;overflow:visible!important }
+.siStudioShell .siStudioPreview .siProfileWorkspace { overflow:visible!important }
+.siStudioShell .siStudioTabs { display:block;overflow:visible;padding:5px 8px }
+.siStudioToolGrid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px }
+.siStudioShell .siStudioToolGrid button { white-space:normal;padding:4px;min-height:36px }
+.siStudioTools { margin-top:5px }
+.siStudioTools summary { padding:5px;cursor:pointer }
+.siStudioTools input { width:100%;box-sizing:border-box;font:inherit;padding:6px;margin-bottom:5px }
+.siStudioShell .siStudioDrawer { overflow:hidden }
+.siStudioShell .siStudioTabs:has(details[open]) { max-height:45%;overflow:auto }
+.siStudioShell .siGraphicGallery button { background:#e9e3ec!important;color:#231e27!important }
+.siStudioMock.siHomepageLayout[style*="--studio-profile-width"] { max-width:var(--studio-profile-width)!important }
+.siHomepageLayout [data-photo-side=center],.siHomepageLayout [data-photo-side=banner] { display:flex!important;flex-direction:column;align-items:center }
+.siHomepageLayout [data-photo-side=banner] .siProfilePhotoColumn { width:100%;padding:12px;background:var(--preset-outer);align-items:center }
+.siHomepageLayout [data-photo-side=center] .siProfilePersonalContent,.siHomepageLayout [data-photo-side=banner] .siProfilePersonalContent { width:100% }
+:is(.siSharedPublished,.siStudioPreview) .siStudioMock.siHomepageLayout .siProfileTitleRow .siHomepageStudioAction {
+ background:var(--preset-accent)!important;color:#161218!important;border:1px solid #ffffff70!important;
+ border-radius:8px!important;min-height:40px!important;padding:6px 9px!important
+}
+.siHomepageStudioAction::before { content:"✎";margin-right:.4em }
+.siHomepageLayout[data-post-display=cards] .ahSharedRows,
+.siHomepageLayout[data-post-display=tiles] .ahSharedRows {
+ display:grid!important;grid-template-columns:repeat(var(--profile-post-cols,2),minmax(0,1fr));align-items:start;gap:7px
+}
+.siHomepageLayout[data-post-display=tiles] .ahSharedRows>article { min-height:0;aspect-ratio:1;overflow:auto }
+.siHomepageLayout[data-post-display=masonry] .ahSharedRows { display:block!important;columns:var(--profile-post-cols,2);column-gap:8px }
+.siHomepageLayout[data-post-display=masonry] .ahSharedRows>article { break-inside:avoid;margin-bottom:8px }
+.siHomepageLayout[data-post-display=cards] .ahSharedRows>article { padding:7px!important }
+@container si-profile (min-width:650px) {
+ .siHomepageLayout[data-post-columns="3"] { --profile-post-cols:3 }
+ .siHomepageLayout[data-profile-view=page]:is([data-sidebar-side=left],[data-sidebar-side=right]) .siProfileWorkspace:has(.siProfileSidebar) {
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(140px,27%);align-content:start
+ }
+ .siHomepageLayout[data-profile-view=page][data-sidebar-side=left] .siProfileWorkspace:has(.siProfileSidebar) { grid-template-columns:minmax(140px,27%) minmax(0,1fr) }
+ .siHomepageLayout .siProfileWorkspace:has(.siProfileSidebar) > :is(.siProfileIdentityArea,.siHomeFeedLink) { grid-column:1/-1 }
+ .siHomepageLayout[data-sidebar-side=right] .siProfileSidebar { grid-column:2;grid-row:3 }
+ .siHomepageLayout[data-sidebar-side=right] .siStudioSectionGrid { grid-column:1;grid-row:3 }
+}
+@container si-profile (max-width:359px) {
+ .siHomepageLayout { --profile-post-cols:1 }
+}
+.siStudioShell[open] { grid-template-rows:auto minmax(0,1fr) auto }
+.siStudioShell[data-visitor-preview=true] { grid-template-rows:auto minmax(0,1fr) }
+.siStudioShell[data-visitor-preview=true] > .siStudioActions { display:none }
+.siStudioShell > .siStudioActions { padding:5px 8px max(5px,env(safe-area-inset-bottom));background:var(--studio-bg) }
+.siStudioShell > .siStudioActions button { min-height:36px;padding:5px 8px }
+.siSettingsGroup { margin:12px 0 }
+.siSettingsGroup h2 { font-size:14px;margin:0 0 4px }
+.siSettingsGroup .ahSettingRow { margin-block:2px;padding-block:6px }

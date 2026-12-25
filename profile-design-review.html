@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Socialish profile design review</title>
+<link rel="stylesheet" href="./profile-studio.css">
+<style>
+body{margin:0;padding:18px;background:#17171b;color:#f6eef3;font:16px Urbanist,system-ui,sans-serif}
+main{max-width:1050px;margin:auto}h1{font-size:clamp(25px,6vw,41px)}label{display:inline-grid;gap:4px;margin:4px 6px 8px 0}select{font:inherit;padding:7px;border-radius:7px}.reviewCanvas{height:70vh;max-width:none!important}article{background:var(--preset-panel);padding:9px;margin-bottom:8px;border-radius:8px}article p{margin:.4em 0}
+</style>
+</head>
+<body><main>
+<h1>make it yours.</h1>
+<p>Try profile layouts on a sample page. Switch to posts to see the feed, tiles and masonry.</p>
+<label>theme<select id="theme"></select></label>
+<label>view<select id="view"><option>page</option><option>feed</option></select></label>
+<label>photo position<select id="photo"><option value="">theme default</option><option>left</option><option>right</option><option>center</option><option>banner</option></select></label>
+<label>post arrangement<select id="posts"><option value="">theme default</option><option>feed</option><option>cards</option><option>tiles</option><option>masonry</option></select></label>
+<div id="sample" class="siSharedPublishedPreview reviewCanvas"></div>
+</main>
+<script type="module">
+import {PRESETS} from './profile-studio-presets.js';
+import {renderProfileDesign} from './profile-studio-view.js';
+const [theme,view,photo,posts,sample]=['theme','view','photo','posts','sample'].map(id=>document.getElementById(id));
+for(const preset of PRESETS)theme.add(new Option(preset.name+'.',preset.name));
+function render(){
+  const settings={...PRESETS.find(preset=>preset.name===theme.value)};
+  if(photo.value)settings.photoSide=photo.value;
+  if(posts.value)settings.postDisplay=posts.value;
+  const wall=document.createElement('div');wall.className='ahSharedWall';
+  const rows=document.createElement('div');rows.className='ahSharedRows';wall.append(rows);
+  for(const [title,message] of [
+    ['a good saturday.','Thrifted a tiny silver frame that looks like it belongs in a dollhouse.'],
+    ['currently reading.','I’m halfway through a mystery with exactly one reliable character. It might be the cat.'],
+    ['camera roll.','Rain on the windshield and the pink sign at the diner.'],
+    ['three things lately.','Orange soda, library holds, and suddenly knowing how to make really good toast.'],
+    ['tell me yours.','What’s the weirdest thing you keep in your bag?'],
+    ['late-night plans.','Make a playlist. Ignore the mess on my desk. Color-code the playlist anyway.']
+  ]){
+    const article=document.createElement('article'),heading=document.createElement('strong'),body=document.createElement('p');
+    heading.textContent=title;body.textContent=message;article.append(heading,body);rows.append(article);
+  }
+  renderProfileDesign({preview:sample,settings,profile:{name:'Mara',bio:'late-night playlists, rain on the windows, and ten library books due on the same day.',view:view.value},slots:{wall}});
+}
+for(const input of [theme,view,photo,posts])input.addEventListener('change',render);
+render();
+</script></body></html>
