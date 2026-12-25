@@ -135,12 +135,7 @@ function render(){
   }
   const mock=renderProfileDesign({preview:sample,settings,profile:{name:'Alex Morgan',avatar:photos.portrait,wallpaperUrl:photos.coast,sampleLook:true,songTitle:'songs for insomniacs',bio:'late-night playlists, rain on the windows, and ten library books due on the same day.',view:'page'},slots:{wall,tabs,meta,favorites,actions,content}});
   mock.dataset.reviewSection=current;
-  if(editorial){
-    const masthead=node('div','the alex edit.');
-    masthead.className='siReviewMasthead';
-    masthead.append(node('small','little things, lately.'));
-    mock.querySelector('.siProfileIdentityArea')?.replaceChildren(masthead);
-  }
+
 }
 theme.addEventListener('change',()=>{selected='';render();});
 for(const input of [photo,posts])input.addEventListener('change',render);

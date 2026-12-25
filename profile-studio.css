@@ -1,3 +1,4 @@
+@import url('./profile-look-composition.css');
 /* Scoped to the new studio; does not alter site navigation or existing editor. */
 .siStudioShell{--studio-bg:#f1ede5;--studio-ink:#282828;--studio-line:#d8d0c4;position:fixed;inset:0;z-index:1000;width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;background:var(--studio-bg);color:var(--studio-ink);font:14px Urbanist,system-ui,sans-serif;overflow:hidden}
 .siStudioShell[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
@@ -66,13 +67,15 @@
 .siStudioShell[data-theme=dark] .siStudioStatus{color:#aaa6a0}
 .siStudioShell[data-theme=dark] .siStudioActions button:last-child{background:#eeeae5;color:#181819}
 .siStudioTopTools{display:flex;gap:5px}
-.siStudioPresetGallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.siStudioPresetGallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:8px}
+.siStudioPresetGallery>button{display:block;text-align:left;min-width:0;white-space:normal;overflow-wrap:anywhere;height:auto;line-height:1.35;padding:9px}
+.siStudioPresetGallery>button strong{display:block}
 .siStudioShell .siStudioPresetTile{display:grid;gap:5px;text-align:left;white-space:normal;padding:5px;margin:0;font-size:11px;min-width:0}
 .siStudioPresetThumb{display:grid;grid-template-columns:25% 1fr;grid-template-rows:15px 18px 12px;gap:3px;padding:6px;border-radius:5px;overflow:hidden}
 .siStudioPresetHead{grid-column:1/-1;font-weight:800;font-size:11px;line-height:1}
 .siStudioPresetPhoto{background:var(--tile-accent);grid-row:2/4}
 .siStudioPresetLine,.siStudioPresetThumb>span:last-child{background:var(--tile-panel);border:1px solid var(--tile-accent);border-radius:2px}
-.siStudioShell[data-theme=dark] .siStudioPreview{color-scheme:light}
+.siStudioShell[data-theme=dark] .siStudioPreview{color-scheme:dark}
 
 .siStudioHero{display:flex;align-items:center;gap:14px;padding:12px;background:var(--preset-panel);border-radius:inherit}
 .siStudioHero h2{margin:0;min-width:0;overflow-wrap:anywhere}
@@ -100,7 +103,7 @@
 .siStudioPresetThumb{min-height:70px}
 .siStudioShell .siStudioMusicMock{display:grid;gap:4px;max-width:100%}
 .siStudioShell .siStudioMusicMock progress{width:100%;accent-color:var(--preset-accent)}
-@media(max-width:700px){.siStudioShell .siStudioPreview{padding-bottom:calc(48dvh + 12px)}.siStudioBody:has(.siStudioDrawer[data-size=collapsed]) .siStudioPreview{padding-bottom:56px}.siStudioBody:has(.siStudioDrawer[data-size=expanded]) .siStudioPreview{padding-bottom:89dvh}}
+
 
 .siStudioFontPicker{display:grid;gap:8px;min-width:0}
 .siStudioFontTargets{display:flex;gap:5px}
