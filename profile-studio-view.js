@@ -1,3 +1,4 @@
+import {customProfilePanel} from './profile-studio-custom.js';
 import {createStudioMedia} from './profile-studio-media.js';
 import {FONT_CATALOG,TYPOGRAPHY_DEFAULTS} from './profile-studio-fonts.js';
 import {
@@ -22,7 +23,7 @@ function studioBackground(mode,a,b,angle=45,size=24,opacity=100){a=hex(a,'#faf8f
 
 function musicSource(raw){try{const u=new URL(raw);if(u.protocol!=='https:'||u.username||u.password)return null;const host=u.hostname.toLowerCase();if(host==='open.spotify.com'){const m=u.pathname.match(/^\/(?:intl-[a-z]+\/)?track\/([A-Za-z0-9]{22})\/?$/);if(m)return {provider:'Spotify',id:m[1],embed:'https://open.spotify.com/embed/track/'+m[1]}}if(['www.youtube.com','youtube.com','m.youtube.com','youtu.be'].includes(host)){const id=host==='youtu.be'?u.pathname.slice(1):u.searchParams.get('v')||u.pathname.match(/^\/shorts\/([^/]+)$/)?.[1];if(/^[A-Za-z0-9_-]{11}$/.test(id||''))return {provider:'YouTube',id,embed:'https://www.youtube-nocookie.com/embed/'+id}}if(host==='music.apple.com'&&/^\/[a-z]{2}\/album\//.test(u.pathname)&&/^\d+$/.test(u.searchParams.get('i')||''))return {provider:'Apple Music',id:u.pathname+'?i='+u.searchParams.get('i'),embed:'https://embed.music.apple.com'+u.pathname+'?i='+u.searchParams.get('i')};if(host==='soundcloud.com'&&/^\/[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+\/?$/.test(u.pathname))return {provider:'SoundCloud',id:u.pathname,embed:'https://w.soundcloud.com/player/?url='+encodeURIComponent('https://soundcloud.com'+u.pathname)+'&auto_play=false'};return null}catch{return null}}
 function savedMusicSource(s){if(s.musicProvider==='Spotify')return musicSource('https://open.spotify.com/track/'+s.musicId);if(s.musicProvider==='YouTube')return musicSource('https://youtu.be/'+s.musicId);if(s.musicProvider==='Apple Music')return musicSource('https://music.apple.com'+s.musicId);if(s.musicProvider==='SoundCloud')return musicSource('https://soundcloud.com'+s.musicId);return null}
-const categories=['structure','colors','layouts','typography','backgrounds','profile photo','borders','shadows','opacity','graphics','sections','music'];
+const categories=['structure','colors','layouts','typography','backgrounds','profile photo','borders','shadows','opacity','graphics','sections','music','advanced'];
 const node=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n};
 const button=(text,fn)=>{const b=node('button',text);b.type='button';b.onclick=fn;return b};
 const hex=(v,f)=>/^#[0-9a-f]{6}$/i.test(v||'')?v:f;
@@ -145,7 +146,35 @@ export async function openProfileStudio({client,userId,initial={},profile={},slo
      input.value=s[key]??({photoSide:'left',sidebarSide:'below',postDisplay:'feed',postColumns:'2',pageWidth:900})[key]??'';input.onchange=()=>set(key,type==='range'?Number(input.value):input.value);if(type==='range'||type==='color')input.oninput=input.onchange;
      if(type==='range'){const value=node('span',String(input.value));value.className='siStudioRangeValue';const update=input.oninput;input.oninput=()=>{value.textContent=input.value;update()};l.append(value)}l.append(input);fields.append(l);
    }
-   if(category==='structure'){
+   if(category==='advanced'){
+     fields.append(node('h3','custom profile section.'));
+     fields.append(node('p','Use basic HTML and scoped CSS for a static section. Links, scripts, forms and external files are unavailable.'));
+     const feedback=node('p');feedback.setAttribute('role','status');
+     for(const [key,label] of [['customHtml','HTML'],['customCss','CSS']]){
+       const wrap=node('label',label),input=node('textarea');
+       input.maxLength=2000;input.rows=5;input.spellcheck=false;input.value=s[key]||'';input.className='siCustomSource';
+       const inspect=node('details'),colored=node('pre');
+       inspect.className='siCustomSyntax';inspect.append(node('summary','syntax preview'),colored);
+       const paintCode=()=>{
+         const tokens=key==='customHtml'?/(<[^>]*>)/g:/([.#]?[a-z-]+(?=\s*[:{])|#[a-f0-9]{3,8}|[{};])/gi;
+         colored.replaceChildren();
+         input.value.split(tokens).forEach((value,index)=>{
+           if(index%2===0)colored.append(document.createTextNode(value));
+           else colored.append(node('mark',value));
+         });
+       };
+       paintCode();
+       input.oninput=()=>{
+         paintCode();
+         set(key,input.value);
+         const current=get();feedback.textContent=customProfilePanel(current.customHtml,current.customCss).notes.join(' ');
+       };
+       wrap.append(input);fields.append(wrap,inspect);
+     }
+     fields.append(feedback,button('clear custom section',()=>{
+       state.replace({...state.settings,studioStyle:{...get(),customHtml:'',customCss:''}});controls();
+     }));
+   }else if(category==='structure'){
      field('profile photo position','photoSide','select',['left','right','center','banner']);
      field('sidebar position','sidebarSide','select',['below','left','right']);
      field('post display','postDisplay','select',['feed','cards','tiles','masonry']);
@@ -318,7 +347,7 @@ export async function openProfileStudio({client,userId,initial={},profile={},slo
    try{await state.close({discard});d.close();d.remove();cleanupViewport()}catch(e){status.textContent=studioFailure('close studio',e,'your draft changes are still here. try closing again.');busy=false}
  }
  d.dataset.theme='dark';try{if(localStorage.getItem('siStudioTheme')==='light')d.dataset.theme='light'}catch{}const themeBtn=button(d.dataset.theme==='dark'?'light mode':'dark mode',()=>{d.dataset.theme=d.dataset.theme==='dark'?'light':'dark';themeBtn.textContent=d.dataset.theme==='dark'?'light mode':'dark mode';try{localStorage.setItem('siStudioTheme',d.dataset.theme)}catch{}});const topTools=node('div');topTools.className='siStudioTopTools';const visitorBtn=button('full preview',()=>{const enabled=d.dataset.visitorPreview!=='true';d.dataset.visitorPreview=String(enabled);visitorBtn.textContent=enabled?'back to editing':'full preview';visitorBtn.setAttribute('aria-pressed',String(enabled));drawer.inert=enabled;preview.scrollTop=0;});visitorBtn.setAttribute('aria-pressed','false');topTools.append(themeBtn,visitorBtn,button('close',()=>close()));top.append(node('h2','make it yours.'),topTools);
- const labels={structure:'page structure & posts',colors:'colors & surfaces',layouts:'layouts',typography:'typography',backgrounds:'backgrounds','profile photo':'profile card',borders:'borders',shadows:'shadows',opacity:'transparency',graphics:'graphics',sections:'profile sections',music:'music player'};
+ const labels={structure:'page structure & posts',colors:'colors & surfaces',layouts:'layouts',typography:'typography',backgrounds:'backgrounds','profile photo':'profile card',borders:'borders',shadows:'shadows',opacity:'transparency',graphics:'graphics',sections:'profile sections',music:'music player',advanced:'advanced HTML / CSS'};
  function selectCategory(next){
    scrollByCategory.set(category,fields.scrollTop);category=next;
    if(drawer.dataset.size==='collapsed')drawer.dataset.size='half';
@@ -413,6 +442,11 @@ function renderProfileDesign({preview,settings,profile={},media,mediaPreview,liv
     if(pinned)moveSectionWithGraphics(pinned,sidebar);
     if(favorites)moveSectionWithGraphics(favorites,sidebar);
     if(sidebar.childElementCount)workspace.append(sidebar);
+    if(s.customHtml){
+     const custom=node('section');custom.className='siCustomProfile';
+     custom.append(node('small','member-designed section'),customProfilePanel(s.customHtml,s.customCss).frame);
+     sectionGrid.append(custom);
+    }
     if(sectionGrid.childElementCount)workspace.append(sectionGrid);
    }else if(view==='feed'){
     if(wall){wall.classList.add('siHomeActivitySection');wall.querySelector(':scope > h3')?.remove();workspace.append(wall)}

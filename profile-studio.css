@@ -505,3 +505,8 @@ body[data-page="Friend Profile"] .siSharedPublished .siStudioMock.siHomepageLayo
 .siSettingsGroup { margin:12px 0 }
 .siSettingsGroup h2 { font-size:14px;margin:0 0 4px }
 .siSettingsGroup .ahSettingRow { margin-block:2px;padding-block:6px }
+.siCustomSource{font:16px/1.45 ui-monospace,monospace;color:inherit;background:var(--studio-bg);border:1px dotted var(--studio-line);border-radius:6px;padding:7px}
+.siCustomProfile iframe{width:100%;height:190px;border:1px solid currentColor;border-radius:6px;background:white;color-scheme:light;pointer-events:none}
+.siCustomProfile>small{display:block;margin-bottom:4px}
+.siCustomSyntax pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,monospace}
+.siCustomSyntax mark{background:transparent;color:light-dark(#774481,#f4aee7)}

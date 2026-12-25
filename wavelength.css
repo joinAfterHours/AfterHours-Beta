@@ -4,7 +4,7 @@
   --wave-line: var(--si-ui-line,color-mix(in srgb,currentColor 20%,transparent));
   --wave-tint: color-mix(in srgb,var(--wave-accent) 18%,transparent);
   color: var(--wave-ink);
-  font-family: var(--si-site-font,Outfit),system-ui,sans-serif;
+  font-family: var(--si-ui-font,Urbanist),system-ui,sans-serif;
 }
 .siWaveExplore [hidden] { display:none!important }
 .siWaveHero,.siWaveWelcome {
