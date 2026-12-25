@@ -511,3 +511,74 @@ body[data-page="Friend Profile"] .siSharedPublished .siStudioMock.siHomepageLayo
 .siCustomSyntax pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,monospace}
 .siCustomSyntax mark{background:transparent;color:light-dark(#774481,#f4aee7)}
 .siStudioWallpaperLayer{position:absolute;inset:0;pointer-events:none}
+
+/* Look structure uses the same live content nodes and retains existing controls. */
+.siHomepageLayout[data-post-columns="1"]{--profile-post-cols:1}
+.siHomepageLayout[data-post-display=journal] .ahSharedRows>article{
+ background:transparent!important;border:0!important;border-bottom:1px solid var(--preset-accent)!important;border-radius:0!important;padding:11px 3px!important
+}
+.siHomepageLayout[data-look] .siProfileTitleRow h2{color:var(--look-name,var(--preset-ink))!important}
+.siHomepageLayout[data-look] .siProfileWorkspace h3{color:var(--look-heading,var(--preset-ink))}
+.siHomepageLayout[data-look][style*="--look-body"] .siProfileWorkspace p{color:var(--look-body)}
+.siHomepageLayout[data-look][style*="--look-username"] .siProfilePhotoColumn small{color:var(--look-username)}
+.siHomepageLayout[data-look][style*="--look-link"] .siProfileWorkspace a{color:var(--look-link)}
+.siHomepageLayout[data-look][style*="--look-button"] .siProfileWorkspace button{color:var(--look-button)}
+.siHomepageLayout[data-look][style*="--look-border"] .siStudioSectionGrid>section{border-color:var(--look-border)!important}
+.siHomepageLayout[data-look=minimal] .siProfileIdentityArea{max-width:550px;margin-inline:auto;text-align:center}
+.siHomepageLayout[data-look=minimal] .siStudioSectionGrid>section{border:0!important}
+.siHomepageLayout[data-look=lovely] .siProfileTitleRow{border-top:5px solid var(--preset-accent);padding-block:16px}
+.siHomepageLayout[data-look=lovely] .siStudioSectionGrid>section{border-inline:none!important;border-radius:0!important}
+.siHomepageLayout[data-look=midnight] .siProfileIdentityArea{text-align:center}
+.siHomepageLayout[data-look=midnight] .ahSharedRows{gap:3px}
+.siHomepageLayout[data-look=throwback] .siStudioSectionGrid>section>h3,
+.siHomepageLayout[data-look=throwback] .siProfileSidebar section>h3{background:var(--preset-accent);color:#262021;padding:4px 7px;border-radius:0}
+.siHomepageLayout[data-look=throwback] .siProfilePhotoColumn{border:1px solid var(--preset-accent);padding:5px}
+.siHomepageLayout[data-look=personal] .siProfileIdentityArea{max-width:780px;margin:auto}
+.siHomepageLayout[data-look=personal] .siProfileIdentityArea .siStudioHero{align-items:center}
+.siHomepageLayout[data-look=hub] .siProfileTitleRow{border-bottom:2px solid var(--preset-accent)}
+.siHomepageLayout[data-look=hub] .siProfileDock{border-radius:10px;overflow:hidden}
+.siHomepageLayout[data-look=cover] .siProfileIdentityArea{position:relative;padding-top:42px!important;background:linear-gradient(160deg,var(--preset-outer),var(--preset-panel))!important}
+.siHomepageLayout[data-look=cover] [data-photo-side=banner] .siProfilePhotoColumn{background:transparent}
+.siHomepageLayout[data-look=words] .siProfileTitleRow{
+ justify-content:center;text-align:center;border-block:1px solid var(--preset-accent);padding-block:8px
+}
+.siHomepageLayout[data-look=words] .siStudioSectionGrid>section{border-inline:none!important}
+.siHomepageLayout[data-look=offline] .siProfileTitleRow h2{font-size:clamp(30px,9vw,68px)!important}
+.siHomepageLayout[data-look=offline] .siProfileDock button{counter-increment:offline-tab}
+.siHomepageLayout[data-look=offline] .siProfileDock button::before{content:counter(offline-tab,decimal-leading-zero) ' ';color:var(--preset-accent)}
+.siHomepageLayout[data-look=daydream] .siProfileIdentityArea{
+ max-width:560px;margin:12px auto!important;border:1px solid var(--preset-accent);border-radius:20px;box-shadow:0 8px 28px #3d255834
+}
+.siHomepageLayout[data-look=daydream] .siProfileDock{border-radius:99px;margin-inline:auto}
+.siStudioPresetGallery button small{display:block;font-size:12px;line-height:1.3;margin-top:5px}
+@container si-profile (min-width:450px){
+ .siHomepageLayout[data-look=midnight][data-post-columns="3"]{--profile-post-cols:3}
+ .siHomepageLayout[data-look=words] .ahSharedRows{columns:2;column-gap:16px}
+ .siHomepageLayout[data-look=words] .ahSharedRows>article{break-inside:avoid}
+}
+@container si-profile (min-width:650px){
+ .siHomepageLayout[data-look=offline] .siProfileDock .siSharedTabs,
+ .siHomepageLayout[data-look=personal] .siProfileDock .siSharedTabs{justify-content:flex-start}
+}
+.siHomepageLayout[data-post-display=tiles] .ahSharedRows>article[data-expanded=true]{
+ grid-column:1/-1;aspect-ratio:auto;overflow:visible
+}
+.siExpandTile{display:none}
+.siHomepageLayout[data-post-display=tiles] .siExpandTile{display:block;font-size:12px;margin-bottom:5px}
+@container si-profile (min-width:650px){
+ .siStudioMock.siHomepageLayout:is([data-look=personal],[data-look=offline]):has(>.siProfileDock){
+  display:grid!important;grid-template-columns:minmax(110px,20%) minmax(0,1fr);grid-template-rows:minmax(0,1fr)
+ }
+ .siStudioMock.siHomepageLayout:is([data-look=personal],[data-look=offline])>.siProfileDock{
+  grid-column:1;align-self:start;margin:0!important
+ }
+ .siStudioMock.siHomepageLayout:is([data-look=personal],[data-look=offline])>.siProfileWorkspace{grid-column:2}
+ .siStudioMock.siHomepageLayout:is([data-look=personal],[data-look=offline])>.siProfileDock :is(.siSharedTabs,.myshortcuts){
+  display:flex!important;flex-direction:column;align-items:stretch;overflow:visible
+ }
+ .siStudioMock.siHomepageLayout:is([data-look=personal],[data-look=offline])>.siProfileDock button{white-space:normal;text-align:left}
+}
+.siHomepageLayout[data-look=cover] .siProfilePhotoColumn{
+ position:relative;margin-top:-18px;z-index:1
+}
+.siHomepageLayout[data-look=hub] .siProfileWorkspace>section{margin-inline:5px}

@@ -16,16 +16,16 @@ main{max-width:1050px;margin:auto}h1{font-size:clamp(25px,6vw,41px)}label{displa
 <label>theme<select id="theme"></select></label>
 <label>view<select id="view"><option>page</option><option>feed</option></select></label>
 <label>photo position<select id="photo"><option value="">theme default</option><option>left</option><option>right</option><option>center</option><option>banner</option></select></label>
-<label>post arrangement<select id="posts"><option value="">theme default</option><option>feed</option><option>cards</option><option>tiles</option><option>masonry</option></select></label>
+<label>post arrangement<select id="posts"><option value="">theme default</option><option>feed</option><option>cards</option><option>tiles</option><option>masonry</option><option>journal</option></select></label>
 <div id="sample" class="siSharedPublishedPreview reviewCanvas"></div>
 </main>
 <script type="module">
-import {PRESETS} from './profile-studio-presets.js';
+import {LOOKS} from './profile-studio-presets.js';
 import {renderProfileDesign} from './profile-studio-view.js';
 const [theme,view,photo,posts,sample]=['theme','view','photo','posts','sample'].map(id=>document.getElementById(id));
-for(const preset of PRESETS)theme.add(new Option(preset.name+'.',preset.name));
+for(const preset of LOOKS)theme.add(new Option(preset.name+'.',preset.name));
 function render(){
-  const settings={...PRESETS.find(preset=>preset.name===theme.value)};
+  const settings={...LOOKS.find(preset=>preset.name===theme.value)};
   if(photo.value)settings.photoSide=photo.value;
   if(posts.value)settings.postDisplay=posts.value;
   const wall=document.createElement('div');wall.className='ahSharedWall';
@@ -41,7 +41,13 @@ function render(){
     const article=document.createElement('article'),heading=document.createElement('strong'),body=document.createElement('p');
     heading.textContent=title;body.textContent=message;article.append(heading,body);rows.append(article);
   }
-  renderProfileDesign({preview:sample,settings,profile:{name:'Mara',bio:'late-night playlists, rain on the windows, and ten library books due on the same day.',view:view.value},slots:{wall}});
+  const tabs=document.createElement('div');tabs.className='siSharedTabs';
+  for(const [caption,target] of [['about','page'],['posts','feed']]){
+    const tab=document.createElement('button');tab.type='button';tab.textContent=caption;
+    tab.setAttribute('aria-pressed',String(view.value===target));
+    tab.onclick=()=>{view.value=target;render()};tabs.append(tab);
+  }
+  renderProfileDesign({preview:sample,settings,profile:{name:'Mara',bio:'late-night playlists, rain on the windows, and ten library books due on the same day.',view:view.value},slots:{wall,tabs}});
 }
 for(const input of [theme,view,photo,posts])input.addEventListener('change',render);
 render();

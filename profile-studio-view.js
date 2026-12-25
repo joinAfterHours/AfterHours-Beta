@@ -6,7 +6,7 @@ import {
   profileGraphics, graphicArt, graphicSectionId, placeProfileGraphics, visibleGraphicSections
 } from './profile-studio-graphics.js?v=graphics-305';
 import {DEFAULT_SECTIONS,normalizeSections,moveSection,CONTENT_TYPES} from './profile-studio-sections.js?v=homepage-3';
-import {PRESETS,MUSIC_PLAYERS} from './profile-studio-presets.js';
+import {PRESETS,LOOKS,MUSIC_PLAYERS} from './profile-studio-presets.js';
 import {createStudioState} from './profile-studio-state.js';
 import {createStudioStorage} from './profile-studio-storage.js';
 
@@ -98,7 +98,7 @@ function compactFavorites(section,details){
 }
 
 
-export async function openProfileStudio({client,userId,initial={},profile={},slots={},getPreviewWidth,onApply,startCategory='layouts',defaultStyle}){
+export async function openProfileStudio({client,userId,initial={},profile={},slots={},getPreviewWidth,onApply,startCategory='layouts',defaultStyle,previousStyle}){
  const storage=createStudioStorage(client,userId);const media=createStudioMedia(client,userId);
  const saved=await storage.loadDraft();
  const base={...defaults,...initial.studioStyle};
@@ -121,7 +121,7 @@ export async function openProfileStudio({client,userId,initial={},profile={},slo
  function mediaPreview(block){const wrap=node('div');wrap.style.cssText='display:grid;gap:6px;min-width:0';const paths=Array.isArray(block.paths)?block.paths.slice(0,6):[];let index=0;const show=()=>{wrap.replaceChildren();const list=block.layout==='slideshow'?paths.slice(index,index+1):paths;if(block.layout==='collage')wrap.style.gridTemplateColumns='repeat(2,minmax(0,1fr))';for(const path of list){const el=node(block.type==='video'?'video':'img');el.style.cssText='width:100%;max-height:320px;object-fit:contain;border-radius:8px';if(block.type==='video'){el.controls=true;el.preload='metadata'}else el.alt='section photo';wrap.append(el);media.url(path).then(url=>{if(el.isConnected)el.src=url}).catch(()=>{if(el.isConnected)el.replaceWith(node('small','media unavailable'))})}if(block.layout==='slideshow'&&paths.length>1)wrap.append(button('‹',()=>{index=(index+paths.length-1)%paths.length;show()}),button('›',()=>{index=(index+1)%paths.length;show()}))};show();return wrap}
  function uploadControl(kind,multiple,onDone){const input=node('input');input.type='file';input.accept=kind==='image'?'image/jpeg,image/png,image/webp,image/gif':'video/mp4,video/webm';input.multiple=multiple;input.onchange=async()=>{if(busy)return;activeUploads++;input.disabled=true;status.textContent='uploading media…';try{const paths=[];for(const file of Array.from(input.files).slice(0,multiple?6:1))paths.push(await media.upload(file,kind));if(paths.length)onDone(paths);status.textContent='media uploaded to private draft.'}catch(e){status.textContent=studioFailure('upload',e,'that media couldn’t be uploaded. check the file and try again.')}finally{activeUploads--;input.disabled=false;input.value=''}};return input}
  function paint(){renderProfileDesign({preview,settings:get(),profile,media,mediaPreview,slots:cloneProfileSlots(slots)})}
- let sectionStyleTarget='';
+ let sectionStyleTarget='',lookFilter='all';
  async function resetToDefault(){
    if(busy||activeUploads)return;
    if(!confirm('Switch to the default layout? Your current design will be saved in your saved layouts. Your photo, bio, song, favorites, pinned posts and feed will stay. Publish when ready.'))return;
@@ -141,12 +141,14 @@ export async function openProfileStudio({client,userId,initial={},profile={},slo
    fields.replaceChildren();for(const b of tabs.querySelectorAll('[data-category]'))b.setAttribute('aria-pressed',String(b.dataset.category===category));
    const s=get();
    function field(label,key,type,options){
+     const explanations={photoSide:'Move the portrait around the profile header.',sidebarSide:'Choose where favorites and supporting content sit on wide screens.',postDisplay:'Change how existing posts are arranged.',postColumns:'Set the number of columns where space allows.',pageWidth:'Limit how wide the profile can grow on larger screens.',wallpaperPosition:'Choose which part of the image stays in view.',wallpaperFit:'Fill the page, show the whole image, or repeat it.',wallpaperOpacity:'Adjust how strongly the image shows over the page color.'};
      const l=node('label',label);const input=node(type==='select'?'select':'input');
      if(type==='select'){for(const v of options){const o=node('option',v);o.value=v;input.append(o)}}else{input.type=type;if(type==='range'){input.min=options[0];input.max=options[1];input.step=1}}
      input.value=s[key]??({photoSide:'left',sidebarSide:'below',postDisplay:'feed',postColumns:'2',pageWidth:900,wallpaperPosition:'center',wallpaperFit:'cover',wallpaperOpacity:100})[key]??'';input.onchange=()=>set(key,type==='range'?Number(input.value):input.value);if(type==='range'||type==='color')input.oninput=input.onchange;
-     if(type==='range'){const value=node('span',String(input.value));value.className='siStudioRangeValue';const update=input.oninput;input.oninput=()=>{value.textContent=input.value;update()};l.append(value)}l.append(input);fields.append(l);
+     if(type==='range'){const value=node('span',String(input.value));value.className='siStudioRangeValue';const update=input.oninput;input.oninput=()=>{value.textContent=input.value;update()};l.append(value)}l.append(input);if(explanations[key])l.append(node('small',explanations[key]));fields.append(l);
    }
-   if(category==='advanced'){
+   if(category==='graphics'){fields.append(node('p','graphics. — coming soon'));}
+   else if(category==='advanced'){
      fields.append(node('h3','custom profile section.'));
      fields.append(node('p','Use basic HTML and scoped CSS for a static section. Links, scripts, forms and external files are unavailable.'));
      const feedback=node('p');feedback.setAttribute('role','status');
@@ -177,21 +179,56 @@ export async function openProfileStudio({client,userId,initial={},profile={},slo
    }else if(category==='structure'){
      field('profile photo position','photoSide','select',['left','right','center','banner']);
      field('sidebar position','sidebarSide','select',['below','left','right']);
-     field('post display','postDisplay','select',['feed','cards','tiles','masonry']);
-     field('post columns','postColumns','select',['2','3']);
+     field('post display','postDisplay','select',['feed','cards','tiles','masonry','journal']);
+     field('post columns','postColumns','select',['1','2','3']);
      field('page width','pageWidth','range',[480,1080]);
    }else if(category==='colors'){
-     for(const [label,key] of [['accent','accent'],['text','ink'],['page background','outer'],['section surface','panel']]){
+     for(const [label,key] of [['profile accent','accent'],['body text','bodyColor'],['headings','headingColor'],['display name','nameColor'],['username','usernameColor'],['links','linkColor'],['buttons','buttonColor'],['borders','borderColor'],['page background','outer'],['section surface','panel']]){
        field(label,key,'color');
        const wrap=node('label',label+' HEX');const input=node('input');
-       input.value=hex(s[key],defaults[key]);input.pattern='#[0-9a-fA-F]{6}';input.maxLength=7;
+       input.setAttribute('aria-label',label+' HEX');input.value=hex(s[key],defaults[key]||s.ink);input.pattern='#[0-9a-fA-F]{6}';input.maxLength=7;
        input.oninput=()=>{if(input.validity.valid&&input.value)set(key,input.value)};
-       wrap.append(input);fields.append(wrap);
+       wrap.append(input,button('reset '+label,()=>{
+         const look=LOOKS.find(item=>item.look===s.look);
+         set(key,look?.[key]||defaults[key]||'');controls();
+       }));fields.append(wrap);
      }
    }else if(category==='layouts'){
 
  const defaultButton=button('default layout.',resetToDefault);defaultButton.className='siDefaultLayoutButton';defaultButton.setAttribute('aria-label','Return to default layout');const defaultHint=node('small','Start fresh with Socialish’s original layout. Your previous design will be saved.');defaultHint.className='siDefaultLayoutHint';fields.append(defaultButton,defaultHint);
- const gallery=node('div');gallery.className='siStudioPresetGallery';for(const p of PRESETS){const tile=button('',()=>{state.replace({...state.settings,studioStyle:{...defaults,...p,plainDefault:false,customHtml:get().customHtml||'',customCss:get().customCss||'',wallpaperPath:get().wallpaperPath||'',wallpaperPosition:get().wallpaperPosition||'center',wallpaperFit:get().wallpaperFit||'cover',wallpaperOpacity:get().wallpaperOpacity??100,sections:get().sections||DEFAULT_SECTIONS,sectionContent:get().sectionContent||{},sectionStyles:get().sectionStyles||{},musicProvider:get().musicProvider,musicId:get().musicId,musicSongName:get().musicSongName,musicArtistName:get().musicArtistName,graphics:get().graphics||[],columns:get().columns||1,borderWidth:p.borderStyle==='double'?3:1,backgroundMode:p.backgroundMode||({'checker':'checker','pixel checker':'checker','floral':'floral','botanical':'floral','clouds':'clouds','retro':'groovy','notebook':'grid','sparkles':'stars','velvet':'gradient'})[p.pattern]||'solid',backgroundSecond:p.backgroundSecond||p.panel,photoFrame:p.photoShape==='polaroid'?'polaroid':p.borderStyle,photoFrameColor:p.accent,photoFrameWidth:p.borderStyle==='double'?4:1,musicAccent:p.accent,musicBackground:p.panel,player:({'cassette':'the mixtape','vinyl':'vinyl record','music box':'little music box','minimal':'less is more','cd':'compact disc'})[p.player]||p.player}});preview.scrollTop=0;controls()});tile.className='siStudioPresetTile';tile.setAttribute('aria-pressed',get().name===p.name?'true':'false');const thumb=node('span');thumb.className='siStudioPresetThumb';thumb.dataset.preset=p.name;thumb.style.background=p.outer;thumb.style.color=p.ink;thumb.style.setProperty('--tile-panel',p.panel);thumb.style.setProperty('--tile-accent',p.accent);const head=node('span','hello.');head.className='siStudioPresetHead';const photo=node('span');photo.className='siStudioPresetPhoto';photo.style.borderRadius=p.photoShape==='circle'?'50%':p.photoShape==='oval'?'50%':'3px';const line=node('span');line.className='siStudioPresetLine';thumb.append(head,photo,line,node('span'));tile.append(thumb,node('span',p.name));gallery.append(tile)}fields.append(gallery);
+ const filter=node('select');filter.setAttribute('aria-label','filter looks');
+ for(const group of ['all','simple','nostalgic','visual','expressive','interactive']){
+   const option=node('option',group==='all'?'all looks':group);option.value=group;filter.append(option);
+ }
+ filter.value=lookFilter;filter.onchange=()=>{lookFilter=filter.value;controls()};
+ const keep=node('input');keep.type='checkbox';
+ const keepLabel=node('label','keep compatible colors and fonts');keepLabel.prepend(keep);
+ const review=node('a','browse populated looks');review.href='./profile-design-review.html';review.target='_blank';review.rel='noopener';
+ const gallery=node('div');gallery.className='siStudioPresetGallery';
+ for(const look of LOOKS.filter(item=>lookFilter==='all'||item.group===lookFilter)){
+   const tile=button(look.name+'.',()=>{
+     const current=get();
+     const compatible=keep.checked?Object.fromEntries(['outer','panel','ink','accent','nameFont','headingFont','bodyFont','nameColor','headingColor','bodyColor','usernameColor','linkColor','buttonColor','borderColor'].map(k=>[k,current[k]])):null;
+     state.replace({...state.settings,studioStyle:{...current,...look,...compatible,plainDefault:false}});
+     controls();
+   });
+   tile.setAttribute('aria-pressed',String(get().look===look.look));
+   const text=node('small',look.description);tile.append(text);gallery.append(tile);
+ }
+ fields.append(node('h3','choose a look.'),filter,keepLabel,review,gallery);
+ for(const [label,design] of [['restore last published design',initial.studioStyle],['recover previous published version',previousStyle]]) {
+   if(design)fields.append(button(label,()=>{
+     if(!confirm('Replace this draft with the selected published design?'))return;
+     state.replace({...state.settings,studioStyle:design});controls();
+   }));
+ }
+ if(get().look)fields.append(button('reset to look defaults',()=>{
+   const look=LOOKS.find(item=>item.look===get().look);
+   if(!look||!confirm('Reset styling to the current look’s defaults?'))return;
+   const current=get();
+   state.replace({...state.settings,studioStyle:{...current,...look,nameColor:'',headingColor:'',bodyColor:'',usernameColor:'',linkColor:'',buttonColor:'',borderColor:''}});
+   controls();
+ }));
  const savedBox=node('div');savedBox.className='siSavedLayouts';savedBox.append(node('h3','your saved layouts.'));
  const name=node('input');name.placeholder='name your layout';name.maxLength=80;name.setAttribute('aria-label','layout name');
  const list=node('div');let layoutBusy=false;const saveLayoutBtn=button('save this layout',async()=>{if(layoutBusy||!name.value.trim())return;layoutBusy=true;saveLayoutBtn.disabled=true;try{await storage.saveLayout(name.value.trim(),state.settings);name.value='';await refresh();status.textContent='layout saved.'}catch(e){status.textContent=studioFailure('save layout',e,'couldn’t save that layout. try again.')}finally{layoutBusy=false;saveLayoutBtn.disabled=!name.value.trim()}});
@@ -364,17 +401,18 @@ export async function openProfileStudio({client,userId,initial={},profile={},slo
  const search=node('input');search.type='search';search.placeholder='search design tools';search.setAttribute('aria-label','search design tools');
  const full=node('div');full.className='siStudioToolGrid';
  for(const key of categories){
+   if(key==='graphics'){full.append(node('small','graphics. — coming soon'));continue;}
    const control=button(labels[key],()=>selectCategory(key));control.dataset.category=key;full.append(control);
  }
  search.oninput=()=>{const q=search.value.trim().toLowerCase();for(const control of full.children)control.hidden=!control.textContent.includes(q)};
  tools.append(search,full);
  const quick=node('div');quick.className='siStudioToolGrid';quick.setAttribute('aria-label','quick edit');
- for(const [key,label] of [['layouts','layout'],['colors','accent color'],['typography','fonts'],['backgrounds','background'],['structure','post style'],['graphics','graphics']]){
+ for(const [key,label] of [['layouts','layout'],['colors','accent color'],['typography','fonts'],['backgrounds','background'],['structure','post style']]){
    const control=button(label,()=>selectCategory(key));control.dataset.category=key;control.setAttribute('aria-pressed',String(key===category));quick.append(control);
  }
  tabs.append(quick,tools);
  const undoBtn=button('undo',()=>{state.undo();controls()}),redoBtn=button('redo',()=>{state.redo();controls()});function syncHistory(){undoBtn.disabled=!state.canUndo;redoBtn.disabled=!state.canRedo}syncHistory();actions.append(button('default layout',resetToDefault),undoBtn,redoBtn,button('discard',()=>close(true)),button('save draft',async()=>{try{await state.flush();status.textContent='draft saved.'}catch(e){status.textContent=studioFailure('save draft',e,'your draft couldn’t save. try again.')}}));
- if(typeof onApply==='function')actions.append(button('publish profile',async()=>{if(busy)return;if(activeUploads){status.textContent='wait for uploads to finish first.';return}if(!confirm('Publish this design to your profile?'))return;busy=true;const buttons=Array.from(d.querySelectorAll('button,input,select,textarea'));const previous=buttons.map(x=>x.disabled);buttons.forEach(x=>x.disabled=true);try{await state.flush();await onApply(state.settings.studioStyle);status.textContent='profile design published.'}catch(e){status.textContent=studioFailure('publish',e,'your design couldn’t publish. your draft is still here.')}finally{busy=false;buttons.forEach((x,i)=>x.disabled=previous[i])}}));
+ if(typeof onApply==='function')actions.append(button('publish profile',async()=>{if(busy)return;if(activeUploads){status.textContent='wait for uploads to finish first.';return}if(!confirm('Publish this design to your profile?'))return;busy=true;const buttons=Array.from(d.querySelectorAll('button,input,select,textarea'));const previous=buttons.map(x=>x.disabled);buttons.forEach(x=>x.disabled=true);try{await state.flush();await onApply(state.settings.studioStyle);status.textContent='profile design published.'}catch(e){status.textContent=studioFailure('publish',e,e.code==='22023'?'check custom code for unsupported HTML or CSS. your draft is still here.':'your design couldn’t publish. your draft is still here.')}finally{busy=false;buttons.forEach((x,i)=>x.disabled=previous[i])}}));
  d.addEventListener('cancel',e=>{e.preventDefault();close()});
  const viewport=window.visualViewport;const syncViewport=()=>{const width=typeof getPreviewWidth==='function'?getPreviewWidth():0;if(width>0)preview.style.setProperty('--si-published-width',width+'px');if(!viewport)return;d.style.setProperty('--si-visible-height',Math.round(viewport.height)+'px');d.style.setProperty('--si-visible-top',Math.round(viewport.offsetTop)+'px')};const cleanupViewport=()=>{viewport?.removeEventListener('resize',syncViewport);viewport?.removeEventListener('scroll',syncViewport);if(paintFrame)cancelAnimationFrame(paintFrame);preview._siIdentityObserver?.disconnect()};viewport?.addEventListener('resize',syncViewport);viewport?.addEventListener('scroll',syncViewport);d.addEventListener('close',cleanupViewport,{once:true});syncViewport();drawer.append(grip,tabs,fields,status);body.append(preview,drawer);d.append(top,body,actions);document.body.append(d);paint();controls();if(saved)status.textContent='saved draft restored · may differ from published profile.';d.showModal();
 }
@@ -439,16 +477,20 @@ function renderProfileDesign({preview,settings,profile={},media,mediaPreview,liv
    if(slots.content)sectionGrid.append(slots.content);
    const view=profile.view||'page';
    mock.dataset.profileView=view;
+   for(const [key,token] of [['nameColor','name'],['headingColor','heading'],['bodyColor','body'],['usernameColor','username'],['linkColor','link'],['buttonColor','button'],['borderColor','border']]){
+     if(/^#[0-9a-f]{6}$/i.test(s[key]||''))mock.style.setProperty('--look-'+token,s[key]);
+   }
    mock.dataset.sidebarSide=['left','right'].includes(s.sidebarSide)?s.sidebarSide:'below';
-   mock.dataset.postDisplay=['cards','tiles','masonry'].includes(s.postDisplay)?s.postDisplay:'feed';
-   mock.dataset.postColumns=s.postColumns==='3'?'3':'2';
+   mock.dataset.postDisplay=['cards','tiles','masonry','journal'].includes(s.postDisplay)?s.postDisplay:'feed';
+   mock.dataset.postColumns=['1','2','3'].includes(s.postColumns)?s.postColumns:'2';
+   if(LOOKS.some(look=>look.look===s.look))mock.dataset.look=s.look;
    if(s.pageWidth)mock.style.setProperty('--studio-profile-width',clamp(s.pageWidth,480,1080,900)+'px');
    if(view==='page'){
     if(slots.feedLink)workspace.append(identity,slots.feedLink);else workspace.append(identity);
     if(pinned)moveSectionWithGraphics(pinned,sidebar);
     if(favorites)moveSectionWithGraphics(favorites,sidebar);
     if(sidebar.childElementCount)workspace.append(sidebar);
-    if(s.customHtml){
+    if(s.customHtml&&!new URLSearchParams(location.search).has('safe-profile')){
      const custom=node('section');custom.className='siCustomProfile';
      custom.append(node('small','member-designed section'),customProfilePanel(s.customHtml,s.customCss).frame);
      sectionGrid.append(custom);
