@@ -12,10 +12,9 @@ const button = (parent, label, action) => {
   el.onclick = action;
   return el;
 };
-const modes = ['friendly', 'romantic', 'both'];
 const genders = ['woman', 'man', 'nonbinary', 'another identity'];
 const defaults = {mode:'friendly', scope:'anywhere', min_age:18, max_age:120, radius:50, languages:['en'], genders:[]};
-let owner, dialog, state, busy = false, resultMode, questionIndex = 0;
+let owner, surface, state, busy = false, resultMode, questionIndex = 0;
 const rpc = async (method, args = {}) => {
   const uid = ahUser?.id;
   const {data, error} = await ahClient.rpc('si_wave_' + method, args);
@@ -24,15 +23,15 @@ const rpc = async (method, args = {}) => {
   return data;
 };
 function status(value) {
-  if (dialog?.isConnected) dialog.querySelector('[role=status]').textContent = value;
+  if (surface?.isConnected) surface.querySelector('[role=status]').textContent = value;
 }
 async function run(action) {
-  if (busy || !dialog?.isConnected || ahUser?.id !== owner) return;
+  if (busy || !surface?.isConnected || ahUser?.id !== owner) return;
   busy = true;
   status('saving…');
   try {
     await action();
-    if (dialog?.querySelector('[role=status]')?.textContent === 'saving…') status('');
+    if (surface?.querySelector('[role=status]')?.textContent === 'saving…') status('');
   } catch (error) {
     status(error.code === 'PGRST202' ? 'Same Wavelength is temporarily unavailable.' :
       'Couldn’t complete that. Check your settings or try again.');
@@ -41,13 +40,18 @@ async function run(action) {
   }
 }
 function view(title) {
-  const body = dialog.querySelector('.siWaveBody');
+  const body = surface.querySelector('.siWaveBody');
   body.replaceChildren();
-  make('h3', title, body);
+  body.classList.remove('siWaveWelcome');
+  const heading = make('h2', title, body);
+  heading.tabIndex = -1;
+  heading.focus({preventScroll:true});
+  document.getElementById('app').scrollTop = 0;
   return body;
 }
 function field(form, label, name, value, options) {
-  const wrap = make('label', label, form);
+  const wrap = make('label', '', form);
+  make('span',label,wrap);
   const input = make(options ? 'select' : 'input', '', wrap);
   input.name = name;
   if (options) for (const choice of options) {
@@ -63,78 +67,202 @@ function check(form, label, name, checked) {
   input.type = 'checkbox';
   input.name = name;
   input.checked = Boolean(checked);
-  wrap.append(document.createTextNode(label));
+  make('span',label,wrap);
   return input;
 }
-function preferences() {
-  const body = view('your matching settings.');
-  const p = {...defaults, ...state.preferences};
-  make('p','Participation is optional and free. Your settings and answers stay private. Visible overlaps can appear to eligible matches.',body);
-  const form = make('form','',body);
-  const mode = field(form,'Connection type','mode',p.mode,modes);
-  const consent = check(form,'I want to be included in romantic matches with members who also opt in.','romantic_consent',false);
-  const scope = field(form,'Where to look','scope',p.scope,['anywhere','local','international']);
-  const country = field(form,'Country code (for example, US)','country',p.country);
-  country.maxLength = 2;
-  const radius = field(form,'Local radius (km)','radius',p.radius,['25','50','100','150','250']);
-  let location = {lat:p.lat ?? null,lng:p.lng ?? null};
-  const locate = button(form, location.lat == null ? 'use approximate location' : 'update approximate location', () => {
-    if (!navigator.geolocation) return status('Location is unavailable on this device.');
-    navigator.geolocation.getCurrentPosition(({coords}) => {
-      location = {lat:Math.round(coords.latitude*10)/10,lng:Math.round(coords.longitude*10)/10};
-      locate.textContent = 'approximate location ready';
-      status('');
-    }, () => status('Location permission is needed for Local matching.'));
-  });
-  for (const [label,key] of [['Your age (18+)','age'],['Minimum match age','min_age'],['Maximum match age','max_age']]) {
-    const input = field(form,label,key,p[key]);
-    input.type='number'; input.min=18; input.max=120; input.required=true;
+const displayLanguage = new Intl.DisplayNames(['en'],{type:'language',fallback:'none'});
+const languageOptions = [...new Set([
+  ...Array.from({length:676},(_,i)=>String.fromCharCode(97+Math.floor(i/26),97+i%26)),
+  'fil','yue','haw','sco','gsw','nan','cmn'
+])].map(code=>[code,displayLanguage.of(code)]).filter(([,name])=>name).sort((a,b)=>a[1].localeCompare(b[1]));
+const scopeNames = {local:'local',international:'international',anywhere:'anywhere'};
+const disclaimer = 'hey, just a little heads-up. we’re not a dating site. we’re a place for genuine connections. if something more happens naturally, that’s pretty cool too. respect boundaries. read the room. let things happen naturally.';
+function required(input) {
+  input.required = true;
+  input.closest('label').classList.add('siWaveRequired');
+}
+function choose(parent, legend, name, choices, value, change) {
+  const group=make('fieldset','',parent);
+  make('legend',legend,group);
+  group.className='siWaveCards';
+  for(const [key,label,description] of choices) {
+    const card=make('label','',group);
+    const option=make('input','',card);
+    Object.assign(option,{type:'radio',name,value:key,checked:key===value,required:true});
+    make('strong',label,card);
+    make('small',description,card);
+    option.onchange=()=>change(key);
   }
-  field(form,'Language codes, separated by commas (en, es, fr)','languages',p.languages.join(', ')).required=true;
-  const gender = field(form,'Your gender (optional)','gender',p.gender,['',...genders]);
-  const group = make('fieldset','',form);
-  make('legend','Romantic gender preferences (optional)',group);
-  for (const name of genders) check(group,name,name,p.genders.includes(name));
-  for (const [label,key] of [['Pause matching','paused'],['Notify me about new matches','match_notices'],['Notify me about mutual connections','mutual_notices']]) check(form,label,key,p[key]);
-  function visibility() {
-    const romantic = mode.value !== 'friendly';
-    for (const el of [consent.parentElement,gender.parentElement,group]) el.hidden = !romantic;
-    country.parentElement.hidden = scope.value === 'anywhere';
-    radius.parentElement.hidden = locate.hidden = scope.value !== 'local';
+}
+function preferences(firstStep=0) {
+  const existing = state.preferences;
+  const draft = {...defaults,...existing};
+  let step=firstStep;
+  let consent=false;
+  const pages=['how do you want to connect?','where should we look?','who’s on your wavelength?'];
+  function paint() {
+    const body=view(pages[step]);
+    make('p',`matching setup · ${step+1} of 3`,body).className='siWaveMeta';
+    make('p','highlighted fields are required.',body).className='siWaveMeta';
+    const form=make('form','',body);
+    if(step===0) {
+      choose(form,'connection type','mode',[
+        ['friendly','friendly.','find people you’d want to call a friend.'],
+        ['romantic','romantic.','meet people who also choose romantic matching.'],
+        ['both','both.','see friendly and romantic matches separately.']
+      ],draft.mode,value=>{draft.mode=value;consent=false;paint();body.querySelector('[name="mode"]:checked')?.focus();});
+      if(draft.mode!=='friendly') {
+        make('p',disclaimer,form);
+        const opt=check(form,'include me in romantic matching with other members who opt in.','romantic_consent',consent);
+        required(opt);
+        opt.onchange=()=>{consent=opt.checked;};
+        field(form,'your gender (optional)','gender',draft.gender,['',...genders]).onchange=e=>{draft.gender=e.target.value;};
+        const group=make('fieldset','',form);
+        make('legend','romantic gender preferences (optional)',group);
+        for(const name of genders) check(group,name,name,draft.genders.includes(name)).onchange=e=>{
+          draft.genders=genders.filter(item=>group.elements.namedItem(item).checked);
+        };
+      }
+    }
+    if(step===1) {
+      choose(form,'matching area','scope',[
+        ['local','local.','look near your approximate location.'],
+        ['international','international.','look outside your country.'],
+        ['anywhere','anywhere.','connect across locations.']
+      ],draft.scope,value=>{draft.scope=value;paint();body.querySelector('[name="scope"]:checked')?.focus();});
+      if(draft.scope==='international') {
+        const country=field(form,'your country code (e.g. US)','country',draft.country);
+        Object.assign(country,{maxLength:2,pattern:'[A-Za-z]{2}',autocomplete:'country'});
+        required(country);
+        country.oninput=()=>{draft.country=country.value;};
+      }
+      if(draft.scope==='local') {
+        const radius=field(form,'distance (km)','radius',draft.radius,['25','50','100','150','250']);
+        required(radius);
+        radius.onchange=()=>{draft.radius=+radius.value;};
+        const locate=button(form,draft.lat!=null?'approximate location ready · update':'use approximate location',()=>{
+          if(!navigator.geolocation) return status('location is unavailable on this device.');
+          navigator.geolocation.getCurrentPosition(({coords})=>{
+            if(!locate.isConnected)return;
+            draft.lat=Math.round(coords.latitude*10)/10;
+            draft.lng=Math.round(coords.longitude*10)/10;
+            locate.textContent='approximate location ready · update';
+            status('');
+          },()=>status('allow location access to use local matching.'));
+        });
+        make('small','only an approximate location is stored for matching. other members never see it.',form);
+      }
+    }
+    if(step===2) {
+      const age=field(form,'your age (18+)','age',draft.age);
+      Object.assign(age,{type:'number',min:18,max:120,inputMode:'numeric'});
+      required(age);
+      age.oninput=()=>{draft.age=age.value;};
+      const range=make('fieldset','',form);
+      make('legend','match age range',range);
+      const number=make('output','',range);
+      const min=field(range,'youngest','min_age',18);
+      const max=field(range,'oldest','max_age',120);
+      for(const item of [min,max]) Object.assign(item,{type:'range',min:18,max:120});
+      min.value=draft.min_age;
+      max.value=draft.max_age;
+      const sync=()=>{number.textContent=`${draft.min_age}–${draft.max_age}`;};
+      min.oninput=()=>{draft.min_age=+min.value; if(+max.value<+min.value) max.value=min.value; draft.max_age=+max.value;sync();};
+      max.oninput=()=>{draft.max_age=+max.value; if(+min.value>+max.value) min.value=max.value; draft.min_age=+min.value;sync();};
+      sync();
+      const language=field(form,'languages','language','');
+      language.type='search';
+      language.closest('label').classList.add('siWaveRequired');
+      language.setAttribute('aria-required','true');
+      language.setAttribute('aria-describedby','wave-language-help');
+      const help=make('small','choose at least one language.',form);
+      help.id='wave-language-help';
+      const choices=make('div','',form);
+      choices.className='siWaveChips';
+      const draw=()=>{
+        choices.replaceChildren();
+        const selected=draft.languages.map(code=>[code,displayLanguage.of(code)||code]);
+        const query=language.value.trim().toLowerCase();
+        const found=languageOptions.filter(([code,name])=>!draft.languages.includes(code)&&name.toLowerCase().includes(query));
+        for(const [code,name] of [...selected,...found.slice(0,8)]) {
+          const chip=button(choices,name,()=>{
+            const index=draft.languages.indexOf(code);
+            if(index>=0) draft.languages.splice(index,1);
+            else if(draft.languages.length<12) draft.languages.push(code);
+            draw();
+            language.focus();
+          });
+          chip.setAttribute('aria-pressed',String(draft.languages.includes(code)));
+        }
+      };
+      draft.languages=[...draft.languages];
+      language.oninput=draw;
+      draw();
+    }
+    const controls=make('div','',form);
+    controls.className='siWaveControls';
+    button(controls,'back.',()=>{if(step>firstStep) {step--;paint();} else void home();});
+    const submit=make('button',step===2||firstStep===1&&step===1&&existing?'save preferences.':'next.',controls);
+    submit.type='submit';
+    submit.className='siWavePrimary';
+    form.onsubmit=event=>{
+      event.preventDefault();
+      if(step===1&&draft.scope==='local'&&draft.lat==null) return status('add an approximate location to continue.');
+      if(step===2&&!draft.languages.length) return status('choose at least one language.');
+      if(step<2 && !(firstStep===1&&step===1&&existing)) {step++;paint();return;}
+      run(async()=>{
+        await rpc('preferences',{p:{...draft,
+          country:draft.scope==='anywhere'?null:draft.country,
+          lat:draft.scope==='local'?draft.lat:null,lng:draft.scope==='local'?draft.lng:null,
+          gender:draft.mode==='friendly'?null:draft.gender,
+          genders:draft.mode==='friendly'?[]:draft.genders,
+          romantic_consent:consent||Boolean(firstStep===1&&existing&&existing.mode!=='friendly')}});
+        state=await rpc('state');
+        if(existing) await home();
+        else {questionIndex=0;coreQuiz();}
+      });
+    };
   }
-  mode.onchange = scope.onchange = visibility;
-  visibility();
-  const submit = make('button','save settings.',form);
-  submit.type = 'submit';
-  form.onsubmit = event => {
+  draft.languages=[...draft.languages];
+  paint();
+}
+function settings() {
+  const body=view('matching settings.');
+  button(body,'connection and matching preferences. ›',()=>preferences()).className='siWaveNavRow';
+  const form=make('form','',body);
+  const p=state.preferences;
+  for(const [key,label] of [['paused','pause matching'],['match_notices','notify me about new matches'],['mutual_notices','notify me about mutual connections']]) {
+    check(form,label,key,p[key]);
+  }
+  const save=make('button','save settings.',form);
+  save.className='siWavePrimary';
+  save.type='submit';
+  form.onsubmit=event=>{
     event.preventDefault();
-    run(async () => {
-      const data = Object.fromEntries(new FormData(form));
-      if (data.mode !== 'friendly' && !consent.checked) return status('Confirm romantic opt-in to continue.');
-      if (data.scope === 'local' && location.lat == null) return status('Add your approximate location for Local matching.');
-      if (data.scope === 'international' && !/^[a-z]{2}$/i.test(data.country)) return status('Enter a two-letter country code.');
-      if (+data.min_age > +data.max_age) return status('Minimum age must be at or below maximum age.');
-      await rpc('preferences',{p:{...data, ...data.scope === 'local' ? location : {lat:null,lng:null},
-        country:data.scope === 'anywhere' ? null : data.country,
-        languages:data.languages.toLowerCase().split(',').map(value=>value.trim()),
-        genders:data.mode === 'friendly' ? [] : genders.filter(name=>data[name]),
-        gender:data.mode === 'friendly' ? null : data.gender,
-        romantic_consent:consent.checked,
-        paused:!!data.paused,match_notices:!!data.match_notices,mutual_notices:!!data.mutual_notices}});
+    const data=new FormData(form);
+    run(async()=>{
+      await rpc('preferences',{p:{...p,romantic_consent:p.mode!=='friendly',
+        paused:data.has('paused'),match_notices:data.has('match_notices'),mutual_notices:data.has('mutual_notices')}});
       await load();
     });
   };
-  if (state.preferences) {
-    button(body,'back.',home);
-    button(body,'delete my Same Wavelength data.',()=> {
-      if (!confirm('Delete your quiz answers, preferences, saved matches and connections?')) return;
-      run(async()=>{await rpc('disable'); await load();});
-    }).className='siWaveDelete';
-  }
+  button(body,'delete my Same Wavelength data.',()=>{
+    if(!confirm('Delete your quiz answers, preferences, saved matches and connections?')) return;
+    run(async()=>{await rpc('disable');await load();});
+  }).className='siWaveDelete';
+  button(body,'back.',()=>void home());
 }
-function question(q, title, next, back) {
-  const body = view(title);
-  make('p',q.prompt,body);
+function question(q, title, next, back, progress) {
+  const body = view(q.prompt);
+  const meta=make('div','',body);
+  meta.className='siWaveProgress';
+  if(progress) {
+    const bar=make('progress','',meta);
+    Object.assign(bar,{max:progress.total,value:progress.current});
+    bar.setAttribute('aria-label','quiz progress');
+  }
+  make('small',title,meta);
+  body.prepend(meta);
   const saved = state.answers[q.id];
   const selected = new Set(saved?.values || []);
   const multiple = ['many','favorites'].includes(q.format);
@@ -165,6 +293,13 @@ function question(q, title, next, back) {
   const options = new Set([...q.options,...selected]);
   options.forEach(option);
   if (q.format === 'favorites') {
+    const search=field(body,'search favorites','search','');
+    search.type='search';
+    body.insertBefore(search.parentElement,list);
+    search.oninput=()=>{
+      const filter=search.value.trim().toLowerCase();
+      for(const item of list.children) item.hidden=!selected.has(item.textContent)&&!item.textContent.toLowerCase().includes(filter);
+    };
     const form = make('form','',body);
     const input = field(form,'Add your own favorite','favorite','');
     input.maxLength=100;
@@ -188,9 +323,11 @@ function question(q, title, next, back) {
     await persist(values);
     await next();
   });
-  button(body,'save & continue.',()=>save(false));
-  button(body,'skip.',()=>save(true));
-  button(body,'back.',back);
+  const controls=make('div','',body);
+  controls.className='siWaveControls';
+  button(controls,'back.',()=>run(async()=>{await pending;await back();}));
+  button(controls,'skip.',()=>save(true));
+  button(controls,'next.',()=>save(false)).className='siWavePrimary';
 }
 function coreQuiz() {
   const steps = quiz(state.answers);
@@ -198,11 +335,11 @@ function coreQuiz() {
     if (questionIndex+1 < steps.length) {questionIndex++; coreQuiz(); return;}
     await rpc('finish');
     state = await rpc('state');
-    if (state.preferences.paused) home(); else await matches(resultMode);
-  },()=>{if (questionIndex) {questionIndex--; coreQuiz();} else home();});
+    await home();
+  },()=>{if (questionIndex) {questionIndex--; coreQuiz();} else return home();},{current:questionIndex+1,total:steps.length});
 }
 function extras() {
-  const body = view('more to connect over.');
+  const body = view('a little deeper.');
   for (const [name, questions] of collections) {
     const group = make('details','',body);
     make('summary',name,group);
@@ -210,85 +347,166 @@ function extras() {
   }
   button(body,'back.',home);
 }
-async function matches(mode) {
-  resultMode = mode;
-  const rows = await rpc('matches',{p_mode:mode});
-  const body = view(mode + ' matches.');
-  if (state.preferences.mode==='both') button(body,mode==='friendly'?'romantic matches.':'friendly matches.',()=>run(()=>matches(mode==='friendly'?'romantic':'friendly')));
-  if (!rows.length) make('p','No matches yet. Try answering more questions or updating your preferences.',body);
-  for (const row of rows) {
-    const card = make('article','',body);
-    card.className='siWaveMatch';
-    const label=row.similarity>=80?'strong wavelength':row.similarity>=60?'similar wavelength':'some things in common';
-    make('h4','@'+row.username,card);
-    make('p', row.mutual ? 'mutual connection.' : label, card);
-    if (row.shared?.length) make('p','Shared favorites · '+row.shared.join(' · '),card);
-    if (row.uncommon?.length) make('p','Rare overlap · '+row.uncommon.join(' · '),card);
-    if (row.mutual) {
-      const favorite=row.uncommon?.[0] || row.shared?.[0];
-      make('p',favorite ? 'Try starting with “What got you into '+favorite+'?”' : 'Try starting with “What’s something you’ve been into lately?”',card);
-    }
-    const change = (action,value) => run(async()=>{
-      await rpc('action',{p_target:row.id,p_mode:mode,p_action:action,p_value:value});
-      await matches(mode);
-    });
-    if (row.mutual) button(card,'view profile & message.',()=>{dialog.close(); void fcOpen(row.id);});
-    button(card,row.saved?'unsave.':'save.',()=>change('saved',!row.saved));
-    button(card,row.interested?'withdraw interest.':'connect.',()=>change('interested',!row.interested));
-    button(card,'dismiss.',()=>change('dismissed',true));
-    if (!row.mutual) button(card,'view profile.',()=>{dialog.close(); void fcOpen(row.id);});
-    button(card,'report.',()=>{dialog.close(); siSafetyReport('profile',row.id);});
-    button(card,'block.',()=>{
-      if (!confirm('Block this member and remove any friendship?')) return;
-      run(async()=>{
-        const {error}=await ahClient.rpc('block_member',{target:row.id});
-        if(error) throw error;
-        await matches(mode);
-      });
-    });
+function matchDetails(row,mode,savedOnly) {
+  const body=view('@'+row.username);
+  const details=make('div','',body);
+  details.className='siWaveMatchDetail';
+  make('p',`${row.similarity}% compatible${row.mutual?' · mutual connection':''}`,details);
+  if(row.uncommon?.length) {
+    const reveal=make('details','',details);
+    reveal.className='siWaveReveal';
+    make('summary','wait, you too?',reveal);
+    make('p',row.uncommon.join(' · '),reveal);
   }
-  button(body,'back.',home);
-}
-function home() {
-  const body = view('different lives. similar vibes.');
-  const p = state.preferences;
-  if (!p) {
-    make('p','Find people with overlapping interests, humor and conversation styles.',body);
-    button(body,'get started.',preferences);
-    return;
+  if(row.shared?.length) make('p','shared favorites · '+row.shared.join(' · '),details);
+  if(row.mutual) {
+    const favorite=row.uncommon?.[0]||row.shared?.[0];
+    make('p',favorite?`try starting with “what got you into ${favorite}?”`:'try starting with “what’s something you’ve been into lately?”',details);
   }
-  if (p.paused) make('p','Matching is paused.',body);
-  if (p.complete && !p.paused) button(body,'see matches.',()=>run(()=>matches(resultMode)));
-  button(body,p.complete?'edit my answers.':'continue quiz.',()=>{
-    const unanswered=quiz(state.answers).findIndex(q=>!state.answers[q.id]);
-    questionIndex=Math.max(0,unanswered); coreQuiz();
+  const change=(action,value)=>run(async()=>{
+    await rpc('action',{p_target:row.id,p_mode:mode,p_action:action,p_value:value});
+    await matches(mode,savedOnly);
   });
-  if (p.complete) button(body,'answer more.',extras);
-  button(body,'matching settings.',preferences);
+  const actions=make('div','',details);
+  actions.className='siWaveControls';
+  button(actions,row.mutual?'view profile & message.':'view profile.',()=>void fcOpen(row.id));
+  button(actions,row.saved?'unsave.':'save.',()=>change('saved',!row.saved));
+  button(actions,row.interested?'withdraw interest.':'connect.',()=>change('interested',!row.interested)).className='siWavePrimary';
+  button(details,'dismiss.',()=>change('dismissed',true));
+  button(details,'report.',()=>siSafetyReport('profile',row.id));
+  button(details,'block.',()=>{
+    if(!confirm('Block this member and remove any friendship?')) return;
+    run(async()=>{
+      const {error}=await ahClient.rpc('block_member',{target:row.id});
+      if(error) throw error;
+      await matches(mode,savedOnly);
+    });
+  });
+  button(body,'back.',()=>run(()=>matches(mode,savedOnly)));
 }
-async function load() {
-  state = await rpc('state');
-  resultMode = state.preferences?.mode === 'romantic' ? 'romantic' : 'friendly';
-  home();
+function matchRow(parent,row,mode,savedOnly) {
+  const item=button(parent,'',()=>matchDetails(row,mode,savedOnly));
+  item.className='siWaveMember';
+  const portrait=make('span',row.username.charAt(0),item);
+  portrait.className='siWaveAvatar';
+  const showPhoto=url=>{
+    if(!url || !item.isConnected) return;
+    const avatar=make('img','',portrait);
+    avatar.alt='';
+    avatar.loading='lazy';
+    avatar.referrerPolicy='no-referrer';
+    avatar.onerror=()=>avatar.remove();
+    avatar.src=url;
+  };
+  const images=fcProfiles[row.id]?.images;
+  if(images?.avatar) showPhoto(images.avatar);
+  else if(/^https:\/\//i.test(row.avatar||'')) showPhoto(row.avatar);
+  else void fcFetch(row.id).then(profile=>showPhoto(profile?.images?.avatar)).catch(()=>{});
+  const copy=make('span','',item);
+  make('strong','@'+row.username,copy);
+  if(row.shared?.length) make('small',row.shared.slice(0,2).join(' · '),copy);
+  else if(row.mutual) make('small','mutual connection.',copy);
+  make('span',`${row.similarity}%`,item).className='siWaveScore';
+}
+function startQuiz() {
+  const unanswered=quiz(state.answers).findIndex(q=>!state.answers[q.id]);
+  questionIndex=Math.max(0,unanswered);
+  coreQuiz();
+}
+async function matches(mode,savedOnly=false) {
+  const p=state.preferences;
+  if(p.mode!=='both') mode=p.mode;
+  resultMode=mode;
+  const body=view(savedOnly?'saved matches.':mode==='friendly'?'your kind of people.':'a little chemistry.');
+  if(p.mode==='both') {
+    const tabs=make('div','',body);
+    tabs.className='siWaveTabs';
+    tabs.setAttribute('aria-label','match type');
+    for(const type of ['friendly','romantic']) {
+      button(tabs,type+'.',()=>run(()=>matches(type,savedOnly))).setAttribute('aria-pressed',String(mode===type));
+    }
+  }
+  button(body,`matching ${scopeNames[p.scope]}${p.scope==='local'?` · ${p.radius} km`:''} · change.`,
+    ()=>preferences(1)).className='siWaveNavRow';
+  const list=make('div','',body);
+  list.className='siWaveMatchList';
+  const loading=make('p',p.paused?'matching is paused.':'looking for your people…',list);
+  if(!p.paused) {
+    try {
+      const results=await rpc('matches',{p_mode:mode});
+      if(!body.isConnected||!loading.isConnected) return;
+      loading.remove();
+      const rows=savedOnly?results.filter(row=>row.saved):results;
+      if(!rows.length) {
+        make('h3',savedOnly?'no saved matches yet.':'your people are out there.',list);
+        if(!savedOnly) {
+          make('p','just not on your wavelength yet. we’ll keep looking as more people join.',list);
+          button(list,'answer more questions.',extras);
+          button(list,'adjust matching preferences.',()=>preferences());
+        }
+      }
+      for(const row of rows) matchRow(list,row,mode,savedOnly);
+    } catch {
+      loading.textContent='couldn’t load matches.';
+      button(list,'try again.',()=>run(()=>matches(mode,savedOnly)));
+    }
+  }
+  const nav=make('div','',body);
+  nav.className='siWaveDashboardNav';
+  for(const [label,action] of [
+    ['a little deeper.',extras],['edit answers.',startQuiz],
+    [savedOnly?'all matches.':'saved matches.',()=>run(()=>matches(mode,!savedOnly))],
+    ['matching settings.',settings]
+  ]) button(nav,label+' ›',action).className='siWaveNavRow';
+}
+const waves='<svg class="siWaveArt" viewBox="0 0 160 54" aria-hidden="true"><path d="M2 36 Q40 -17 80 27 T158 19"/><path d="M2 18 Q40 70 80 27 T158 36"/></svg>';
+async function home() {
+  const p=state.preferences;
+  if(p?.complete) return matches(resultMode);
+  const body=view(p?'pick up where you left off.':'same wavelength.');
+  if(!p) {
+    body.classList.add('siWaveWelcome');
+    body.insertAdjacentHTML('afterbegin',waves);
+    make('h3','different lives. similar vibes.',body);
+    make('p','a few oddly specific questions. a chance to meet someone who just gets you.',body);
+    button(body,'find my people.',()=>preferences()).className='siWavePrimary';
+    button(body,'maybe later.',exit);
+  } else {
+    button(body,'continue quiz.',startQuiz).className='siWavePrimary';
+    button(body,'matching settings.',settings);
+  }
+}
+async function load(mode) {
+  state=await rpc('state');
+  resultMode=mode==='wave_romantic'||state.preferences?.mode==='romantic'?'romantic':'friendly';
+  await home();
+}
+function exit() {
+  surface=null;
+  if(page==='Explore') render();
+}
+function mount(root) {
+  root.hidden=false;
+  root.closest('.siWaveExplore').querySelectorAll('.siWaveHero,.siWaveDirectory').forEach(el=>{el.hidden=true;});
+  root.append(surface);
 }
 async function open(mode) {
-  if (!ahUser?.id || busy) return;
-  dialog?.remove();
-  owner = ahUser.id;
-  dialog = make('dialog','',document.body);
-  dialog.className='siWaveDialog';
-  dialog.setAttribute('aria-label','Same Wavelength');
-  dialog.addEventListener('cancel',event=>{if(busy) event.preventDefault();});
-  dialog.addEventListener('close',event=>event.currentTarget.remove());
-  const header=make('header','',dialog);
-  make('h2','same wavelength.',header);
-  button(header,'close',()=>{if(!busy) dialog.close();});
-  const body=make('div','',dialog);
-  body.className='siWaveBody';
-  make('p','',dialog).setAttribute('role','status');
-  dialog.showModal();
-  await run(async()=>{await load(); if(mode && state.preferences?.complete) await matches(mode==='wave_romantic'?'romantic':resultMode);});
-  if(!body.childElementCount) button(body,'retry.',()=>run(load));
+  if(!ahUser?.id||busy) return;
+  if(page!=='Explore') go('Explore');
+  const root=document.querySelector('.siWaveRoute');
+  if(!root)return;
+  owner=ahUser.id;
+  surface=make('section','');
+  surface.className='siWaveExperience';
+  surface.setAttribute('aria-label','Same Wavelength');
+  button(surface,'‹ explore.',exit).className='siWaveExit';
+  make('div','',surface).className='siWaveBody';
+  make('p','',surface).setAttribute('role','status');
+  mount(root);
+  await run(()=>load(mode));
+  if(surface?.isConnected&&!surface.querySelector('.siWaveBody').childElementCount) {
+    button(surface.querySelector('.siWaveBody'),'try again.',()=>run(()=>load(mode)));
+  }
 }
 window.siWaveOpen = open;
 
@@ -317,14 +535,17 @@ window.siWaveDirectory = async (tab='suggested', offset=0) => {
     if(rev===directoryRevision) message.textContent='Member discovery is temporarily unavailable.';
   }
 };
-window.siWaveExplore = () => `<section class="siWaveExplore"><div class="siWaveHero"><svg viewBox="0 0 160 54" aria-hidden="true"><path d="M2 36 Q40 -17 80 27 T158 19"/><path d="M2 18 Q40 70 80 27 T158 36"/></svg><button onclick="siWaveOpen()"><strong>same wavelength.</strong><span>different lives. similar vibes.</span></button></div><section class="siWaveDirectory" aria-label="Discover members"><div>${tabs.map(([key,label])=>`<button data-tab="${key}" onclick="siWaveDirectory('${key}')">${label}</button>`).join('')}</div><form onsubmit="event.preventDefault();siWaveDirectory(this.parentElement.querySelector('[aria-pressed=true]')?.dataset.tab)"><input aria-label="Search members" placeholder="search usernames." maxlength="40"><button>search.</button></form><div class="siWaveMembers"></div></section></section>`;
+window.siWaveExplore = () => `<section class="siWaveExplore"><div class="siWaveHero"><svg viewBox="0 0 160 54" aria-hidden="true"><path d="M2 36 Q40 -17 80 27 T158 19"/><path d="M2 18 Q40 70 80 27 T158 36"/></svg><button onclick="siWaveOpen()"><strong>same wavelength.</strong><span>different lives. similar vibes.</span></button></div><div class="siWaveRoute" hidden></div><section class="siWaveDirectory" aria-label="Discover members"><div>${tabs.map(([key,label])=>`<button data-tab="${key}" onclick="siWaveDirectory('${key}')">${label}</button>`).join('')}</div><form onsubmit="event.preventDefault();siWaveDirectory(this.parentElement.querySelector('[aria-pressed=true]')?.dataset.tab)"><input aria-label="Search members" placeholder="search usernames." maxlength="40"><button>search.</button></form><div class="siWaveMembers"></div></section></section>`;
 const observer=new MutationObserver(()=>{
+  if(surface && ahUser?.id!==owner) {surface=null;state=null;}
+  const route=document.querySelector('.siWaveRoute');
+  if(surface && route && !surface.isConnected) mount(route);
   const directory=document.querySelector('.siWaveDirectory');
-  if(directory && !directory.dataset.initialized) {
+  if(directory && !directory.hidden && !directory.dataset.initialized) {
     directory.dataset.initialized='true';
     void window.siWaveDirectory();
   }
-  if(dialog?.isConnected && ahUser?.id!==owner) dialog.close();
+
 });
 observer.observe(document.getElementById('app'),{childList:true});
 if(document.querySelector('.ahExplorePaused') && ahUser?.id) render();
