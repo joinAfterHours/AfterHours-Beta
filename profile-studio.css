@@ -655,3 +655,12 @@ body[data-page="Friend Profile"] .siSharedPublished .siStudioMock.siHomepageLayo
  background:var(--preset-panel);border:1px solid var(--homepage-rule);border-radius:14px;padding:10px;
 }
 .siStudioFields details:has(.siCustomSource){border:1px solid var(--studio-line);border-radius:8px;padding:8px}
+
+.siStudioFontPicker + label:has(input[type=file]){
+ display:grid;gap:5px;margin-block:10px;padding:8px 10px;
+ border:1px solid var(--studio-line);border-radius:8px;
+}
+.siStudioFontPicker + label small{line-height:1.4}
+.siStudioFontPicker + label input[type=file]{max-width:100%}
+.siStudioFields details:has(.siCustomSource) summary{cursor:pointer;padding-block:6px;font-weight:650}
+.siStudioFields .siCustomSource{font:13px/1.5 ui-monospace,monospace}

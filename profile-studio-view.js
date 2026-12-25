@@ -78,6 +78,19 @@ function bindProfileDock(preview,live){
  preview._siIdentityObserver=resize;requestAnimationFrame(measure);
 }
 
+const uploadedFontLoads=new WeakMap();
+function loadUploadedFont(media,path,family){
+ let fonts=uploadedFontLoads.get(media);
+ if(!fonts){fonts=new Map();uploadedFontLoads.set(media,fonts);}
+ if(!fonts.has(path)){
+   const loading=media.url(path).then(url=>new FontFace(family,'url('+JSON.stringify(url)+')').load())
+     .then(face=>{document.fonts.add(face);})
+     .catch(error=>{fonts.delete(path);throw error;});
+   fonts.set(path,loading);
+ }
+ return fonts.get(path);
+}
+
 function validProfileImage(url){return typeof url==='string'&&/^(https:\/\/|data:image\/(?:jpeg|png|webp|gif);base64,)/i.test(url)}
 
 function compactFavorites(section,details){
@@ -123,7 +136,7 @@ export async function openProfileStudio({client,userId,initial={},profile={},slo
  const get=()=>({...defaults,...state.settings.studioStyle});
  const set=(key,value)=>state.replace({...state.settings,studioStyle:{...get(),[key]:value}},key);
  function mediaPreview(block){const wrap=node('div');wrap.style.cssText='display:grid;gap:6px;min-width:0';const paths=Array.isArray(block.paths)?block.paths.slice(0,6):[];let index=0;const show=()=>{wrap.replaceChildren();const list=block.layout==='slideshow'?paths.slice(index,index+1):paths;if(block.layout==='collage')wrap.style.gridTemplateColumns='repeat(2,minmax(0,1fr))';for(const path of list){const el=node(block.type==='video'?'video':'img');el.style.cssText='width:100%;max-height:320px;object-fit:contain;border-radius:8px';if(block.type==='video'){el.controls=true;el.preload='metadata'}else el.alt='section photo';wrap.append(el);media.url(path).then(url=>{if(el.isConnected)el.src=url}).catch(()=>{if(el.isConnected)el.replaceWith(node('small','media unavailable'))})}if(block.layout==='slideshow'&&paths.length>1)wrap.append(button('‹',()=>{index=(index+paths.length-1)%paths.length;show()}),button('›',()=>{index=(index+1)%paths.length;show()}))};show();return wrap}
- function uploadControl(kind,multiple,onDone){const input=node('input');input.type='file';input.accept=kind==='image'?'image/jpeg,image/png,image/webp,image/gif':'video/mp4,video/webm';input.multiple=multiple;input.onchange=async()=>{if(busy)return;activeUploads++;input.disabled=true;status.textContent='uploading media…';try{const paths=[];for(const file of Array.from(input.files).slice(0,multiple?6:1))paths.push(await media.upload(file,kind));if(paths.length)onDone(paths);status.textContent='media uploaded to private draft.'}catch(e){status.textContent=studioFailure('upload',e,'that media couldn’t be uploaded. check the file and try again.')}finally{activeUploads--;input.disabled=false;input.value=''}};return input}
+ function uploadControl(kind,multiple,onDone,context){const input=node('input');input.type='file';input.accept=kind==='font'?'.woff2,font/woff2':kind==='image'?'image/jpeg,image/png,image/webp,image/gif':'video/mp4,video/webm';input.multiple=multiple;input.onchange=async()=>{if(busy)return;const destination=context?.();activeUploads++;input.disabled=true;status.textContent='uploading media…';try{const paths=[];for(const file of Array.from(input.files).slice(0,multiple?6:1))paths.push(await media.upload(file,kind));if(paths.length)onDone(paths,destination);status.textContent='media uploaded to private draft.'}catch(e){status.textContent=studioFailure('upload',e,kind==='font'?'Choose a valid WOFF2 font under 1 MB.':'that media couldn’t be uploaded. check the file and try again.')}finally{activeUploads--;input.disabled=false;input.value=''}};return input}
  function paint(){renderProfileDesign({preview,settings:get(),profile,media,mediaPreview,slots:cloneProfileSlots(slots)})}
  let sectionStyleTarget='',lookFilter='all',activeCustomSection='';
  async function resetToDefault(){
@@ -267,7 +280,17 @@ export async function openProfileStudio({client,userId,initial={},profile={},slo
  async function refresh(){list.replaceChildren(node('small','loading saved layouts…'));try{const rows=await storage.listLayouts();if(!list.isConnected)return;list.replaceChildren();const valid=rows.filter(row=>row.schema_version===1&&row.settings?.studioStyle);if(!valid.length)list.append(node('small','no saved layouts yet.'));for(const row of valid){const item=node('div');item.className='siSavedLayoutRow';const swatch=node('span');swatch.className='siSavedLayoutSwatch';swatch.style.background=hex(row.settings.studioStyle.outer,defaults.outer);swatch.style.borderColor=hex(row.settings.studioStyle.accent,defaults.accent);const load=button(row.name,()=>{if(busy||activeUploads||!confirm('Load this saved design into your draft? Your published profile will not change.'))return;state.replace({...state.settings,studioStyle:{...defaults,...row.settings.studioStyle}});controls();status.textContent='saved layout loaded into draft.'});load.className='siSavedLayoutName';const del=button('delete',async()=>{if(layoutBusy||!confirm('Delete this saved layout?'))return;layoutBusy=true;del.disabled=true;try{await storage.deleteLayout(row.id);await refresh()}catch(e){status.textContent=studioFailure('delete layout',e,'couldn’t delete that layout. try again.');del.disabled=false}finally{layoutBusy=false}});item.append(swatch,load,del);list.append(item)}}catch(e){list.replaceChildren(node('small','could not load saved layouts.'));status.textContent=studioFailure('load layouts',e,'couldn’t load your saved layouts. try again.')}}
  savedBox.append(name,saveLayoutBtn,list);fields.append(savedBox);refresh();
  }
-   else if(category==='typography'){const picker=node('div');picker.className='siStudioFontPicker';let target=fontTarget;const targets=node('div');targets.className='siStudioFontTargets';const search=node('input');search.type='search';search.placeholder='search fonts';search.setAttribute('aria-label','search fonts');search.value=fontSearch;const gallery=node('div');gallery.className='siStudioFontGallery';function drawFonts(){gallery.replaceChildren();for(const name of fonts.filter(n=>n.toLowerCase().includes(search.value.toLowerCase()))){const available=webFonts.includes(name);if(available)loadStudioFont(name);const tile=button('',()=>{set(target,name);drawFonts()});tile.disabled=!available;tile.setAttribute('aria-pressed',String(get()[target]===name));const sample=node('span',target==='nameFont'?(profile.name||'your name.'):target==='headingFont'?'about me.':'a little about myself.');sample.style.fontFamily=available?'"'+name+'",sans-serif':'inherit';sample.className='siStudioFontSample';tile.append(sample,node('small',name+(available?'':' · pending')));gallery.append(tile)}}for(const [label,key] of [['name','nameFont'],['headings','headingFont'],['body','bodyFont']]){const b=button(label,()=>{target=key;fontTarget=key;for(const el of targets.children)el.setAttribute('aria-pressed',String(el===b));drawFonts()});b.setAttribute('aria-pressed',String(key===target));targets.append(b)}search.oninput=()=>{fontSearch=search.value;drawFonts()};picker.append(targets,search,gallery);fields.append(picker);drawFonts();field('text color','ink','color');const details=node('details');details.append(node('summary','the little details.'));fields.append(details);for(const k of ['name','heading','body']){for(const [suffix,min,max] of [['Size',k==='name'?16:12,k==='name'?64:k==='heading'?36:24],['Weight',100,900],['Spacing',-3,8]]){field(k+' '+suffix.toLowerCase(),k+suffix,'range',[min,max]);details.append(fields.lastElementChild)}const l=node('label',k+' shadow');const cb=node('input');cb.type='checkbox';cb.checked=!!s[k+'Shadow'];cb.onchange=()=>set(k+'Shadow',cb.checked);l.append(cb);details.append(l)}fields.append(node('p','Some fonts have fewer available weights. Fonts marked pending require asset or license verification.'))}
+   else if(category==='typography'){const picker=node('div');picker.className='siStudioFontPicker';let target=fontTarget;const targets=node('div');targets.className='siStudioFontTargets';const search=node('input');search.type='search';search.placeholder='search fonts';search.setAttribute('aria-label','search fonts');search.value=fontSearch;const gallery=node('div');gallery.className='siStudioFontGallery';function drawFonts(){gallery.replaceChildren();for(const name of fonts.filter(n=>n.toLowerCase().includes(search.value.toLowerCase()))){const available=webFonts.includes(name);if(available)loadStudioFont(name);const tile=button('',()=>{set(target,name);drawFonts()});tile.disabled=!available;tile.setAttribute('aria-pressed',String(get()[target]===name));const sample=node('span',target==='nameFont'?(profile.name||'your name.'):target==='headingFont'?'about me.':'a little about myself.');sample.style.fontFamily=available?'"'+name+'",sans-serif':'inherit';sample.className='siStudioFontSample';tile.append(sample,node('small',name+(available?'':' · pending')));gallery.append(tile)}}for(const [label,key] of [['name','nameFont'],['headings','headingFont'],['body','bodyFont']]){const b=button(label,()=>{target=key;fontTarget=key;for(const el of targets.children)el.setAttribute('aria-pressed',String(el===b));drawFonts()});b.setAttribute('aria-pressed',String(key===target));targets.append(b)}search.oninput=()=>{fontSearch=search.value;drawFonts()};picker.append(targets,search,gallery);fields.append(picker);drawFonts();
+ const uploadLabel=node('label','upload a custom font');
+ uploadLabel.append(node('small','Choose a WOFF2 file under 1 MB. It applies to the selected name, heading, or body text.'));
+ uploadLabel.append(uploadControl('font',false,(paths,destination)=>{
+   const current=get();set('uploadedFonts',{...current.uploadedFonts,[destination]:paths[0]});controls();
+ },()=>target));
+ fields.append(uploadLabel);
+ if(s.uploadedFonts?.[target])fields.append(button('remove uploaded font',()=>{
+   const next={...get().uploadedFonts};delete next[target];set('uploadedFonts',next);controls();
+ }));
+ field('text color','ink','color');const details=node('details');details.append(node('summary','the little details.'));fields.append(details);for(const k of ['name','heading','body']){for(const [suffix,min,max] of [['Size',k==='name'?16:12,k==='name'?64:k==='heading'?36:24],['Weight',100,900],['Spacing',-3,8]]){field(k+' '+suffix.toLowerCase(),k+suffix,'range',[min,max]);details.append(fields.lastElementChild)}const l=node('label',k+' shadow');const cb=node('input');cb.type='checkbox';cb.checked=!!s[k+'Shadow'];cb.onchange=()=>set(k+'Shadow',cb.checked);l.append(cb);details.append(l)}fields.append(node('p','Some fonts have fewer available weights. Fonts marked pending require asset or license verification.'))}
    else if(category==='backgrounds'){fields.append(node('h3','your wallpaper.'),uploadControl('image',false,paths=>set('wallpaperPath',paths[0])),button('remove wallpaper',()=>set('wallpaperPath','')));
  if(s.wallpaperPath){
    field('wallpaper position','wallpaperPosition','select',['center','top','bottom','left','right']);
@@ -568,7 +591,19 @@ function renderProfileDesign({preview,settings,profile={},media,mediaPreview,liv
  layer.style.backgroundRepeat=fit==='repeat'?'repeat':'no-repeat';
  layer.style.backgroundSize=fit==='repeat'?'auto':fit;
  layer.style.backgroundPosition=['top','bottom','left','right'].includes(s.wallpaperPosition)?s.wallpaperPosition:'center';
- layer.style.opacity=clamp(s.wallpaperOpacity,0,100,100)/100;backdrop.append(layer);}}).catch(()=>{});return mock;
+ layer.style.opacity=clamp(s.wallpaperOpacity,0,100,100)/100;backdrop.append(layer);}}).catch(()=>{});
+   for(const [key,selector] of [['nameFont','.siProfileHeroText h2'],['headingFont','.siStudioSectionGrid h3,.siProfileSidebar h3,.siProfilePersonalContent h3'],['bodyFont',null]]){
+     const path=s.uploadedFonts?.[key];
+     if(!media||typeof path!=='string'||!/^[-a-f0-9]+\/[-a-f0-9]+\.woff2$/.test(path))continue;
+     const family='si-profile-'+path.split('/')[1].replace('.woff2','');
+     loadUploadedFont(media,path,family).then(()=>{
+       if(!mock.isConnected)return;
+       for(const el of selector?mock.querySelectorAll(selector):[mock]){
+         el.style.fontFamily='"'+family+'", '+el.style.fontFamily;
+       }
+     }).catch(()=>{});
+   }
+   return mock;
  }
 
 export {studioBackground,loadStudioFont,savedMusicSource,musicArt,renderProfileDesign};
