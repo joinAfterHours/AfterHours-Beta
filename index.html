@@ -604,12 +604,16 @@ if(view==='page'&&mod.lookStartsWithPosts(style.look)&&owner&&ahUser){
 const slots={actions:root.querySelector('.ahProfileButtons'),tabs:root.querySelector('.myshortcuts'),favorites:root.querySelector('.ahOwnTopFriends'),wall:root.querySelector('.ahSharedWall'),aboutExtras:root.querySelector(':scope > .myabout:not([hidden])')|| (visitor?root.querySelector(':scope > p:not([role])'):null),stamps:root.querySelector(':scope > .ahProfileStamps'),notice:root.querySelector(':scope > p[role="status"]')};
 if(!visitor&&!ahGuestPreview){const add=document.createElement('button');add.type='button';add.className='siHomepageAddSong';add.textContent='add a profile song';add.onclick=()=>siInlineProfileEdit(root,style);slots.musicAction=add;slots.editIdentity=siProfileControl('Edit profile details','edit',()=>siInlineProfileEdit(root,style));slots.favoritesEdit=siProfileControl('Edit favorites','edit',siFavoritesEdit);slots.editSection=()=>siOpenStudio('sections')}
 if(visitor&&!slots.favorites)slots.favorites=siVisitorFavorites(p);
+if(ahGuestPreview&&!visitor&&!slots.favorites?.querySelector('.ahTopFriendLink')){
+ slots.favorites?.remove();
+ delete slots.favorites;
+}
 slots.feedLink=siProfileFeedLink();
 if(siPins(p).length)slots.pinned=siProfilePinnedSlot(p,!visitor&&!ahGuestPreview);
 const extras=[...root.querySelectorAll(':scope > .ahExtraSection,:scope > .ahMoodSection')];if(extras.length){const wrap=document.createElement('div');wrap.className='siLegacyExtras';wrap.append(...extras);slots.extras=wrap}
 if(slots.tabs){for(const button of slots.tabs.querySelectorAll('button')){const route=button.getAttribute('onclick')?.match(/^siGoProfileTab\('([a-z]+)'\)$/)?.[1];if(route)button.dataset.profileRoute=route;}const following=[];for(let el=slots.tabs.nextElementSibling;el;el=el.nextElementSibling){if(el!==slots.wall&&!(slots.wall&&el.contains(slots.wall)))following.push(el)}if(following.length){const wrap=document.createElement('div');wrap.className='siSharedProfileContent';wrap.append(...following);slots.content=wrap}}
 
-const media={url:async path=>{if(!owner||typeof path!=='string'||!path.startsWith(owner+'/')||!/^[-a-f0-9]+\/[-a-f0-9]+\.(jpg|png|webp|gif|mp4|webm)$/.test(path))throw Error('Invalid media');const {data,error}=await ahClient.storage.from('si-studio-media').createSignedUrl(path,600);if(error)throw error;return data.signedUrl}};
+const media={url:async path=>{if(!owner||typeof path!=='string'||!path.startsWith(owner+'/')||!/^[-a-f0-9]+\/[-a-f0-9]+\.(jpg|png|webp|gif|mp4|webm|woff2)$/.test(path))throw Error('Invalid media');const {data,error}=await ahClient.storage.from('si-studio-media').createSignedUrl(path,600);if(error)throw error;return data.signedUrl}};
 const preview=document.createElement('div');preview.className='siSharedPublishedPreview';preview.style.cssText='padding:8px;box-sizing:border-box;width:100%;font:14px Urbanist,system-ui,sans-serif';
 const mediaPreview=block=>{const wrap=document.createElement('div');wrap.style.cssText='display:grid;gap:6px;min-width:0';const paths=Array.isArray(block.paths)?block.paths.slice(0,6):[];let i=0;const show=()=>{wrap.replaceChildren();wrap.style.gridTemplateColumns=block.layout==='collage'?'repeat(2,minmax(0,1fr))':'1fr';for(const path of block.layout==='slideshow'?paths.slice(i,i+1):paths){const el=document.createElement(block.type==='video'?'video':'img');el.style.cssText='width:100%;max-height:360px;object-fit:contain;border-radius:8px';if(block.type==='video'){el.controls=true;el.preload='metadata'}else{el.alt='profile photo';el.loading='lazy'}wrap.append(el);media.url(path).then(url=>{el.src=url}).catch(()=>el.remove())}if(block.layout==='slideshow'&&paths.length>1){const nav=document.createElement('div');for(const step of [-1,1]){const btn=document.createElement('button');btn.textContent=step<0?'‹':'›';btn.onclick=()=>{i=(i+step+paths.length)%paths.length;show()};nav.append(btn)}wrap.append(nav)}};show();return wrap};
 const original=Array.from(root.children);
@@ -622,7 +626,7 @@ const legacyLabel=legacyMusic?.querySelector('.ahProfileMusic > span:last-child'
 const songTitle=legacyLabel?Array.from(legacyLabel.childNodes).filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim():'';
 const legacyId=legacyMusic?.querySelector('.ahProfileMusic button')?.getAttribute('onclick')?.match(/'([A-Za-z0-9]{22})'/)?.[1];
 const songUrl=legacyId?'https://open.spotify.com/track/'+legacyId:'';
-const profile=siProfileData(p,{view,name,avatar,bio,songTitle:songTitle||p.profileSong||'',songUrl:songUrl||p.profileMusicUrl||''},!visitor);if(saved&&!style.defaultProfile&&!['cover','daydream'].includes(style.look))profile.wallpaperUrl='';
+const profile=siProfileData(p,{view,name,avatar,bio,songTitle:songTitle||p.profileSong||'',songUrl:songUrl||p.profileMusicUrl||''},!visitor&&!ahGuestPreview);if(saved&&!style.defaultProfile&&!['cover','daydream'].includes(style.look))profile.wallpaperUrl='';
 const mock=mod.renderProfileDesign({preview,settings:style,profile,media,mediaPreview,live:true,slots});
 if(!root.isConnected)return;
 const tabs=slots.tabs;
