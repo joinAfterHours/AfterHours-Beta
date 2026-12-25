@@ -582,3 +582,26 @@ body[data-page="Friend Profile"] .siSharedPublished .siStudioMock.siHomepageLayo
  position:relative;margin-top:-18px;z-index:1
 }
 .siHomepageLayout[data-look=hub] .siProfileWorkspace>section{margin-inline:5px}
+
+/* The centered reference looks put identity above profile navigation. */
+.siStudioMock.siHomepageLayout[data-profile-view=page]:is([data-look=minimal],[data-look=midnight])>.siProfileIdentityArea{
+ width:100%;max-width:none;margin:0;border:0;border-radius:0;
+}
+.siStudioMock.siHomepageLayout:is([data-look=minimal],[data-look=midnight]) .siProfileIdentityArea:has(>.siStudioPortrait){
+ justify-items:center;text-align:center;padding:20px 12px 14px!important;gap:6px!important;
+}
+.siHomepageLayout .siProfileIdentityArea:has(>.siStudioPortrait) .siProfileTitleRow{
+ width:100%;text-align:center;padding:0;border:0;
+}
+.siStudioMock.siHomepageLayout .siProfileIdentityArea:has(>.siStudioPortrait) .siStudioHero{
+ grid-template-columns:minmax(0,1fr)!important;justify-items:center;gap:5px!important;text-align:center!important;
+}
+.siHomepageLayout .siProfileIdentityArea:has(>.siStudioPortrait) :is(.siProfilePhotoColumn,.siProfilePersonalContent){
+ border:0;padding:0;justify-items:center;
+}
+.siStudioMock.siHomepageLayout .siProfileIdentityArea:has(>.siStudioPortrait) .siProfileIdentityMeta{
+ align-items:center;text-align:center!important;
+}
+.siStudioMock.siHomepageLayout[data-look=midnight][data-post-display=tiles][data-post-columns="3"]{
+ --profile-post-cols:3;
+}

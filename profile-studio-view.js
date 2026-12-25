@@ -534,7 +534,10 @@ function renderProfileDesign({preview,settings,profile={},media,mediaPreview,liv
     sectionGrid.replaceChildren(...(slots.content?[slots.content]:[]));workspace.append(sectionGrid);
    }
    let dock=null;if(slots.tabs){dock=node('div');dock.className='siProfileDock';dock.append(slots.tabs)}
-   mock.replaceChildren(...[dock,workspace].filter(Boolean));preview.append(mock);bindProfileDock(preview,live);
+   const centeredLook=view==='page'&&['minimal','midnight'].includes(s.look);
+   if(centeredLook&&(!hero.dataset.photoSide||hero.dataset.photoSide==='center'))identity.prepend(frame);
+   const layout=centeredLook?[identity,dock,workspace]:[dock,workspace];
+   mock.replaceChildren(...layout.filter(Boolean));preview.append(mock);bindProfileDock(preview,live);
    const backdrop=node('div');backdrop.className='siFixedProfileBackdrop';backdrop.setAttribute('aria-hidden','true');const syncBackground=()=>{backdrop.style.background=preview.style.background;backdrop.style.backgroundSize=preview.style.backgroundSize;backdrop.style.backgroundPosition=preview.style.backgroundPosition;};syncBackground();preview.prepend(backdrop);if(!s.wallpaperPath&&s.defaultProfile&&!s.plainDefault&&validProfileImage(profile.wallpaperUrl)){const paper=node('img');paper.src=profile.wallpaperUrl;paper.alt='';paper.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover';paper.style.opacity=clamp(profile.wallpaperOpacity,0,1,.35);paper.style.objectPosition=['top','center','bottom'].includes(profile.wallpaperPosition)?profile.wallpaperPosition:'center';backdrop.append(paper)}if(s.wallpaperPath)media.url(s.wallpaperPath).then(url=>{if(backdrop.isConnected&&preview.dataset.wallpaperPath===s.wallpaperPath){const layer=node('div');layer.className='siStudioWallpaperLayer';
  const fit=['contain','repeat'].includes(s.wallpaperFit)?s.wallpaperFit:'cover';
  layer.style.backgroundImage='url('+JSON.stringify(url)+')';
