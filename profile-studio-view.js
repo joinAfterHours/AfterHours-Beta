@@ -91,8 +91,15 @@ function styleSharedControls(slots,look){
      if(description){const hint=node('span',description);hint.className='siLookTabHint';button.append(hint);}
      tabs.append(button);
    }
-   for(const button of [...tabs.children]){
-     if(!profileLookTab(look,button.dataset.profileRoute))tabs.append(button);
+   const previous=tabs.querySelector('.siLookMore');
+   if(previous){tabs.append(...previous.querySelectorAll('button[data-profile-route]'));previous.remove();}
+   const supplemental=[...tabs.children].filter(button=>button.dataset.profileRoute&&!profileLookTab(look,button.dataset.profileRoute));
+   if(look&&supplemental.length){
+     const more=node('details');more.className='siLookMore';
+     const summary=node('summary','more.');
+     if(supplemental.some(button=>button.classList.contains('active')))summary.setAttribute('aria-current','page');
+     const items=node('div');items.className='siLookMoreItems';items.append(...supplemental);
+     more.append(summary,items);tabs.append(more);
    }
  }
 }

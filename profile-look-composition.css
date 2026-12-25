@@ -199,3 +199,22 @@
 .siComposedProfile[data-look=minimal] .siStudioHero,
 .siComposedProfile[data-look=daydream] .siStudioHero{gap:4px}
 .siComposedProfile[data-look=words] .siLookMasthead>.siProfileIdentityArea{padding-block:2px 8px!important}
+
+/* Text-led profile references use text tabs, while Hub and Daydream retain icon shortcuts. */
+.siComposedProfile:is([data-look=minimal],[data-look=lovely],[data-look=midnight],[data-look=throwback],[data-look=personal],[data-look=cover],[data-look=words],[data-look=offline])
+  .siProfileDock .siSharedTabs > button > svg { display:none }
+.siComposedProfile .siLookMore { position:relative;min-width:0;align-self:center }
+.siComposedProfile .siLookMore summary {
+ display:grid;place-items:center;min-height:36px;padding:3px 6px;font-size:11px;cursor:pointer;list-style:none;
+}
+.siComposedProfile .siLookMore summary::-webkit-details-marker { display:none }
+.siComposedProfile .siLookMore summary[aria-current=page] { text-decoration:underline;text-underline-offset:4px }
+.siComposedProfile .siLookMoreItems {
+ display:grid;gap:3px;padding:4px;position:absolute;z-index:10;inset:100% 0 auto auto;
+ min-width:104px;border:1px solid var(--look-rule);background:var(--preset-panel);border-radius:6px;
+}
+.siComposedProfile .siLookMore:not([open]) .siLookMoreItems{display:none}
+.siComposedProfile .siLookMoreItems button { width:100%;justify-content:start }
+@media(max-width:450px){
+ .siComposedProfile[data-look=offline] .siLookMoreItems,.siComposedProfile[data-look=personal] .siLookMoreItems{position:static;min-width:0}
+}
