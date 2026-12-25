@@ -78,3 +78,38 @@
 .siComposedProfile[data-look=midnight][data-post-display=tiles] .ahSharedRows>article[data-expanded=true]{grid-column:1/-1}
 .siComposedProfile[data-post-display=masonry] .ahSharedRows{columns:var(--profile-post-cols,2);column-gap:8px}
 .siComposedProfile[data-post-display=masonry] .ahSharedRows>article{break-inside:avoid}
+
+.siComposedProfile[data-look=words] .siLookMasthead>.siProfileTitleRow {
+  border-block: 1px solid var(--look-rule);
+  padding-block: 18px 12px;
+}
+.siComposedProfile[data-look=words] .siLookMasthead .siProfileIdentityArea {
+  background: transparent !important;
+  border: 0;
+  border-radius: 0;
+}
+.siComposedProfile[data-look=words] .ahSharedRows>article {
+  border: 0 !important;
+  border-block-end: 1px solid var(--look-rule) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+.siComposedProfile[data-look=words] .ahSharedRows>article:first-of-type strong {
+  display: block;
+  max-width: 26ch;
+  letter-spacing: -.025em;
+}
+@media (max-width: 450px) {
+  .siComposedProfile .siSharedTabs>button {
+    min-width: 0;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+  .siComposedProfile[data-look=hub] .siSharedTabs>button {
+    flex-direction: column;
+  }
+  .siLookIndex .siSharedTabs>button {
+    flex-wrap: wrap;
+    text-align: left;
+  }
+}

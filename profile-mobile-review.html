@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Socialish mobile development review</title>
+<style>
+body{margin:12px;background:#17171b;color:#f1ede5;font:15px system-ui,sans-serif}
+nav{display:flex;gap:16px;margin-bottom:12px}
+a{color:inherit}
+iframe{width:390px;height:844px;display:block;border:0;background:#17171b}
+</style></head>
+<body><nav aria-label="Development review">
+<a href="?screen=gallery">Gallery</a><a href="?screen=app">Socialish app</a>
+</nav><iframe title="Socialish at 390 × 844 CSS pixels"></iframe>
+<script>
+document.querySelector('iframe').src = new URLSearchParams(location.search).get('screen') === 'app'
+  ? './'
+  : './profile-design-review.html';
+</script></body></html>

@@ -30,7 +30,7 @@ const lookRows = [
  ['personal','simple','A large portrait and a compact portfolio index.','#cecfc7','#f6f3e8','#262d33','#5d776c','left','right','cards','Manrope'],
  ['hub','interactive','A compact dashboard with shortcuts and one content view.','#e3dfd4','#f6f3eb','#272019','#92826b','left','below','cards','DM Sans'],
  ['cover','visual','A wide cover with identity overlaid above the content.','#222638','#333b4b','#fff8ee','#e4ad82','banner','below','masonry','Playfair Display'],
- ['words','expressive','A publication masthead with uncluttered journal entries.','#f2e9d8','#fff9ed','#352b25','#9b4a42','center','below','journal','Fraunces'],
+ ['words','expressive','A publication masthead with uncluttered journal entries.','#191716','#211e1b','#f1e8de','#aa9680','center','below','journal','Fraunces'],
  ['offline','nostalgic','An oversized title, right-side portrait and numbered index.','#211e22','#302b31','#f2eddd','#e8e772','right','left','feed','Space Grotesk'],
  ['daydream','interactive','A floating profile card and a single content window.','#dbe5d4','#f4f6ee','#2a4033','#69816b','center','below','cards','Quicksand']
 ];
