@@ -130,3 +130,11 @@ body[data-ah-theme="dark"] .siWaveExplore .siWaveDelete { color:#f58989 }
 .siWaveExperience [role=status]:empty { display:none }
 .siWaveDirectory { margin-top:10px }
 .siWaveDirectory form { display:flex;gap:5px }
+.siWaveExplore input:is([type=checkbox],[type=radio]) {
+  width:1rem;
+  min-width:1rem;
+  height:1rem;
+  min-height:1rem;
+  padding:0;
+}
+.siWaveExplore label:has(input[type=checkbox]) > span { min-width:0;overflow-wrap:anywhere }
