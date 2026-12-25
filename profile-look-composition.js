@@ -1,56 +1,76 @@
-// Compose presentation from existing profile nodes. Moving these nodes preserves their handlers.
+// Feature controls stay on their original nodes. This module assigns their visual regions.
+const headerLabels = {
+  minimal:'', lovely:'a little corner of the internet', throwback:'my little space on the web.',
+  personal:'my personal space', hub:'', cover:'', daydream:''
+};
+function region(className, ...children) {
+  const element=document.createElement('div');
+  element.className=className;
+  element.append(...children.filter(Boolean));
+  return element;
+}
+function text(tag, value) {
+  const element=document.createElement(tag);
+  element.textContent=value;
+  return element;
+}
+function profileBar(look) {
+  const label=headerLabels[look];
+  return region('siLookSignature',text('span','socialish.'),label&&text('small',label));
+}
 export function composeProfileLook(look, parts) {
-  const {identity, title, hero, portrait, personal, actions, dock, workspace, sidebar, cover, music} = parts;
-  const region = (className, ...children) => {
-    const element = document.createElement('div');
-    element.className = className;
-    element.append(...children.filter(Boolean));
-    return element;
+  const {identity,title,hero,portrait,photoColumn,personal,about,actions,dock,workspace,sidebar,cover,music}=parts;
+  const alignNameWithPortrait=()=>{
+    if(hero.dataset.photoSide==='center')identity.prepend(portrait);
   };
-  const centerIdentity = () => {
-    if (hero.dataset.photoSide === 'center') identity.prepend(portrait);
-  };
-  const poster = () => {
-    cover.append(title);
-    identity.prepend(cover);
-  };
-
   identity.remove();
-  if (sidebar.parentElement === workspace && !sidebar.childElementCount) sidebar.remove();
-  switch (look) {
+  if(sidebar.parentElement===workspace&&!sidebar.childElementCount)sidebar.remove();
+  switch(look){
     case 'minimal':
-      centerIdentity();
-      return [identity, dock, workspace];
-    case 'lovely':
+      alignNameWithPortrait();
+      return [profileBar(look),identity,dock,workspace];
+    case 'lovely': {
       sidebar.remove();
-      return [cover, dock, region('siLookEditorial', workspace, region('siLookDiarySidebar', identity, sidebar))];
+      const name=title.querySelector('h2')?.textContent.trim().replace(/\.$/,'').split(/\s+/)[0];
+      if(name)cover.append(region('siLookDiaryLabel',text('strong','with love, '+name.toLowerCase()+'.'),text('small','the art of little things')));
+      photoColumn.append(title);
+      if(actions?.childElementCount)personal.append(actions);
+      return [profileBar(look),cover,dock,region('siLookEditorial',workspace,region('siLookDiarySidebar',identity,sidebar))];
+    }
     case 'midnight':
-      centerIdentity();
-      return [identity, dock, workspace];
+      alignNameWithPortrait();
+      return [identity,dock,workspace];
     case 'throwback':
-      if (actions?.childElementCount) personal.append(actions);
-      if (music) identity.append(music);
-      return [identity, dock, workspace];
+      if(actions?.childElementCount)personal.append(region('siLookContact',text('strong','contacting.'),actions));
+      if(music)identity.append(music);
+      return [profileBar(look),identity,dock,workspace];
     case 'personal':
       personal.prepend(title);
-      if (dock) personal.append(dock);
+      if(dock)personal.append(dock);
       hero.classList.remove('siProfilePhotoOnly');
-      return [identity, workspace];
+      return [profileBar(look),identity,workspace];
     case 'hub':
-      return [identity, dock, region('siLookWindow', workspace)];
+      personal.prepend(title);
+      if(about)personal.append(about);
+      hero.classList.remove('siProfilePhotoOnly');
+      return [profileBar(look),identity,dock,region('siLookWindow',workspace)];
     case 'cover':
-      if (hero.dataset.photoSide === 'banner') poster();
-      return [identity, dock, workspace];
+      if(hero.dataset.photoSide==='banner'){
+        cover.append(profileBar(look),title);
+        identity.prepend(cover);
+      }
+      return [identity,dock,workspace];
     case 'words':
-      return [region('siLookMasthead', title, identity), dock, workspace];
+      return [region('siLookMasthead',title,identity),dock,workspace];
     case 'offline':
-      if (music) identity.append(music);
-      return [identity, region('siLookIndex', dock, workspace)];
+      hero.prepend(title);
+      if(music)identity.append(music);
+      return [identity,region('siLookIndex',dock,workspace)];
     case 'daydream':
-      centerIdentity();
+      alignNameWithPortrait();
       cover.className='siLookWallpaper';
-      cover.append(identity);
-      return [cover, dock, region('siLookWindow', workspace)];
+      cover.append(profileBar(look),identity);
+      return [cover,dock,region('siLookWindow',workspace)];
     default:
       throw new Error('Unsupported profile composition');
   }

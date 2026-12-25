@@ -124,3 +124,66 @@
 .siComposedProfile .siProfileTitleRow h2{text-wrap:balance}
 .siComposedProfile[data-look=cover] .siProfileCoverArt.siLookNoPhoto{--look-cover-min:0px}
 .siComposedProfile[data-look=cover] .siProfileCoverArt.siLookNoPhoto .siProfileTitleRow{padding-block:10px}
+
+/* Shared presentation for gallery, editor preview, and member profiles. */
+.siComposedProfile .siLookSignature{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px;padding:8px 11px;line-height:1.2}
+.siComposedProfile .siLookSignature small{font-size:10px;text-align:right}
+.siComposedProfile .siProfileIdentityArea{box-shadow:none}
+.siComposedProfile .siProfileIdentityArea .siStudioHero{align-items:start;gap:10px}
+.siComposedProfile .siProfilePersonalContent>section{margin:0;padding:0;background:transparent!important;border:0!important;box-shadow:none!important}
+.siComposedProfile .siProfilePersonalContent>section>h3{font-weight:600}
+.siComposedProfile .siProfileTitleRow h2{overflow-wrap:break-word}
+.siComposedProfile .siStudioSectionGrid{display:grid;gap:10px}
+.siComposedProfile[data-look=minimal] .siProfileIdentityArea{gap:7px!important;padding-block:12px 14px!important}
+.siComposedProfile[data-look=minimal] .siProfilePersonalContent h3,
+.siComposedProfile[data-look=midnight] .siProfilePersonalContent h3{display:none}
+.siComposedProfile[data-look=minimal] .siSharedActions button{border-radius:99px!important}
+.siComposedProfile[data-look=lovely]>.siProfileCoverArt{place-items:center;padding:12px}
+.siLookDiaryLabel{display:grid;justify-items:center;gap:3px;text-align:center;background:#fff3dddf;color:#4d3a33;padding:10px 18px}
+.siLookDiaryLabel strong{font:500 clamp(18px,6cqw,26px) Georgia,serif}
+.siLookDiaryLabel small{font-size:9px;letter-spacing:.15em;text-transform:uppercase}
+.siLookDiarySidebar .siProfilePhotoColumn{justify-items:center}
+.siLookDiarySidebar .siProfilePersonalContent{text-align:center}
+.siLookDiarySidebar .siSharedActions{display:grid!important;grid-template-columns:1fr;width:100%}
+.siComposedProfile[data-look=lovely] .siLookEditorial .siProfileWorkspace{padding-inline:8px 2px}
+.siComposedProfile[data-look=lovely] .ahSharedRows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.siComposedProfile[data-look=lovely] .ahSharedRows>article:has(blockquote){grid-column:1/-1}
+.siComposedProfile[data-look=midnight] .siProfileIdentityArea{border:0;border-radius:0;gap:7px!important}
+.siComposedProfile[data-look=midnight] .siProfileTitleRow h2{text-transform:uppercase;letter-spacing:.24em!important}
+.siComposedProfile[data-look=midnight] .siSharedTabs button{text-transform:uppercase;font-size:10px}
+.siComposedProfile[data-look=midnight] .siProfileWorkspace{padding-inline:0}
+.siComposedProfile[data-look=midnight] .ahSharedRows>article{border:0!important;border-radius:0!important;min-width:0}
+.siComposedProfile[data-look=midnight] .ahSharedRows>article img:not(.ahWallPostAvatar img){filter:grayscale(1);object-fit:cover}
+.siComposedProfile[data-look=throwback] .siLookSignature{background:#65548e;color:white}
+.siLookContact{border:1px solid var(--look-rule);margin-top:6px}
+.siLookContact>strong{display:block;background:#65548e;color:white;padding:3px 6px;font-size:11px}
+.siLookContact .siSharedActions{padding:3px}
+.siComposedProfile[data-look=throwback] .siSharedTabs{background:#65548e!important;padding-inline:3px!important}
+.siComposedProfile[data-look=throwback] .siSharedTabs button{color:white!important;background:transparent!important}
+.siComposedProfile[data-look=personal] .siProfilePhotoColumn .siStudioPortrait{aspect-ratio:3/4!important}
+.siComposedProfile[data-look=personal] .siProfileIdentityArea{border:0;border-radius:0}
+.siComposedProfile[data-look=personal] .siSharedTabs button{border:0!important;background:transparent!important}
+.siComposedProfile[data-look=hub] .siProfileIdentityArea .siStudioHero{grid-template-columns:64px minmax(0,1fr)}
+.siComposedProfile[data-look=hub] .siProfileTitleRow h2{line-height:1;margin-block:0 3px}
+.siComposedProfile[data-look=hub] .siSharedTabs button{border:0!important;border-radius:9px!important}
+.siComposedProfile[data-look=hub] .siSharedTabs button.active{background:var(--preset-accent)!important;color:var(--preset-panel)!important}
+.siComposedProfile[data-look=cover] .siProfileIdentityArea{padding:0!important;border:0;gap:8px!important}
+.siComposedProfile[data-look=cover] .siProfileCoverArt{position:relative}
+.siComposedProfile[data-look=cover] .siProfileCoverArt .siLookSignature{position:absolute;inset:0 0 auto;color:white;background:linear-gradient(#0005,transparent)}
+.siComposedProfile[data-look=cover] .siProfileIdentityArea>.siStudioHero{padding-inline:9px}
+.siComposedProfile[data-look=words] .siProfileIdentityArea{padding:5px 10px!important}
+.siComposedProfile[data-look=words] .siProfileIdentityArea .siStudioHero{grid-template-columns:42px minmax(0,1fr)}
+.siComposedProfile[data-look=words] .siLookMasthead .siProfilePhotoColumn{grid-template-columns:42px auto;align-items:center}
+.siComposedProfile[data-look=words] .siLookMasthead .siProfilePhotoColumn .siProfileIdentityMeta{white-space:nowrap}
+.siComposedProfile[data-look=offline] .siStudioHero{grid-template-columns:minmax(0,1fr) minmax(60px,32%)}
+.siComposedProfile[data-look=offline] .siStudioHero>.siProfileTitleRow{grid-column:1;grid-row:1}
+.siComposedProfile[data-look=offline] .siStudioHero>.siProfilePersonalContent{grid-column:1;grid-row:2}
+.siComposedProfile[data-look=offline] .siStudioHero>.siProfilePhotoColumn{grid-column:2;grid-row:1/3}
+.siComposedProfile[data-look=offline] .siStudioPortrait img{filter:grayscale(1)}
+.siComposedProfile[data-look=offline] .siProfileIdentityArea{border-radius:0}
+.siComposedProfile[data-look=offline] .siLookIndex .siSharedTabs button{background:transparent!important;border-radius:0!important}
+.siComposedProfile[data-look=offline] .siLookIndex .siSharedTabs button.active{background:var(--preset-accent)!important;color:var(--preset-outer)!important}
+.siComposedProfile[data-look=daydream] .siLookWallpaper{position:relative;padding:16px 11%}
+.siComposedProfile[data-look=daydream] .siLookWallpaper .siLookSignature{position:absolute;inset:0 0 auto;color:white;text-shadow:0 1px 3px #000}
+.siComposedProfile[data-look=daydream] .siLookWallpaper .siProfileIdentityArea{gap:7px!important;border:0}
+.siComposedProfile[data-look=daydream] .siSharedTabs button{flex-direction:column;min-height:45px!important}
