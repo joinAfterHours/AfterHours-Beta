@@ -1,0 +1,255 @@
+body {
+  --si-form-accent: var(--si-ui-accent, #bcad99);
+  --si-form-ink: var(--si-ui-ink, #f1ede5);
+  --si-form-muted: var(--si-ui-muted, #b9b0a2);
+  --si-form-surface: var(--si-ui-field, #211e1b);
+  --si-form-background: var(--si-ui-bg, #181512);
+}
+body[data-page="Welcome"] {
+  --si-form-accent: #bcad99;
+}
+@media (prefers-color-scheme: light) {
+  body[data-page="Welcome"]:has(.siMemberAuth) {
+    --si-form-ink: #26221d;
+    --si-form-muted: #5e554a;
+    --si-form-surface: #ffffff;
+    --si-form-background: #f8f5ef;
+  }
+}
+body[data-page="Welcome"]:has(.siMemberAuth) #app {
+  background: var(--si-form-background) !important;
+}
+body #app .siMemberAuth {
+  min-height: 100svh;
+  padding: max(20px, env(safe-area-inset-top)) 26px max(24px, env(safe-area-inset-bottom));
+  color: var(--si-form-ink);
+  background: var(--si-form-background);
+}
+.siAuthWordmark {
+  margin: 22px 0 5px;
+  color: var(--si-form-ink);
+  font: 800 clamp(30px, 8vw, 38px)/1.15 Outfit, system-ui, sans-serif;
+  letter-spacing: -.06em;
+  text-align: center;
+}
+.siAuthWordmark span {
+  color: var(--si-form-accent);
+}
+body #app .siMemberAuth h1 {
+  color: var(--si-form-ink);
+  font: 700 26px/1.25 Outfit, system-ui, sans-serif !important;
+  text-align: center;
+  margin: 0 0 16px;
+}
+.siMemberAuthForm {
+  display: grid;
+  gap: 5px;
+  margin: auto;
+}
+.siMemberAuthForm label {
+  margin-top: 4px;
+}
+.siRequiredHint,
+.siMemberAuthForm small {
+  margin: 0;
+  color: var(--si-form-muted);
+  font-size: 12px;
+}
+.siMemberAuthForm #siPasswordHint {
+  margin-bottom: 2px;
+}
+.siFieldLabel {
+  display: inline-block;
+  color: var(--si-form-ink);
+  font: 700 13px/1.35 Comfortaa, system-ui, sans-serif;
+}
+.siMemberAuthForm:has(#siAuthConfirm) .siFieldLabel,
+.ahNewOnboard .onfield:has(:required) .siFieldLabel {
+  background: color-mix(in srgb, var(--si-form-accent) 23%, transparent);
+  padding: 3px 6px;
+  border-radius: 5px;
+}
+.siPasswordField {
+  position: relative;
+}
+body #app .siMemberAuthForm .siPasswordField input {
+  padding-inline-end: 51px;
+}
+body #app .siPasswordField button {
+  position: absolute;
+  inset: 0 1px 0 auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  padding: 0;
+  min-height: 0;
+  color: var(--si-form-ink);
+  background: transparent;
+  border: 0;
+  border-radius: 10px;
+}
+.siPasswordField svg {
+  width: 19px;
+  height: 19px;
+}
+body #app .siMemberAuth:is(.siAuthApproved) :is(.siAuthBack,.siAuthForgot,.siAuthLink,#ahStatus,.siAuthFoot) {
+  color: var(--si-form-muted) !important;
+}
+body #app .siMemberAuth #ahStatus.siFormError {
+  color: #f38c8c !important;
+}
+@media (prefers-color-scheme: light) {
+  body #app .siMemberAuth #ahStatus.siFormError {
+    color: #972e39 !important;
+  }
+}
+body #app .siMemberAuth .siAuthSubmit {
+  min-height: 44px;
+  margin-top: 10px;
+  border-radius: 11px !important;
+  background: #bcad99 !important;
+  color: #181512 !important;
+}
+body #app .siMemberAuth .siAuthFoot {
+  margin-top: 16px;
+}
+body #app .ahNewOnboard > h2 {
+  margin: 4px 0;
+  text-align: center;
+}
+body #app .ahNewOnboard .onfield {
+  margin-block: 8px;
+}
+
+/* Limit shared styling to editors and forms. Published profiles and editor previews keep their own controls. */
+html body :is(
+  #app .siMemberAuthForm, #app .ahNewOnboard,
+  body[data-page="Edit Profile"] #app .ahEditPage,
+  body[data-page="Settings"] #app,
+  body[data-page="Anonymous Activity"] #app,
+  body[data-page="Ask Me"] #app,
+  body[data-page="Local Tea"] #app,
+  body[data-page="Post"] #app:has(#postcat),
+  dialog.siStudioShell .siStudioFields, dialog.ahWallPrivacyForm,
+  dialog.siIdentityDialog, dialog.siSitePreferencesDialog, dialog.siPresenceDialog,
+  dialog.ahDatingLiveDialog, dialog.ahLocalConfirm, dialog#nfDialog,
+  dialog#ahRecoveryDialog, form:has(.ahReportReasons)
+) :is(
+  textarea, select, input:not([type]), input:is([type="text"],[type="email"],[type="password"],[type="search"],[type="url"],[type="number"],[type="tel"])
+):not(:is(#editpreview *)) {
+  border: 1px dotted var(--si-form-accent) !important;
+  border-radius: 10px !important;
+  color: var(--si-form-ink) !important;
+  background: var(--si-form-surface) !important;
+  font-family: Comfortaa, system-ui, sans-serif !important;
+  font-size: 16px !important;
+}
+html body :is(
+  #app .siMemberAuthForm, #app .ahNewOnboard,
+  body[data-page="Edit Profile"] #app .ahEditPage,
+  body[data-page="Settings"] #app,
+  body[data-page="Anonymous Activity"] #app,
+  body[data-page="Ask Me"] #app,
+  body[data-page="Local Tea"] #app,
+  body[data-page="Post"] #app:has(#postcat),
+  dialog.siStudioShell .siStudioFields, dialog.ahWallPrivacyForm,
+  dialog.siIdentityDialog, dialog.siSitePreferencesDialog, dialog.siPresenceDialog,
+  dialog.ahDatingLiveDialog, dialog.ahLocalConfirm, dialog#nfDialog,
+  dialog#ahRecoveryDialog, form:has(.ahReportReasons)
+) :is(label,legend):not(:is(#editpreview *)) {
+  font-family: Comfortaa, system-ui, sans-serif !important;
+}
+html body :is(
+  #app .siMemberAuthForm, #app .ahNewOnboard,
+  body[data-page="Edit Profile"] #app .ahEditPage,
+  body[data-page="Settings"] #app,
+  body[data-page="Anonymous Activity"] #app,
+  body[data-page="Ask Me"] #app,
+  body[data-page="Local Tea"] #app,
+  body[data-page="Post"] #app:has(#postcat),
+  dialog.siStudioShell .siStudioFields, dialog.ahWallPrivacyForm,
+  dialog.siIdentityDialog, dialog.siSitePreferencesDialog, dialog.siPresenceDialog,
+  dialog.ahDatingLiveDialog, dialog.ahLocalConfirm, dialog#nfDialog,
+  dialog#ahRecoveryDialog, form:has(.ahReportReasons)
+) :is(input,textarea,select):focus-visible:not(:is(#editpreview *)) {
+  outline: 2px solid var(--si-form-accent) !important;
+  outline-offset: 2px;
+}
+html body #app .siMemberAuthForm input {
+  box-sizing: border-box;
+  min-height: 42px;
+  padding: 8px 11px;
+  margin: 0;
+}
+html body #app .siMemberAuthForm input:autofill {
+  -webkit-text-fill-color: var(--si-form-ink) !important;
+  box-shadow: 0 0 0 100px var(--si-form-surface) inset !important;
+}
+html body #app :is([data-si-install], [data-si-install-nudge])[hidden] {
+  display: none !important;
+}
+body #app .siWelcomeInstall {
+  margin: 12px auto 0;
+  border: 0;
+  background: transparent;
+  color: #bcad99;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  min-height: 44px;
+}
+body #app .siApprovedWelcome .siApprovedFooter {
+  margin-top: 26px;
+}
+.siInstallNudge {
+  display: flex;
+  justify-content: space-between;
+  margin-block: 6px;
+  padding-inline: 5px;
+  border: 1px solid var(--si-ui-line, #51483d);
+  border-radius: 10px;
+  background: var(--si-form-background);
+}
+body #app .siInstallNudge button {
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--si-form-ink);
+}
+body #app .siInstallNudge button:last-child {
+  min-width: 44px;
+}
+.siInstallGuide {
+  box-sizing: border-box;
+  width: min(360px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  overflow: auto;
+  padding: 21px;
+  border: 1px solid var(--si-form-accent);
+  border-radius: 14px;
+  color: var(--si-form-ink);
+  background: var(--si-form-background);
+}
+.siInstallGuide::backdrop {
+  background: rgb(0 0 0 / .65);
+}
+.siInstallGuide h2 {
+  margin: 9px 0;
+  font: 700 23px/1.2 Outfit, system-ui, sans-serif;
+}
+.siInstallGuide p {
+  margin: 8px 0;
+  line-height: 1.45;
+}
+.siInstallGuide [data-install-steps] {
+  font-weight: 700;
+}
+.siInstallGuide form {
+  margin-top: 12px;
+}
+.siInstallGuide button {
+  min-height: 44px;
+  width: 100%;
+  color: var(--si-form-ink);
+  background: var(--si-form-surface);
+  border: 1px solid var(--si-form-accent);
+}

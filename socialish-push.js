@@ -149,6 +149,12 @@ async function siPushOpenActivity(id) {
   if(!active())return;
   if(result.error)return unavailable();
   row.is_read=true;void siPushRefreshBadge();
+  if(type.startsWith('wave_')){
+   if(!window.siWaveOpen)return unavailable();
+   navigate('Explore');
+   await window.siWaveOpen(type);
+   return;
+  }
   if(type.startsWith('wall_')){
    if(!await ahOpenWallActivity(row,uid))unavailable();
    return;
