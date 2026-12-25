@@ -187,3 +187,15 @@
 .siComposedProfile[data-look=daydream] .siLookWallpaper .siLookSignature{position:absolute;inset:0 0 auto;color:white;text-shadow:0 1px 3px #000}
 .siComposedProfile[data-look=daydream] .siLookWallpaper .siProfileIdentityArea{gap:7px!important;border:0}
 .siComposedProfile[data-look=daydream] .siSharedTabs button{flex-direction:column;min-height:45px!important}
+
+/* Preserve readable text columns on narrower member screens. */
+.siComposedProfile[data-look=lovely] .siLookDiarySidebar .siStudioHero{align-items:start!important;width:100%}
+.siComposedProfile[data-look=lovely] .siLookDiarySidebar .siProfilePersonalContent{width:100%;max-width:none}
+.siComposedProfile[data-look=lovely] .siLookDiarySidebar .siProfileIdentityArea{padding-inline:8px!important}
+.siComposedProfile[data-look=midnight] .siProfilePersonalContent,
+.siComposedProfile[data-look=minimal] .siProfilePersonalContent,
+.siComposedProfile[data-look=daydream] .siProfilePersonalContent{max-width:26ch}
+.siComposedProfile[data-look=midnight] .siStudioHero,
+.siComposedProfile[data-look=minimal] .siStudioHero,
+.siComposedProfile[data-look=daydream] .siStudioHero{gap:4px}
+.siComposedProfile[data-look=words] .siLookMasthead>.siProfileIdentityArea{padding-block:2px 8px!important}

@@ -555,7 +555,7 @@ function renderProfileDesign({preview,settings,profile={},media,mediaPreview,liv
    if(slots.actions)identity.append(slots.actions);
    styleSharedControls(slots,s.look);
    const studio=slots.studioAction||slots.actions?.querySelector('.siPrimaryProfileAction');
-   const ownerBar=s.look&&live&&(profile.ownerControls||slots.actions?.querySelector('button')?.textContent.trim()==='exit preview.')?node('div'):null;
+   const ownerBar=s.look&&live&&(profile.ownerControls||Array.from(slots.actions?.querySelectorAll('button')||[]).some(control=>control.textContent.trim().toLowerCase()==='exit preview.'))?node('div'):null;
    if(ownerBar){
      ownerBar.className='siProfileOwnerTools';
      const add=control=>{if(control)ownerBar.append(control);};
@@ -600,7 +600,13 @@ function renderProfileDesign({preview,settings,profile={},media,mediaPreview,liv
        sectionGrid.append(custom);
      }
     }
-    if(sectionGrid.childElementCount)workspace.append(sectionGrid);
+    if(sectionGrid.childElementCount){
+      if(lookStartsWithPosts(s.look)&&wall?.parentElement===sectionGrid){
+        wall.querySelector(':scope > h3')?.remove();
+        sectionGrid.prepend(wall);
+      }
+      workspace.append(sectionGrid);
+    }
    }else if(view==='feed'){
     if(wall){wall.classList.add('siHomeActivitySection');wall.querySelector(':scope > h3')?.remove();workspace.append(wall)}
     else if(slots.wall)workspace.append(slots.wall);else if(!live)workspace.append(node('p','your feed activity.'));
