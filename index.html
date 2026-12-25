@@ -588,7 +588,7 @@ const style=siProfileStyleFor(p,saved);
 const originalMarkup=root.innerHTML;
 root.classList.add('siHomepageLoading');root.dataset.sharedRendering='pending';
 try{
-const mod=await import('./profile-studio-view.js?v=approved-looks-1');if(!root.isConnected)return;
+const mod=await import('./profile-studio-view.js?v=custom-sections-1');if(!root.isConnected)return;
 const visitor=root.classList.contains('ahVisitor'),owner=visitor?fcViewing?.id:ahUser?.id;
 const name=root.querySelector('.myidentity h2')?.textContent||'';
 const avatar=root.querySelector('.myavatar img')?.src||'';
@@ -3925,7 +3925,7 @@ function siStudioOpenFailure(startCategory,error){
  sheet.querySelector('.siActionPrimary').onclick=()=>{sheet.close();void siOpenStudio(startCategory)};
  siShowActionSheet(sheet);
 }
-async function siOpenStudio(startCategory='layouts'){if(!ahUser||ahGuestPreview||siStudioOpening||document.querySelector('.siStudioShell'))return;siStudioOpening=true;const uid=ahUser.id;try{const {data,error}=await ahClient.from('profiles').select('customization').eq('id',uid).single();if(error)throw error;if(ahUser?.id!==uid)return;const mod=await import('./profile-studio-view.js?v=approved-looks-1');if(ahUser?.id!==uid)return;const profileRoot=document.querySelector('.myprofile.siSharedPublished')||document.querySelector('.myprofile');
+async function siOpenStudio(startCategory='layouts'){if(!ahUser||ahGuestPreview||siStudioOpening||document.querySelector('.siStudioShell'))return;siStudioOpening=true;const uid=ahUser.id;try{const {data,error}=await ahClient.from('profiles').select('customization').eq('id',uid).single();if(error)throw error;if(ahUser?.id!==uid)return;const mod=await import('./profile-studio-view.js?v=custom-sections-1');if(ahUser?.id!==uid)return;const profileRoot=document.querySelector('.myprofile.siSharedPublished')||document.querySelector('.myprofile');
 const getSlot=selector=>profileRoot?.querySelector(selector);
 const slots=mod.cloneProfileSlots({actions:getSlot('.siSharedActions,.ahProfileButtons'),studioAction:getSlot('.siHomepageStudioAction'),tabs:getSlot('.siSharedTabs,.myshortcuts')||document.querySelector('#app>.siLiveProfileDock .siSharedTabs'),favorites:getSlot('.ahOwnTopFriends'),wall:getSlot('.ahSharedWall'),wallHeading:getSlot('.siSharedWallHeading'),meta:getSlot('.siProfileIdentityMeta'),content:getSlot('.siSharedProfileContent'),aboutExtras:getSlot('.myabout:not([hidden])'),extras:getSlot('.siLegacyExtras'),notice:getSlot('.siProfileSidebar > p[role="status"]'),stamps:getSlot('.ahProfileStamps'),musicAction:getSlot('.siHomepageAddSong'),feedLink:getSlot('.siHomeFeedLink'),pinned:getSlot('.siHomePinned'),editIdentity:getSlot('.siHomeIdentityArea .siHomePencil,.siProfileTitleRow .siHomePencil'),favoritesEdit:getSlot('.siFavoritesEdit')});
 const prefs=siSitePreferences(s);const defaultStyle={...siProfileStyleFor({accent:prefs.accent,profileFont:prefs.font},null),plainDefault:true};

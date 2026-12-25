@@ -469,10 +469,12 @@ async function home() {
   if(!p) {
     body.classList.add('siWaveWelcome');
     body.insertAdjacentHTML('afterbegin',waves);
-    make('h3','different lives. similar vibes.',body);
+    const headline=make('h3','different lives.',body);
+    headline.append(document.createElement('br'),document.createTextNode('similar vibes.'));
     make('p','a few oddly specific questions. a chance to meet someone who just gets you.',body);
+    make('small','about 2 minutes · completely optional',body);
     button(body,'find my people.',()=>preferences()).className='siWavePrimary';
-    button(body,'maybe later.',exit);
+    button(body,'skip for now.',exit);
   } else {
     button(body,'continue quiz.',startQuiz).className='siWavePrimary';
     button(body,'matching settings.',settings);

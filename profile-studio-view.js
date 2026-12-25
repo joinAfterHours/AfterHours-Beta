@@ -23,6 +23,10 @@ function studioBackground(mode,a,b,angle=45,size=24,opacity=100){a=hex(a,'#faf8f
 
 function musicSource(raw){try{const u=new URL(raw);if(u.protocol!=='https:'||u.username||u.password)return null;const host=u.hostname.toLowerCase();if(host==='open.spotify.com'){const m=u.pathname.match(/^\/(?:intl-[a-z]+\/)?track\/([A-Za-z0-9]{22})\/?$/);if(m)return {provider:'Spotify',id:m[1],embed:'https://open.spotify.com/embed/track/'+m[1]}}if(['www.youtube.com','youtube.com','m.youtube.com','youtu.be'].includes(host)){const id=host==='youtu.be'?u.pathname.slice(1):u.searchParams.get('v')||u.pathname.match(/^\/shorts\/([^/]+)$/)?.[1];if(/^[A-Za-z0-9_-]{11}$/.test(id||''))return {provider:'YouTube',id,embed:'https://www.youtube-nocookie.com/embed/'+id}}if(host==='music.apple.com'&&/^\/[a-z]{2}\/album\//.test(u.pathname)&&/^\d+$/.test(u.searchParams.get('i')||''))return {provider:'Apple Music',id:u.pathname+'?i='+u.searchParams.get('i'),embed:'https://embed.music.apple.com'+u.pathname+'?i='+u.searchParams.get('i')};if(host==='soundcloud.com'&&/^\/[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+\/?$/.test(u.pathname))return {provider:'SoundCloud',id:u.pathname,embed:'https://w.soundcloud.com/player/?url='+encodeURIComponent('https://soundcloud.com'+u.pathname)+'&auto_play=false'};return null}catch{return null}}
 function savedMusicSource(s){if(s.musicProvider==='Spotify')return musicSource('https://open.spotify.com/track/'+s.musicId);if(s.musicProvider==='YouTube')return musicSource('https://youtu.be/'+s.musicId);if(s.musicProvider==='Apple Music')return musicSource('https://music.apple.com'+s.musicId);if(s.musicProvider==='SoundCloud')return musicSource('https://soundcloud.com'+s.musicId);return null}
+function customSections(style) {
+ if(Array.isArray(style.customSections))return style.customSections.filter(section=>section&&typeof section.id==='string').slice(0,8);
+ return style.customHtml||style.customCss?[{id:'legacy',title:'custom section',html:style.customHtml||'',css:style.customCss||''}]:[];
+}
 const categories=['structure','colors','layouts','typography','backgrounds','profile photo','borders','shadows','opacity','graphics','sections','music','advanced'];
 const node=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n};
 const button=(text,fn)=>{const b=node('button',text);b.type='button';b.onclick=fn;return b};
@@ -121,7 +125,7 @@ export async function openProfileStudio({client,userId,initial={},profile={},slo
  function mediaPreview(block){const wrap=node('div');wrap.style.cssText='display:grid;gap:6px;min-width:0';const paths=Array.isArray(block.paths)?block.paths.slice(0,6):[];let index=0;const show=()=>{wrap.replaceChildren();const list=block.layout==='slideshow'?paths.slice(index,index+1):paths;if(block.layout==='collage')wrap.style.gridTemplateColumns='repeat(2,minmax(0,1fr))';for(const path of list){const el=node(block.type==='video'?'video':'img');el.style.cssText='width:100%;max-height:320px;object-fit:contain;border-radius:8px';if(block.type==='video'){el.controls=true;el.preload='metadata'}else el.alt='section photo';wrap.append(el);media.url(path).then(url=>{if(el.isConnected)el.src=url}).catch(()=>{if(el.isConnected)el.replaceWith(node('small','media unavailable'))})}if(block.layout==='slideshow'&&paths.length>1)wrap.append(button('‹',()=>{index=(index+paths.length-1)%paths.length;show()}),button('›',()=>{index=(index+1)%paths.length;show()}))};show();return wrap}
  function uploadControl(kind,multiple,onDone){const input=node('input');input.type='file';input.accept=kind==='image'?'image/jpeg,image/png,image/webp,image/gif':'video/mp4,video/webm';input.multiple=multiple;input.onchange=async()=>{if(busy)return;activeUploads++;input.disabled=true;status.textContent='uploading media…';try{const paths=[];for(const file of Array.from(input.files).slice(0,multiple?6:1))paths.push(await media.upload(file,kind));if(paths.length)onDone(paths);status.textContent='media uploaded to private draft.'}catch(e){status.textContent=studioFailure('upload',e,'that media couldn’t be uploaded. check the file and try again.')}finally{activeUploads--;input.disabled=false;input.value=''}};return input}
  function paint(){renderProfileDesign({preview,settings:get(),profile,media,mediaPreview,slots:cloneProfileSlots(slots)})}
- let sectionStyleTarget='',lookFilter='all';
+ let sectionStyleTarget='',lookFilter='all',activeCustomSection='';
  async function resetToDefault(){
    if(busy||activeUploads)return;
    if(!confirm('Switch to the default layout? Your current design will be saved in your saved layouts. Your photo, bio, song, favorites, pinned posts and feed will stay. Publish when ready.'))return;
@@ -147,35 +151,59 @@ export async function openProfileStudio({client,userId,initial={},profile={},slo
      input.value=s[key]??({photoSide:'left',sidebarSide:'below',postDisplay:'feed',postColumns:'2',pageWidth:900,wallpaperPosition:'center',wallpaperFit:'cover',wallpaperOpacity:100})[key]??'';input.onchange=()=>set(key,type==='range'?Number(input.value):input.value);if(type==='range'||type==='color')input.oninput=input.onchange;
      if(type==='range'){const value=node('span',String(input.value));value.className='siStudioRangeValue';const update=input.oninput;input.oninput=()=>{value.textContent=input.value;update()};l.append(value)}l.append(input);if(explanations[key])l.append(node('small',explanations[key]));fields.append(l);
    }
-   if(category==='graphics'){fields.append(node('p','graphics. — coming soon'));}
+   if(category==='graphics'){fields.append(node('p','graphics. — coming soon.'));}
    else if(category==='advanced'){
-     fields.append(node('h3','custom profile section.'));
-     fields.append(node('p','Use basic HTML and scoped CSS for a static section. Links, scripts, forms and external files are unavailable.'));
-     const feedback=node('p');feedback.setAttribute('role','status');
-     for(const [key,label] of [['customHtml','HTML'],['customCss','CSS']]){
-       const wrap=node('label',label),input=node('textarea');
-       input.maxLength=2000;input.rows=5;input.spellcheck=false;input.value=s[key]||'';input.className='siCustomSource';
-       const inspect=node('details'),colored=node('pre');
-       inspect.className='siCustomSyntax';inspect.append(node('summary','syntax preview'),colored);
-       const paintCode=()=>{
-         const tokens=key==='customHtml'?/(<[^>]*>)/g:/([.#]?[a-z-]+(?=\s*[:{])|#[a-f0-9]{3,8}|[{};])/gi;
-         colored.replaceChildren();
-         input.value.split(tokens).forEach((value,index)=>{
-           if(index%2===0)colored.append(document.createTextNode(value));
-           else colored.append(node('mark',value));
-         });
+     fields.append(node('h3','custom code.'));
+     fields.append(node('p','Each section has its own HTML and CSS. Changes update the preview and save to your private draft.'));
+     const sections=customSections(s);
+     function update(next,group=''){state.replace({...state.settings,studioStyle:{...get(),customSections:next}},group);}
+     for(const [index,section] of sections.entries()){
+       const group=node('details');group.open=section.id===activeCustomSection||(!activeCustomSection&&index===0);
+       const summary=node('summary',section.title||'untitled section');group.append(summary);
+       group.ontoggle=()=>{if(group.open)activeCustomSection=section.id;};
+       const edit=(key,value)=>{
+         update(customSections(get()).map(item=>item.id===section.id?{...item,[key]:value}:item),section.id+'-'+key);
        };
-       paintCode();
-       input.oninput=()=>{
-         paintCode();
-         set(key,input.value);
-         const current=get();feedback.textContent=customProfilePanel(current.customHtml,current.customCss).notes.join(' ');
-       };
-       wrap.append(input);fields.append(wrap,inspect);
+       const name=node('input');name.value=section.title||'';name.maxLength=60;name.setAttribute('aria-label','section name');
+       name.oninput=()=>{edit('title',name.value);summary.textContent=name.value||'untitled section';};
+       group.append(name);
+       const feedback=node('p');feedback.setAttribute('role','status');
+       function validate(){
+         const current=customSections(get()).find(item=>item.id===section.id);
+         feedback.textContent=customProfilePanel(current.html,current.css).notes.join(' ');
+       }
+       for(const [key,label] of [['html','HTML'],['css','CSS']]){
+         const wrap=node('label',label),input=node('textarea');
+         input.maxLength=2000;input.rows=5;input.spellcheck=false;input.value=section[key]||'';input.className='siCustomSource';
+         const inspect=node('details'),colored=node('pre');
+         inspect.className='siCustomSyntax';inspect.append(node('summary','syntax preview'),colored);
+         const highlight=()=>{
+           const tokens=key==='html'?/(<[^>]*>)/g:/([.#]?[a-z-]+(?=\s*[:{])|#[a-f0-9]{3,8}|[{};])/gi;
+           colored.replaceChildren(...input.value.split(tokens).map((value,i)=>i%2?node('mark',value):document.createTextNode(value)));
+         };
+         highlight();
+         input.oninput=()=>{edit(key,input.value);validate();highlight();};
+         wrap.append(input);group.append(wrap,inspect);
+       }
+       function move(delta){
+         const next=[...customSections(get())], target=index+delta;
+         if(target<0||target>=next.length)return;
+         [next[index],next[target]]=[next[target],next[index]];update(next);controls();
+       }
+       const up=button('move up',()=>move(-1)),down=button('move down',()=>move(1));
+       up.disabled=index===0;down.disabled=index===sections.length-1;
+       group.append(feedback,up,down,button('reset code',()=>{
+         if(confirm('Clear the code in this section?')){update(customSections(get()).map(item=>item.id===section.id?{...item,html:'',css:''}:item));controls();}
+       }),button('remove section',()=>{
+         if(confirm('Remove this custom section from your draft?')){update(customSections(get()).filter(item=>item.id!==section.id));controls();}
+       }));
+       fields.append(group);
      }
-     fields.append(feedback,button('clear custom section',()=>{
-       state.replace({...state.settings,studioStyle:{...get(),customHtml:'',customCss:''}});controls();
-     }));
+     const add=button('add custom section',()=>{
+       const id=crypto.randomUUID();activeCustomSection=id;
+       update([...customSections(get()),{id,title:'new section',html:'',css:''}]);controls();
+     });
+     add.disabled=sections.length>=8;fields.append(add);
    }else if(category==='structure'){
      field('profile photo position','photoSide','select',['left','right','center','banner']);
      field('sidebar position','sidebarSide','select',['below','left','right']);
@@ -401,7 +429,7 @@ export async function openProfileStudio({client,userId,initial={},profile={},slo
  const search=node('input');search.type='search';search.placeholder='search design tools';search.setAttribute('aria-label','search design tools');
  const full=node('div');full.className='siStudioToolGrid';
  for(const key of categories){
-   if(key==='graphics'){full.append(node('small','graphics. — coming soon'));continue;}
+   if(key==='graphics'){full.append(node('small','graphics. — coming soon.'));continue;}
    const control=button(labels[key],()=>selectCategory(key));control.dataset.category=key;full.append(control);
  }
  search.oninput=()=>{const q=search.value.trim().toLowerCase();for(const control of full.children)control.hidden=!control.textContent.includes(q)};
@@ -490,10 +518,13 @@ function renderProfileDesign({preview,settings,profile={},media,mediaPreview,liv
     if(pinned)moveSectionWithGraphics(pinned,sidebar);
     if(favorites)moveSectionWithGraphics(favorites,sidebar);
     if(sidebar.childElementCount)workspace.append(sidebar);
-    if(s.customHtml&&!new URLSearchParams(location.search).has('safe-profile')){
-     const custom=node('section');custom.className='siCustomProfile';
-     custom.append(node('small','member-designed section'),customProfilePanel(s.customHtml,s.customCss).frame);
-     sectionGrid.append(custom);
+    if(!new URLSearchParams(location.search).has('safe-profile')){
+     for(const section of customSections(s)){
+       if(!section.html)continue;
+       const custom=node('section');custom.className='siCustomProfile';
+       custom.append(node('h3',section.title||'custom section'),node('small','member-designed section'),customProfilePanel(section.html,section.css).frame);
+       sectionGrid.append(custom);
+     }
     }
     if(sectionGrid.childElementCount)workspace.append(sectionGrid);
    }else if(view==='feed'){
