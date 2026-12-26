@@ -72,12 +72,12 @@ function render(){
   const wall=document.createElement('div');wall.className='ahSharedWall';
   const rows=document.createElement('div');rows.className='ahSharedRows';wall.append(rows);
   for(const [title,message,index] of [
-    ['a good saturday.','Thrifted a tiny silver frame that looks like it belongs in a dollhouse.'],
+    ['a quiet corner.','Coffee and flowers on the table before anyone else arrived.'],
     ['currently reading.','I’m halfway through a mystery with exactly one reliable character. It might be the cat.'],
-    ['camera roll.','Rain on the windshield and the pink sign at the diner.'],
+    ['camera roll.','A quiet frame from the coastline.'],
     ['three things lately.','Orange soda, library holds, and suddenly knowing how to make really good toast.'],
     ['tell me yours.','What’s the weirdest thing you keep in your bag?'],
-    ['late-night plans.','Make a playlist. Ignore the mess on my desk. Color-code the playlist anyway.']
+    ['ordinary days.','An ordinary afternoon worth keeping.']
   ].map((post,index)=>[...post,index])){
     const isPhoto=[0,2,5].includes(index),isShared=index===3;
     if((current==='photos'&&!isPhoto)||(current==='words'&&(isPhoto||isShared))||(current==='shared'&&!isShared))continue;
@@ -87,8 +87,8 @@ function render(){
     body.textContent=editorial&&index===0?'Remember when we spent hours making our profiles feel like us?':message;
     article.append(heading,body);
     if(index===0||index===2||index===5){
-      const image=document.createElement('img');image.src=index===2?photos.coast:photos.journal;
-      image.alt=index===2?'sunset over the coast':'coffee and flowers on a sunlit table';
+      const image=document.createElement('img');image.src=index===2?photos.coast:index===5?photos.portrait:photos.journal;
+      image.alt=index===2?'sunset over the coast':index===5?'portrait in warm light':'coffee and flowers on a sunlit table';
       image.style.cssText='display:block;width:100%;aspect-ratio:2/1;object-fit:cover';article.append(image);
     }
     if(index===3){

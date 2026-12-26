@@ -499,6 +499,7 @@ function siVisitorFavorites(profile){
  if(profile.hideFriends||!favorites.length)return null;
  const details=document.createElement('details');
  details.className='ahOwnTopFriends';
+ details.ahFavoriteIds=favorites.map(favorite=>favorite.id);
  details.innerHTML='<summary><strong class="ahTopFriendsTitle"></strong><span aria-hidden="true">⌄</span></summary><div class="friends"></div>';
  details.querySelector('strong').textContent=siFavoriteTitle(profile.friendTitle);
  const list=details.querySelector('.friends');
