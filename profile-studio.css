@@ -687,3 +687,14 @@ body[data-page="Friend Profile"] .siSharedPublished .siStudioMock.siHomepageLayo
 .siStudioMock.siHomepageLayout[data-look=words] .ahSharedRows>article:first-of-type .ahSharedBody{
  font-size:clamp(1rem,2.7cqw,1.4rem);line-height:1.45;
 }
+
+.siStudioPresetGallery{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.siStudioPresetGallery>button{overflow-wrap:break-word;min-block-size:62px}
+.siStudioShell .siStudioFields:has(.siCustomSource) details:has(.siCustomSource){padding:8px;margin-block:4px}
+.siStudioShell .siStudioFields [data-warning=true]{border-inline-start:2px solid currentColor;padding-inline-start:8px}
+.siStudioShell .siStudioFields .siStudioFontUpload{display:grid;gap:5px}
+@media(max-width:560px){
+ .siStudioShell .siStudioBody:has(.siStudioDrawer[data-size=expanded]){grid-template-rows:minmax(0,1fr) 79%}
+ .siStudioShell .siStudioDrawer[data-size=expanded]{height:auto}
+ .siStudioPresetGallery button small{font-size:11px;line-height:1.3}
+}

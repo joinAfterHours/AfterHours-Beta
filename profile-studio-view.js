@@ -180,9 +180,9 @@ export async function openProfileStudio({client,userId,initial={},profile={},slo
    for(const selector of ['.siFeedComposer','.siWriteToggle','.siWallComposer','.siActivityTools']){
      renderSlots.wall?.querySelectorAll(selector).forEach(el=>el.remove());
    }
-   renderProfileDesign({preview,settings:get(),profile:{...profile,ownerControls:false,showFavorites:false},media,mediaPreview,slots:renderSlots});
+   renderProfileDesign({preview,settings:get(),profile:{...profile,view:'page',ownerControls:false,showFavorites:false,customPreviewOff},media,mediaPreview,slots:renderSlots});
  }
- let sectionStyleTarget='',lookFilter='all',activeCustomSection='';
+ let sectionStyleTarget='',lookFilter='all',activeCustomSection='',customPreviewOff=false;
  async function resetToDefault(){
    if(busy||activeUploads)return;
    if(!confirm('Switch to the default layout? Your current design will be saved in your saved layouts. Your photo, bio, song, favorites, pinned posts and feed will stay. Publish when ready.'))return;
@@ -213,6 +213,14 @@ export async function openProfileStudio({client,userId,initial={},profile={},slo
      fields.append(node('h3','custom code.'));
      const safeMode=node('a','open profile in safe mode');const safeUrl=new URL(location.href);safeUrl.searchParams.set('safe-profile','1');safeMode.href=safeUrl.href;safeMode.target='_blank';safeMode.rel='noopener';fields.append(safeMode);
      fields.append(node('p','Each section has its own HTML and CSS. Changes update the preview and save to your private draft.'));
+     const toggleCode=button(customPreviewOff?'show code in Studio preview':'hide code in Studio preview',()=>{
+       customPreviewOff=!customPreviewOff;
+       toggleCode.textContent=customPreviewOff?'show code in Studio preview':'hide code in Studio preview';
+       toggleCode.setAttribute('aria-pressed',String(customPreviewOff));
+       paint();
+     });
+     toggleCode.setAttribute('aria-pressed',String(customPreviewOff));
+     fields.append(toggleCode);
      const sections=customSections(s);
      function update(next,group=''){state.replace({...state.settings,studioStyle:{...get(),customSections:next}},group);}
      for(const [index,section] of sections.entries()){
@@ -229,7 +237,10 @@ export async function openProfileStudio({client,userId,initial={},profile={},slo
        const feedback=node('p');feedback.setAttribute('role','status');
        function validate(){
          const current=customSections(get()).find(item=>item.id===section.id);
-         feedback.textContent=customProfilePanel(current.html,current.css).notes.join(' ');
+         if(!current)return;
+         const notes=customProfilePanel(current.html,current.css).notes;
+         feedback.textContent=notes.join(' ')||(current.html.trim()?'Preview ready.':'Add HTML to show this section.');
+         feedback.dataset.warning=String(notes.length>0);
        }
        for(const [key,label] of [['html','HTML'],['css','CSS']]){
          const wrap=node('label',label),input=node('textarea');
@@ -326,6 +337,7 @@ export async function openProfileStudio({client,userId,initial={},profile={},slo
  }
    else if(category==='typography'){const picker=node('div');picker.className='siStudioFontPicker';let target=fontTarget;const targets=node('div');targets.className='siStudioFontTargets';const search=node('input');search.type='search';search.placeholder='search fonts';search.setAttribute('aria-label','search fonts');search.value=fontSearch;const gallery=node('div');gallery.className='siStudioFontGallery';function drawFonts(){gallery.replaceChildren();for(const name of fonts.filter(n=>n.toLowerCase().includes(search.value.toLowerCase()))){const available=webFonts.includes(name);if(available)loadStudioFont(name);const tile=button('',()=>{set(target,name);drawFonts()});tile.disabled=!available;tile.setAttribute('aria-pressed',String(get()[target]===name));const sample=node('span',target==='nameFont'?(profile.name||'your name.'):target==='headingFont'?'about me.':'a little about myself.');sample.style.fontFamily=available?'"'+name+'",sans-serif':'inherit';sample.className='siStudioFontSample';tile.append(sample,node('small',name+(available?'':' · pending')));gallery.append(tile)}}for(const [label,key] of [['name','nameFont'],['headings','headingFont'],['body','bodyFont']]){const b=button(label,()=>{target=key;fontTarget=key;for(const el of targets.children)el.setAttribute('aria-pressed',String(el===b));drawFonts()});b.setAttribute('aria-pressed',String(key===target));targets.append(b)}search.oninput=()=>{fontSearch=search.value;drawFonts()};picker.append(targets,search,gallery);fields.append(picker);drawFonts();
  const uploadLabel=node('label','upload a custom font');
+ uploadLabel.className='siStudioFontUpload';
  uploadLabel.append(node('small','Choose a WOFF2 file under 1 MB. It applies to the selected name, heading, or body text.'));
  uploadLabel.append(uploadControl('font',false,(paths,destination)=>{
    const current=get();set('uploadedFonts',{...current.uploadedFonts,[destination]:paths[0]});controls();
@@ -599,7 +611,7 @@ function renderProfileDesign({preview,settings,profile={},media,mediaPreview,liv
     if(pinned)moveSectionWithGraphics(pinned,sidebar);
     if(favorites)moveSectionWithGraphics(favorites,sidebar);
     if(sidebar.childElementCount)workspace.append(sidebar);
-    if(!new URLSearchParams(location.search).has('safe-profile')){
+    if(!profile.customPreviewOff&&!new URLSearchParams(location.search).has('safe-profile')){
      for(const section of customSections(s)){
        if(!section.html)continue;
        const custom=node('section');custom.className='siCustomProfile';

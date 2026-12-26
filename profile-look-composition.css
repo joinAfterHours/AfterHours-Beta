@@ -41,8 +41,8 @@
 .siComposedProfile .siProfileIdentityArea:has(>.siStudioPortrait) .siProfilePhotoColumn{justify-items:center}
 .siComposedProfile .siProfileCoverArt{display:grid;align-items:end;min-height:125px;background-size:cover;background-position:center}
 .siComposedProfile[data-look=minimal] .siProfileIdentityArea{border:0;border-radius:0;padding:20px 12px!important}
-.siLookEditorial{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:start;gap:4px}
-.siLookDiarySidebar{min-width:0;padding:10px 7px 10px 0}
+.siLookEditorial{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);align-items:start;gap:6px;padding:6px 8px 10px}
+.siLookDiarySidebar{min-width:0;padding:0}
 .siLookDiarySidebar .siProfileIdentityArea .siStudioHero{grid-template-columns:minmax(0,1fr)}
 .siComposedProfile[data-look=midnight][data-post-display=tiles] .ahSharedRows{
  display:grid;grid-template-columns:repeat(var(--profile-post-cols,3),minmax(0,1fr));gap:3px;
@@ -145,13 +145,33 @@
 .siLookDiarySidebar .siProfilePhotoColumn{justify-items:center}
 .siLookDiarySidebar .siProfilePersonalContent{text-align:center}
 .siLookDiarySidebar .siSharedActions{display:grid!important;grid-template-columns:1fr;width:100%}
-.siComposedProfile[data-look=lovely] .siLookEditorial .siProfileWorkspace{padding-inline:8px 2px}
-.siComposedProfile[data-look=lovely] .ahSharedRows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.siComposedProfile[data-look=lovely] .siLookEditorial .siProfileWorkspace{padding:0}
+.siComposedProfile[data-look=lovely] .ahSharedRows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.siComposedProfile[data-look=lovely] .ahSharedRows>article{padding:5px!important;border-radius:0!important}
+.siComposedProfile[data-look=lovely] .ahSharedRows>article:has(.ahWallGallery,.siRepostClipping){grid-column:1/-1}
+.siComposedProfile[data-look=lovely] .ahSharedRows article p{font-family:inherit;font-size:13px}
+.siLookDiary{min-width:0}
+.siLookDiary>h3,.siLookIndexRail>h3{margin:0 0 6px;font:inherit;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
 .siComposedProfile[data-look=lovely] .ahSharedRows>article:has(blockquote){grid-column:1/-1}
 .siComposedProfile[data-look=midnight] .siProfileIdentityArea{border:0;border-radius:0;gap:7px!important}
 .siComposedProfile[data-look=midnight] .siProfileTitleRow h2{text-transform:uppercase;letter-spacing:.24em!important}
 .siComposedProfile[data-look=midnight] .siSharedTabs button{text-transform:uppercase;font-size:10px}
-.siComposedProfile[data-look=midnight] .siProfileWorkspace{padding-inline:0}
+.siComposedProfile[data-look=midnight] .siProfileWorkspace{padding:0}
+.siLookArchive .ahSharedRows>article:not([data-expanded=true]){
+ aspect-ratio:1;position:relative;overflow:hidden;margin:0;padding:9px!important;display:grid;align-content:center;background:#18181b;
+}
+.siLookArchive .ahSharedRows>article:not([data-expanded=true]):has(.ahWallGallery,.ahSharedMedia img)>:is(.ahSharedMedia,img){
+ position:absolute;inset:0;width:100%;height:100%;
+}
+.siLookArchive .ahSharedRows>article:not([data-expanded=true]):has(.ahWallGallery,.ahSharedMedia img) :is(.ahWallGallery,.ahWallGallery button,img){
+ width:100%;height:100%;aspect-ratio:auto!important;object-fit:cover;
+}
+.siLookArchive .ahSharedRows>article:not([data-expanded=true]) :is(.ahWallPostHead,.ahSharedReactions,.ahSharedComments,.siWallActions){display:none}
+.siLookArchive .ahSharedRows>article:not([data-expanded=true]) p{margin:0;line-height:1.25;font-size:12px}
+.siLookArchive .ahSharedRows .siExpandTile{position:absolute;inset:0;z-index:2;opacity:0;width:100%;height:100%;cursor:pointer}
+.siLookArchive .ahSharedRows .siExpandTile:focus-visible,.siLookArchive .ahSharedRows article[data-expanded=true] .siExpandTile{
+ position:relative;inset:auto;opacity:1;width:auto;height:auto;
+}
 .siComposedProfile[data-look=midnight] .ahSharedRows>article{border:0!important;border-radius:0!important;min-width:0}
 .siComposedProfile[data-look=midnight] .ahSharedRows>article img:not(.ahWallPostAvatar img){filter:grayscale(1);object-fit:cover}
 .siComposedProfile[data-look=throwback] .siLookSignature{background:#65548e;color:white}
@@ -218,3 +238,46 @@
 @media(max-width:450px){
  .siComposedProfile[data-look=offline] .siLookMoreItems,.siComposedProfile[data-look=personal] .siLookMoreItems{position:static;min-width:0}
 }
+
+/* Layout-specific regions use the same content in the gallery, Studio, and profiles. */
+.siComposedProfile :is(.siProfilePersonalContent,.siProfileHeroText) {overflow-wrap:break-word}
+.siComposedProfile .siProfileTitleRow h2 {overflow-wrap:normal;word-break:normal}
+.siLookMinimalPage .siProfileDock{margin-inline:10px}
+.siLookMinimalPage .siStudioSectionGrid>section{border-radius:8px}
+.siLookMinimalPage .siProfileIdentityArea,.siLookRetroPage .siProfileIdentityArea,
+.siLookPortfolio .siProfileIdentityArea{margin:0}
+.siLookDiarySidebar .siProfileIdentityArea .siStudioHero{
+ grid-template-columns:minmax(0,1fr);gap:4px;justify-items:stretch;
+}
+.siLookDiarySidebar .siProfilePhotoColumn,.siLookDiarySidebar .siProfilePersonalContent{min-width:0;max-width:none;inline-size:100%}
+.siLookDiarySidebar .siProfilePersonalContent{font-size:13px;line-height:1.3}
+.siLookDiarySidebar .siProfilePersonalContent section{padding:0!important;max-width:none;width:auto}
+.siLookDiarySidebar .siProfileTitleRow{inline-size:100%;text-align:center}
+.siLookDiarySidebar .siProfileTitleRow h2{font-size:clamp(16px,5.5cqw,24px)!important}
+.siLookDiarySidebar .siStudioPortrait{aspect-ratio:4/5!important;height:auto!important}
+.siLookRetroPage .siProfileSidebar>section{border-radius:0!important}
+.siLookRetroPage .siSharedActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.siLookRetroPage .siSharedActions>button{min-width:0}
+.siLookPortfolio .siProfilePhotoColumn .siStudioPortrait{width:100%!important;max-width:none!important}
+.siLookPortfolio .siProfileIdentityArea .siStudioHero{column-gap:12px}
+.siLookDashboard{padding-inline:8px}
+.siLookDashboard .siProfileDock{padding:4px 0!important}
+.siLookDashboard .siSharedTabs>button{align-items:start;justify-content:center;text-align:left}
+.siLookDashboard .siLookWindow{margin-inline:0}
+.siLookCoverCaption{align-self:end;min-width:0}
+.siComposedProfile[data-look=cover] .siProfileCoverArt:not(.siLookNoPhoto){aspect-ratio:1.8;min-height:var(--look-cover-min,0)!important}
+.siComposedProfile[data-look=cover] .siProfileCoverArt:has(.siLookCoverCaption) .siProfileTitleRow{
+ background:linear-gradient(transparent,#15161cbb);padding:34px 12px 10px;
+}
+.siLookJournal .ahSharedRows>article:first-of-type :is(.ahWallPostHead,p){max-width:36ch}
+.siLookJournal .ahSharedRows>article:first-of-type>p{font-size:clamp(19px,5.2cqw,25px);line-height:1.3}
+.siLookJournal .ahSharedRows>article:not(:first-of-type)>p{font-size:14px}
+.siLookJournal .siRepostClipping{margin-block:10px;padding:11px 12px}
+.siLookIndexRail{padding:8px 3px 0 8px;min-width:0;border-inline-end:1px solid var(--look-rule)}
+.siLookIndexRail .siProfileDock,.siLookIndexRail .siSharedTabs{border:0}
+.siLookIndex .siProfileWorkspace{padding:8px}
+.siLookDaydreamDesk .siProfileDock{margin-inline:8px}
+.siLookDaydreamDesk .siLookWindow{margin-block-start:2px}
+.siLookWallpaper .siProfileIdentityArea{margin-block:14px 3px}
+
+.siLookSampleIcon{display:block;font-size:16px;line-height:1}

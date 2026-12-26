@@ -65,6 +65,7 @@ function render(){
   const tabsForLook=navigation[settings.look];
   const current=tabsForLook.some(([key])=>key===selected)?selected:tabsForLook[0][0];
   const editorial=settings.look==='words';
+  const photoArchive=settings.look==='midnight';
   settings.sections=[
     {id:'pinned',visible:false},
     {id:'about',visible:current==='about'||['throwback','personal','cover'].includes(settings.look)},
@@ -87,6 +88,7 @@ function render(){
     const isPhoto=[0,2,5].includes(index),isShared=index===3;
     if((current==='photos'&&!isPhoto)||(current==='words'&&(isPhoto||isShared))||(current==='shared'&&!isShared))continue;
     const article=document.createElement('article'),heading=document.createElement('strong'),body=document.createElement('p');
+    article.dataset.kind=isShared?'shared':'post';
     heading.textContent=editorial&&index===0?'I miss when the internet felt like a place.':title;
     body.textContent=editorial&&index===0?'Remember when we spent hours making our profiles feel like us?':message;
     article.append(heading,body);
@@ -96,8 +98,21 @@ function render(){
       image.style.cssText='display:block;width:100%;aspect-ratio:2/1;object-fit:cover';article.append(image);
     }
     if(index===3){
-      const clipping=document.createElement('blockquote');clipping.className='siSharedPostClipping';
+      const clipping=document.createElement('blockquote');clipping.className='siRepostClipping';
       clipping.textContent='Shared from @jules — more late nights talking about absolutely everything, please.';article.append(clipping);
+    }
+    if(photoArchive){
+      const expand=node('button','open full post.');
+      expand.type='button';
+      expand.className='siExpandTile';
+      expand.setAttribute('aria-expanded','false');
+      expand.onclick=()=>{
+        const expanded=article.dataset.expanded!=='true';
+        article.dataset.expanded=String(expanded);
+        expand.setAttribute('aria-expanded',String(expanded));
+        expand.textContent=expanded?'return to tile.':'open full post.';
+      };
+      article.prepend(expand);
     }
     rows.append(article);
   }
@@ -107,6 +122,12 @@ function render(){
     const route={home:'page',posts:'feed',photos:'photos',circle:'circle'}[target];
     const shared=profileLookTab(settings.look,route);
     tab.textContent=shared&&target!=='posts'?shared[1]:caption;
+    if(['hub','daydream'].includes(settings.look)){
+      const icon=node('span',({home:'⌂',about:'○',posts:'▤',photos:'▧',circle:'◎',music:'♫'})[target]||'·');
+      icon.className='siLookSampleIcon';
+      icon.setAttribute('aria-hidden','true');
+      tab.prepend(icon);
+    }
     tab.setAttribute('aria-pressed',String(current===target));
     tab.classList.toggle('active',current===target);
     if(description)tab.append(node('small',description));
@@ -117,10 +138,12 @@ function render(){
   }
   const meta=document.createElement('div');meta.className='siProfileIdentityMeta';
   meta.textContent='@alex · online · 128 friends';
-  const favorites=document.createElement('details');favorites.open=true;
+  const favorites=document.createElement('details');favorites.open=true;favorites.className='ahOwnTopFriends';
   const favoriteHeading=document.createElement('summary');favoriteHeading.textContent='favorite people.';favorites.append(favoriteHeading);
   for(const name of ['jules.','sam.','milo.','liv.']){
-    const person=document.createElement('span');person.textContent=name;person.style.marginInlineEnd='8px';favorites.append(person);
+    const person=document.createElement('span');person.className='ahTopFriendLink';
+    const initial=node('span',name[0].toUpperCase());initial.className='initial';
+    person.append(initial,node('small',name));favorites.append(person);
   }
   const actions=document.createElement('div');actions.className='ahProfileButtons';
   for(const label of ['Add friend','Message','Ask me']){

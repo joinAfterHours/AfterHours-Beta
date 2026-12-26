@@ -3993,7 +3993,20 @@ function siStudioOpenFailure(startCategory,error){
 }
 async function siOpenStudio(startCategory='layouts'){if(!ahUser||ahGuestPreview||siStudioOpening||document.querySelector('.siStudioShell'))return;siStudioOpening=true;const uid=ahUser.id;try{const {data,error}=await ahClient.from('profiles').select('customization').eq('id',uid).single();if(error)throw error;if(ahUser?.id!==uid)return;const mod=await import('./profile-studio-view.js?v=reference-compositions-1');if(ahUser?.id!==uid)return;const profileRoot=document.querySelector('.myprofile.siSharedPublished')||document.querySelector('.myprofile');
 const getSlot=selector=>profileRoot?.querySelector(selector);
-const slots=mod.cloneProfileSlots({actions:getSlot('.siSharedActions,.ahProfileButtons'),studioAction:getSlot('.siHomepageStudioAction'),tabs:getSlot('.siSharedTabs,.myshortcuts')||document.querySelector('#app>.siLiveProfileDock .siSharedTabs'),favorites:getSlot('.ahOwnTopFriends'),wall:getSlot('.ahSharedWall'),wallHeading:getSlot('.siSharedWallHeading'),meta:getSlot('.siProfileIdentityMeta'),content:getSlot('.siSharedProfileContent'),aboutExtras:getSlot('.myabout:not([hidden])'),extras:getSlot('.siLegacyExtras'),notice:getSlot('.siProfileSidebar > p[role="status"]'),stamps:getSlot('.ahProfileStamps'),musicAction:getSlot('.siHomepageAddSong'),feedLink:getSlot('.siHomeFeedLink'),pinned:getSlot('.siHomePinned'),editIdentity:getSlot('.siHomeIdentityArea .siHomePencil,.siProfileTitleRow .siHomePencil'),favoritesEdit:getSlot('.siFavoritesEdit')});
+let sampleWall=getSlot('.ahSharedWall');
+if(!sampleWall?.querySelector('article[data-wall-post]')){
+ const holder=document.createElement('div');
+ holder.hidden=true;
+ holder.innerHTML=ahSharedWall(uid,true,true);
+ document.body.append(holder);
+ try{
+  holder.firstElementChild.dataset.loaded='1';
+  await ahSharedLoad(holder.firstElementChild);
+  if(ahUser?.id!==uid)return;
+  sampleWall=holder.firstElementChild;
+ }finally{holder.remove()}
+}
+const slots=mod.cloneProfileSlots({actions:getSlot('.siSharedActions,.ahProfileButtons'),studioAction:getSlot('.siHomepageStudioAction'),tabs:getSlot('.siSharedTabs,.myshortcuts')||document.querySelector('#app>.siLiveProfileDock .siSharedTabs'),favorites:getSlot('.ahOwnTopFriends'),wall:sampleWall,wallHeading:getSlot('.siSharedWallHeading'),meta:getSlot('.siProfileIdentityMeta'),content:getSlot('.siSharedProfileContent'),aboutExtras:getSlot('.myabout:not([hidden])'),extras:getSlot('.siLegacyExtras'),notice:getSlot('.siProfileSidebar > p[role="status"]'),stamps:getSlot('.ahProfileStamps'),musicAction:getSlot('.siHomepageAddSong'),feedLink:getSlot('.siHomeFeedLink'),pinned:getSlot('.siHomePinned'),editIdentity:getSlot('.siHomeIdentityArea .siHomePencil,.siProfileTitleRow .siHomePencil'),favoritesEdit:getSlot('.siFavoritesEdit')});
 const prefs=siSitePreferences(s);const defaultStyle={...siProfileStyleFor({accent:prefs.accent,profileFont:prefs.font},null),plainDefault:true};
 await mod.openProfileStudio({client:ahClient,userId:uid,startCategory,defaultStyle,previousStyle:data.customization?.studioPrevious,initial:{studioStyle:siProfileStyleFor({...s,...(data.customization||{})},data.customization?.studioStyle)},profile:siProfileData({...s,...(data.customization||{})},{name:s.name,bio:s.bio,avatar:s.avatar},true),slots,getPreviewWidth:()=>document.querySelector('.myprofile.siSharedPublished')?.getBoundingClientRect().width||profileRoot?.getBoundingClientRect().width||0,onApply:async studioStyle=>{if(ahUser?.id!==uid)throw new Error('Session changed');const {data:latest,error:readError}=await ahClient.from('profiles').select('customization').eq('id',uid).single();if(readError)throw readError;const previous=latest.customization||{};const customization={...previous,studioPrevious:previous.studioStyle||null,studioStyle};const {data:written,error:writeError}=await ahClient.from('profiles').update({customization}).eq('id',uid).select('id').single();if(writeError||!written)throw writeError||new Error('Profile not found');if(ahUser?.id===uid)render();}})}catch(e){if(ahUser?.id===uid)siStudioOpenFailure(startCategory,e)}finally{siStudioOpening=false}}
 </script>

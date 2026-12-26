@@ -26,51 +26,55 @@ export function composeProfileLook(look, parts) {
   identity.remove();
   if(sidebar.parentElement===workspace&&!sidebar.childElementCount)sidebar.remove();
   switch(look){
-    case 'minimal':
+    case 'minimal': {
       alignNameWithPortrait();
-      return [profileBar(look),identity,dock,workspace];
+      const wrap=region('siLookMinimalPage',profileBar(look),identity,dock,workspace);
+      return [wrap];
+    }
     case 'lovely': {
       sidebar.remove();
       const name=title.querySelector('h2')?.textContent.trim().replace(/\.$/,'').split(/\s+/)[0];
       if(name)cover.append(region('siLookDiaryLabel',text('strong','with love, '+name.toLowerCase()+'.'),text('small','the art of little things')));
       photoColumn.append(title);
       if(actions?.childElementCount)personal.append(actions);
-      return [profileBar(look),cover,dock,region('siLookEditorial',workspace,region('siLookDiarySidebar',identity,sidebar))];
+      const diary=region('siLookDiary',text('h3','the diary.'),workspace);
+      return [profileBar(look),cover,dock,region('siLookEditorial',diary,region('siLookDiarySidebar',identity,sidebar))];
     }
     case 'midnight':
       alignNameWithPortrait();
-      return [identity,dock,workspace];
+      return [identity,dock,region('siLookArchive',workspace)];
     case 'throwback':
       if(actions?.childElementCount)personal.append(region('siLookContact',text('strong','contacting.'),actions));
       if(music)identity.append(music);
-      return [profileBar(look),identity,dock,workspace];
+      return [region('siLookRetroPage',profileBar(look),identity,dock,workspace)];
     case 'personal':
       personal.prepend(title);
       if(dock)personal.append(dock);
       hero.classList.remove('siProfilePhotoOnly');
-      return [profileBar(look),identity,workspace];
+      return [region('siLookPortfolio',profileBar(look),identity,workspace)];
     case 'hub':
       personal.prepend(title);
       if(about)personal.append(about);
       hero.classList.remove('siProfilePhotoOnly');
-      return [profileBar(look),identity,dock,region('siLookWindow',workspace)];
+      return [profileBar(look),identity,region('siLookDashboard',dock,region('siLookWindow',workspace))];
     case 'cover':
       if(hero.dataset.photoSide==='banner'){
-        cover.append(profileBar(look),title);
+        const caption=region('siLookCoverCaption',title);
+        cover.append(profileBar(look),caption);
         identity.prepend(cover);
       }
       return [identity,dock,workspace];
     case 'words':
-      return [region('siLookMasthead',title,identity),dock,workspace];
+      return [dock,region('siLookJournal',workspace),region('siLookMasthead',title,identity)];
     case 'offline':
       hero.prepend(title);
       if(music)identity.append(music);
-      return [identity,region('siLookIndex',dock,workspace)];
+      return [identity,region('siLookIndex',region('siLookIndexRail',text('h3','/ index'),dock),workspace)];
     case 'daydream':
       alignNameWithPortrait();
       cover.className='siLookWallpaper';
       cover.append(profileBar(look),identity);
-      return [cover,dock,region('siLookWindow',workspace)];
+      return [cover,region('siLookDaydreamDesk',dock,region('siLookWindow',workspace))];
     default:
       throw new Error('Unsupported profile composition');
   }
