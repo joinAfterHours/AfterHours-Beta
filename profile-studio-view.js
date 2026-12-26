@@ -578,11 +578,23 @@ function renderProfileDesign({preview,settings,profile={},media,mediaPreview,liv
    const ownerBar=s.look&&live&&(profile.ownerControls||Array.from(slots.actions?.querySelectorAll('button')||[]).some(control=>control.textContent.trim().toLowerCase()==='exit preview.'))?node('div'):null;
    if(ownerBar){
      ownerBar.className='siProfileOwnerTools';
-     const add=control=>{if(control)ownerBar.append(control);};
-     if(studio)studio.classList.add('siHomepageStudioAction');
-     add(studio);add(slots.editIdentity);add(slots.favoritesEdit);
-     if(!savedMusicSource(s)&&!profile.songUrl&&!s.musicSongName&&!profile.songTitle)add(slots.musicAction);
-     if(slots.actions?.childElementCount)add(slots.actions);
+     ownerBar.setAttribute('role','group');
+     ownerBar.setAttribute('aria-label','Profile owner controls');
+     if(studio){studio.classList.add('siHomepageStudioAction');ownerBar.append(studio);}
+     const menu=node('details');
+     menu.className='siProfileOwnerMenu';
+     const trigger=node('summary','profile options');
+     const controls=node('div');
+     const missingSong=!savedMusicSource(s)&&!profile.songUrl&&!s.musicSongName&&!profile.songTitle;
+     controls.append(...[slots.editIdentity,slots.favoritesEdit,missingSong&&slots.musicAction,
+       slots.actions?.childElementCount&&slots.actions].filter(Boolean));
+     controls.addEventListener('click',event=>{
+       if(event.target.closest('button'))menu.open=false;
+     });
+     menu.addEventListener('keydown',event=>{
+       if(event.key==='Escape'&&menu.open){menu.open=false;trigger.focus();}
+     });
+     if(controls.childElementCount){menu.append(trigger,controls);ownerBar.append(menu);}
    }else if(studio){
      studio.classList.add('siHomepageStudioAction');titleRow.append(studio);
    }
@@ -667,7 +679,7 @@ function renderProfileDesign({preview,settings,profile={},media,mediaPreview,liv
      };
      if(['cover','lovely','daydream'].includes(s.look)){
        useCover(profile.wallpaperUrl);
-       if(s.look==='lovely'&&!profile.wallpaperUrl&&!s.wallpaperPath&&validProfileImage(profile.avatar))useCover(profile.avatar);
+       if(s.look==='lovely'&&!profile.wallpaperUrl&&!s.wallpaperPath)useCover(new URL('./profile-lovely-flowers.jpg',location.href).href);
        if(s.wallpaperPath&&media)media.url(s.wallpaperPath).then(useCover).catch(()=>{});
        if(!profile.wallpaperUrl&&!s.wallpaperPath)cover.classList.add('siLookNoPhoto');
      }
@@ -701,3 +713,4 @@ function renderProfileDesign({preview,settings,profile={},media,mediaPreview,liv
  }
 
 export {studioBackground,loadStudioFont,savedMusicSource,musicArt,renderProfileDesign};
+

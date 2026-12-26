@@ -29,6 +29,7 @@ function prependShortcut(dock,target,icon,caption,description,position){
   glyph.className='siLookSampleIcon';
   glyph.setAttribute('aria-hidden','true');
   const label=text('small',caption);
+  button.dataset.profileTile=caption.replace(/[^a-z]/gi,'').toLowerCase();
   button.type='button';
   button.dataset.lookShortcut='true';
   button.append(glyph,label);
@@ -195,8 +196,11 @@ function entry(post,activate,mode='standard'){
   const copy=editorial?remainder:post.copy;
   const media=figure(post);
   const content=mode==='feature'?[media,heading]:[heading,media];
-  article.append(...[writeDate(post,mode==='terminal'),...content,
-    copy&&text('p',copy),clipping(post),openControl(post,activate,mode==='terminal'?'open ↗':undefined)].filter(Boolean));
+  const date=writeDate(post,mode==='terminal');
+  const action=openControl(post,activate,mode==='terminal'?'open ↗':undefined);
+  const metadata=mode==='terminal'&&(date||action)?region('siLookTerminalMeta',date,action):null;
+  article.append(...[mode!=='terminal'&&date,...content,copy&&text('p',copy),
+    clipping(post),mode==='terminal'?metadata:action].filter(Boolean));
   return article;
 }
 
@@ -282,3 +286,4 @@ export function arrangePrimaryPosts(container){
   const presentation=region('siLookPostPresentation',presentedPosts(look,posts,container.siLookOpenPost));
   rows.after(presentation);
 }
+

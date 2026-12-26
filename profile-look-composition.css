@@ -571,3 +571,151 @@ body #app .siComposedProfile .ahSharedRows.siLookSourceRows,
 }
 .siLookPreviewLightbox{max-width:min(90vw,580px);max-height:85dvh;background:var(--preset-panel,#f5f2e9);color:var(--shared-ink,#242023);padding:10px;border:1px solid currentColor}
 .siLookPreviewLightbox .siLookEntryMedia img{max-height:65dvh;object-fit:contain}
+
+
+/* Landing entries use profile settings instead of the app's generic article cards. */
+.siLookPostPresentation .siLookEntry {
+  margin: 0;
+  background: var(--look-entry-surface, transparent);
+  color: var(--look-body, var(--shared-ink));
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.siLookPostPresentation .siLookEntry :is(p, blockquote) { font-size: inherit; color: inherit; }
+.siLookPostPresentation .siLookEntry :is(h3, h4) { color: var(--look-heading, var(--shared-ink)); }
+.siLookPostPresentation .siLookEntry small { color: inherit; }
+.siLookPostPresentation .siLookPostLink { color: var(--look-link, var(--look-body, var(--shared-ink))) !important; }
+
+.siProfileOwnerTools {
+  position: relative;
+  z-index: 2;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  padding: 3px 8px;
+  gap: 6px;
+}
+.siProfileOwnerTools > .siHomepageStudioAction,
+.siProfileOwnerMenu > summary {
+  display: flex;
+  align-items: center;
+  min-height: 34px;
+  margin: 0;
+  padding: 4px 8px;
+  font-size: 12px;
+  line-height: 1.2;
+}
+.siProfileOwnerMenu { min-width: 0; }
+.siProfileOwnerMenu > summary { cursor: pointer; }
+.siProfileOwnerMenu > summary::after { content: '⌄'; padding-inline-start: 5px; }
+.siProfileOwnerMenu > div {
+  position: absolute;
+  inset: calc(100% - 2px) 8px auto auto;
+  display: grid;
+  gap: 4px;
+  min-width: 132px;
+  max-width: calc(100% - 16px);
+  padding: 6px;
+  background: var(--ah-lt-surface, #222);
+  color: var(--ah-lt-ink, #fff);
+  border: 1px solid var(--ah-lt-line, #666);
+  border-radius: 7px;
+  box-shadow: 0 5px 16px #0003;
+}
+.siProfileOwnerMenu:not([open]) > div { display: none; }
+
+.siLookMinimalPage .siProfileIdentityArea { padding-block: 4px !important; }
+.siLookMinimalPage .siLookOpenFavorites { padding-block: 4px !important; }
+.siLookMinimalPage .siLookOpenFavorites > h3 { margin-block: 0 3px; }
+.siLookMinimalPage .siFriendPortraitRail { gap: 6px; }
+.siLookMinimalPage .siFriendPortraitRail :is(img,.initial) { width: 34px; height: 34px; }
+
+.siComposedProfile[data-look=lovely] .siLookEditorial {
+  grid-template-columns: minmax(0, 1.85fr) minmax(min(108px, 35%), 1fr) !important;
+}
+.siLookDiaryEntries .siLookEntry {
+  --look-entry-surface: var(--preset-panel);
+  border-block-end: 1px solid var(--look-rule);
+}
+.siLookDiarySidebar .siProfilePersonalContent p { line-height: 1.43; }
+.siLookDiarySidebar .siSharedActions button { width: 100%; padding-inline: 3px !important; }
+.siLookDiarySidebar .siProfileTitleRow h2 { text-wrap: wrap; }
+.siComposedProfile[data-look=lovely]>.siProfileCoverArt {
+  border: 5px double color-mix(in srgb, var(--preset-accent) 48%, var(--preset-panel));
+}
+
+.siComposedProfile[data-look=midnight] .siProfileIdentityArea { padding-block: 3px 5px !important; }
+.siComposedProfile[data-look=midnight] .siProfileIdentityArea > .siStudioPortrait { width: 42px !important; height: 42px !important; }
+.siComposedProfile[data-look=midnight] .siProfileDock button { min-height: 30px !important; }
+.siLookPhotoArchive { grid-auto-flow: dense; }
+
+.siLookRetroPage .siLookOpenFavorites { padding: 3px 6px !important; }
+.siLookRetroPage .siFriendPortraitRail .ahTopFriendLink :is(img,.initial) { width: 40px; height: 40px; }
+.siLookRetroPage .siLookContact { margin-block: 3px; padding: 3px 4px; }
+.siLookRetroPage .siLookContact button { min-height: 29px !important; padding: 3px !important; }
+.siLookRetroTrackStatus { padding: 3px 6px; }
+
+.siLookPortfolio .siProfileIdentityArea { padding: 6px !important; }
+.siLookPortfolio .siProfilePhotoColumn .siStudioPortrait { max-height: 135px; }
+.siLookPortfolio .siProfilePersonalContent section { margin: 0 !important; padding-block: 2px !important; }
+.siLookPortfolio .siProfilePersonalContent section p { margin: 2px 0; }
+.siLookPortfolio .siProfileDock .siSharedTabs { gap: 1px !important; }
+.siLookPortfolio .siLookJournalLabel { padding-block: 5px; }
+
+.siLookDashboard .siSharedTabs > button {
+  --tile-strength: 10%;
+  background: color-mix(in srgb, var(--preset-accent) var(--tile-strength), var(--preset-panel)) !important;
+  color: var(--si-control-ink, var(--shared-ink)) !important;
+}
+.siLookDashboard .siSharedTabs > :nth-child(2) { --tile-strength: 17%; }
+.siLookDashboard .siSharedTabs > :nth-child(3) { --tile-strength: 5%; }
+.siLookDashboard .siSharedTabs > :nth-child(4) { --tile-strength: 13%; }
+.siLookDashboard .siSharedTabs > :nth-child(5) { --tile-strength: 23%; }
+.siLookDashboard .siSharedTabs > :nth-child(6) { --tile-strength: 8%; }
+.siLookDashboard .siSharedTabs > button:is(.active,[aria-pressed=true]) {
+  background: var(--preset-accent) !important;
+  color: var(--si-send-ink, var(--preset-panel)) !important;
+  outline: 1px solid currentColor;
+  outline-offset: -3px;
+}
+.siLookDashboardEntries .siLookEntry {
+  --look-entry-surface: color-mix(in srgb, var(--preset-accent) 9%, var(--preset-panel));
+  border: 1px solid var(--look-rule);
+  border-radius: 5px;
+}
+
+.siLookContactSheet .siLookEntryMedia img { aspect-ratio: 16/10; }
+.siLookContactSheet .siLookEntry {
+  --look-entry-surface: var(--preset-panel);
+  border-block-end: 1px solid var(--look-rule);
+  padding-block-end: 5px;
+}
+.siLookContactSheet .siLookEntry > :is(h4,p,time,button,blockquote) { margin-inline: 6px; }
+.siLookCoverCaption { background: linear-gradient(transparent, #161414e6 74%); }
+.siLookCoverCaption .siProfileTitleRow h2 { color: inherit !important; }
+
+.siLookMagazine { gap: 12px; }
+.siLookLeadStory .siLookEntry h3 { font-size: clamp(25px, 7.8cqw, 41px); line-height: 1.06; }
+.siLookBriefs .siLookEntry h4 { font-size: 1.13em; }
+.siLookMagazine .siLookFeatures .siLookEntry { border-block-start: 1px solid var(--look-rule); }
+
+.siLookTerminalMeta { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 8px; }
+.siLookTerminalEntries .siLookEntry p { line-height: 1.28; }
+.siLookTerminalEntries .siLookEntry .siLookPostLink { min-height: 20px; }
+
+.siComposedProfile[data-look=daydream] .siLookWallpaper { padding: 30px 17% 20px; }
+.siComposedProfile[data-look=daydream] .siLookWallpaper .siProfileIdentityArea { margin: 0; padding: 8px !important; }
+.siLookDaydreamDesk .siLookWindow { overflow: hidden; background: var(--preset-panel); }
+.siLookDaydreamDesk .siLookWelcome::before {
+  content: '● ● ●';
+  display: block;
+  color: var(--si-control-accent, var(--preset-accent));
+  font-size: 8px;
+  line-height: 1;
+  letter-spacing: .15em;
+  margin-block-end: 9px;
+}
+.siLookDesktopEntries .siLookEntry {
+  --look-entry-surface: var(--preset-panel);
+  border-block-end: 1px solid var(--look-rule);
+}
