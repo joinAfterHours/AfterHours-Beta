@@ -616,7 +616,11 @@ function renderProfileDesign({preview,settings,profile={},media,mediaPreview,liv
    mock.dataset.postDisplay=['cards','tiles','masonry','journal'].includes(s.postDisplay)?s.postDisplay:'feed';
    mock.dataset.postColumns=['1','2','3'].includes(s.postColumns)?s.postColumns:'2';
    mock.style.setProperty('--profile-post-cols',mock.dataset.postColumns);
-   if(LOOKS.some(look=>look.look===s.look))mock.dataset.look=s.look;
+   const approvedLook=LOOKS.find(look=>look.look===s.look);
+   if(approvedLook){
+     mock.dataset.look=s.look;
+     if(mock.dataset.postDisplay!==approvedLook.postDisplay)mock.dataset.lookArrangement=mock.dataset.postDisplay;
+   }
    if(s.pageWidth)mock.style.setProperty('--studio-profile-width',clamp(s.pageWidth,480,1080,900)+'px');
    if(view==='page'){
     workspace.append(identity);

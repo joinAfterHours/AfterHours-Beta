@@ -210,13 +210,25 @@ function archive(posts,activate){
   return region('siLookPhotoArchive',...queue.map(post=>{
     const media=figure(post);
     const label=post.title||post.copy||'Open photograph';
-    if(!post.id||!activate)return region('siLookArchiveTile',media||text('p',label));
     const button=text('button','');
     button.type='button';
     button.className='siLookArchiveTile';
     button.setAttribute('aria-label',label);
     button.append(media||text('p',label));
-    button.onclick=()=>activate(post.id);
+    button.onclick=()=>{
+      if(post.id&&activate){activate(post.id);return;}
+      const dialog=document.createElement('dialog');
+      dialog.className='siLookPreviewLightbox';
+      const close=text('button','close.');
+      close.type='button';
+      close.onclick=()=>dialog.close();
+      dialog.append(close,figure(post)||text('p',label));
+      if(post.image&&post.copy)dialog.append(text('p',post.copy));
+      dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+      button.closest('dialog')?.append(dialog);
+      if(!dialog.isConnected)document.body.append(dialog);
+      dialog.showModal();
+    };
     return button;
   }));
 }
