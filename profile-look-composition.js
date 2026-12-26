@@ -110,7 +110,7 @@ export function composeProfileLook(look,parts){
       }
       return [identity,dock,workspace,supporting];
     case 'words':
-      return [dock,region('siLookJournal',workspace),supporting,region('siLookMasthead',title,identity)];
+      return [region('siLookMasthead',title,identity),dock,region('siLookJournal',workspace),supporting];
     case 'offline':
       hero.prepend(title);
       if(music)identity.append(music);

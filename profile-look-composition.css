@@ -719,3 +719,19 @@ body #app .siComposedProfile .ahSharedRows.siLookSourceRows,
   --look-entry-surface: var(--preset-panel);
   border-block-end: 1px solid var(--look-rule);
 }
+
+/* Keep the existing profile compositions readable at phone widths. */
+.siLookArchiveTile p{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.siLookArchiveTile:not(:has(img)){text-align:left;align-content:start}
+.siLookMinimalPage .siLookMinimalEntries .siLookEntry{border-block-end-style:dotted}
+.siLookMinimalPage .siProfileIdentityArea>.siStudioPortrait{width:66px!important;max-width:66px!important;height:66px!important}
+.siLookRetroBulletins .siLookEntry{font-size:13px}
+.siLookRetroBulletins .siLookEntryMedia img{max-height:none;object-fit:contain}
+.siLookEntry time{font-size:.86em}
+.siLookPostPresentation .siLookEntry{overflow-wrap:anywhere;word-break:normal}
+.siLookMasthead .siProfileIdentityMeta{min-width:0;white-space:normal;word-break:normal}
+@media(max-width:460px){
+ .siComposedProfile[data-look=lovely] .siLookEditorial{grid-template-columns:minmax(0,1fr)!important}
+ .siLookEditorial .siLookDiarySidebar{grid-row:1}
+ .siLookDiarySidebar .siProfileIdentityArea .siStudioHero{grid-template-columns:minmax(64px,28%) minmax(0,1fr)}
+}
