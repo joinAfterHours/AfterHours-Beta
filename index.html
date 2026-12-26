@@ -5016,6 +5016,15 @@ function siWallAlignActions(article){
  row.replaceChildren(reactGroup,comment,share);article.classList.add('siWallAligned');
 }
 </script><style id="si-wall-dedicated-row">
+.ahActivityDialog .siWallAligned .siWallReactTrigger,
+.ahActivityDialog .siWallAligned .ahSharedReactions>details>summary,
+.ahActivityDialog .siWallAligned .ahSharedComments>details>summary{display:none!important}
+.ahActivityDialog .siWallAligned>.siWallActionRow{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-block:9px}
+.ahActivityDialog .siWallActionRow .siWallReactGroup{display:flex;align-items:center;gap:3px}
+.ahActivityDialog .siWallActionRow button{min-width:38px}
+.ahActivityDialog .siRepostClipping{min-width:0;padding-inline:10px;line-height:1.5}
+.ahActivityDialog .siRepostClipping .siRepostOriginal{max-width:100%;white-space:normal}
+
 #app .siWallActionRow{display:flex!important;justify-content:center;align-items:center;gap:24px;margin:8px auto!important}
 #app .siWallActionRow button{display:flex!important;flex-direction:column;align-items:center;gap:3px;min-width:44px!important;padding:4px!important;background:transparent!important;border:0!important;box-shadow:none!important;color:var(--si-ui-muted,#888)!important;font:11px var(--si-ui-font,Outfit),sans-serif!important}
 #app .siWallActionRow button svg{width:22px;height:22px}
