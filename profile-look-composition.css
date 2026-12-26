@@ -281,3 +281,11 @@
 .siLookWallpaper .siProfileIdentityArea{margin-block:14px 3px}
 
 .siLookSampleIcon{display:block;font-size:16px;line-height:1}
+
+.siLookDiarySidebar .siProfilePersonalContent{padding-inline:0!important;min-inline-size:0!important}
+.siLookDiarySidebar .siProfilePersonalContent section{padding-inline:0!important}
+.siLookDiarySidebar .siProfilePersonalContent section>p{margin:2px 0;font-size:inherit}
+.siLookDiarySidebar .siProfileIdentityArea .siStudioHero{display:block}
+.siLookDiarySidebar .siStudioHero>.siProfilePhotoColumn{margin-block-end:6px}
+.siLookEditorial .siRepostClipping{padding-inline:6px;margin-inline:0}
+.siLookJournal .siRepostClipping{margin-inline:0}

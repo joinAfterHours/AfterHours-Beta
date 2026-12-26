@@ -68,9 +68,9 @@ function render(){
   const photoArchive=settings.look==='midnight';
   settings.sections=[
     {id:'pinned',visible:false},
-    {id:'about',visible:current==='about'||['throwback','personal','cover'].includes(settings.look)},
+    {id:'about',visible:true},
     {id:'music',visible:current==='music'||['throwback','offline'].includes(settings.look)},
-    {id:'favorites',visible:current==='circle'||['throwback','lovely'].includes(settings.look)},
+    {id:'favorites',visible:true},
     {id:'wall',visible:['posts','photos','words','shared'].includes(current)}
   ];
   if(photo.value)settings.photoSide=photo.value;

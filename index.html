@@ -1892,7 +1892,7 @@ function ahExploreView(){const f=ahExploreFeatures[exploreSlide%3]||ahExploreFea
 </script><style>.ahLatestTools{display:flex;gap:8px;margin:12px 0}.ahLatestTools button{flex:1;padding:7px 10px;background:transparent;border:1px solid var(--ah-lt-line,#393139);border-radius:7px;font-size:13px}.ahLatestTools button[aria-pressed=true]{border-color:#e98269;color:var(--ah-lt-accentInk,#e98269)}.ahlatestitem{overflow-wrap:anywhere}</style><script>function ahOnboardCheck(){const u=$('ahUsername'),d=$('ahDisplay'),h=$('ahOnboardHint');if(!u||!d||!h)return;const valid=/^[a-z0-9_]{3,24}$/.test(u.value.trim().toLowerCase());h.textContent=!valid?'Username: 3–24 letters, numbers or underscores.':!d.value.trim()?'Now choose your display name.':'Username format looks good. Availability is checked when you save.';u.setAttribute('aria-invalid',String(!!u.value&&!valid))}</script><script>function ahSafetySettings(){const h='<p>Keep Socialish a little messy, never malicious.</p><h2>community guidelines.</h2><ul><li>Adults only.</li><li>No threats, harassment or doxxing.</li><li>Respect consent and private information.</li><li>Share relevant firsthand experiences; do not present rumors as verified facts.</li><li>Do not upload identifiable private photos or unredacted receipts.</li></ul><h2>report or block.</h2><p>Use the report and block controls on supported Ask Me content or member profiles. General support tickets are not connected yet.</p><h2>your privacy.</h2><p>Anonymous display does not guarantee anonymity from authorized safety staff. Controls marked unavailable do not change your account permissions.</p>';$('app').innerHTML=ahSettingsSub('help &amp; support.',h);window.scrollTo(0,0)}</script><style>.ahExploreEditorial{color:var(--ah-lt-ink,#f1ede8)}.ahExploreEditorial .sectiondot,.ahExploreEditorial svg{color:inherit}.ahExploreSub{margin:0 0 12px;color:var(--ah-lt-muted,#b5afb5);font-size:13px}.ahExploreEditorial button{color:inherit}.ahExploreCover{width:100%;padding:0;overflow:hidden;text-align:left;background:var(--ah-lt-surface,#242225);border:1px solid var(--ah-lt-line,#393539);display:block}.ahExploreCover img{width:100%;height:150px;object-fit:cover;filter:grayscale(1);display:block}.ahExploreCover>span{display:grid;gap:5px;padding:13px}.ahExploreCover strong{font-size:28px;font-style:italic;letter-spacing:-1px}.ahExploreCover small{font-size:10px;letter-spacing:1px}.ahExplorePaging{display:flex;justify-content:center;align-items:center;gap:8px}.ahExplorePaging button{border:0;background:none;padding:6px;font-size:12px;color:var(--ah-lt-soft,#777)}.ahExplorePaging button[aria-pressed=true]{color:var(--ah-lt-ink,#eee)}.ahExploreBig,.ahExploreGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.ahExploreBig button,.ahExploreGrid button{display:flex;flex-direction:column;text-align:left;gap:5px;padding:9px;background:var(--ah-lt-surface,#222024);border:1px solid var(--ah-lt-line,#393539);overflow:hidden}.ahExploreBig img,.ahExploreGrid img{width:100%;height:100px;object-fit:cover;border-radius:5px;filter:grayscale(1)}.ahExploreBig strong{font-size:19px}.ahExploreBig small,.ahExploreGrid small{font-size:12px}.ahExploreBig button>span{align-self:flex-end;margin-top:auto}.ahExploreGrid button{background:transparent;border:0;padding:0 0 8px}.ahExploreGrid img{height:90px}.ahExploreMoods{display:flex;flex-wrap:wrap;gap:5px}.ahExploreMoods button{border-radius:30px;background:transparent;border:1px solid var(--ah-lt-lineStrong,#514c52);font-size:12px;padding:6px 9px}.ahExploreMoods button[aria-pressed=true]{background:#ded8dc;color:#171419}.ahExploreEditorial h2{margin:20px 0 9px;font-size:19px}</style>
 <style>
 .siRepostClipping{margin:8px 0;padding:8px 12px;border-inline-start:2px solid var(--accent,currentColor);min-width:0}
-.siRepostClipping header{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 6px}
+.siRepostClipping .siRepostByline{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 6px}
 .siRepostClipping small,.siRepostForm p{opacity:.78}
 .siRepostClipping p{margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .siRepostClipping .siRepostOriginal{margin-block-start:4px;text-align:start}
@@ -1918,7 +1918,7 @@ function siWallPostContent(post){
  }
  const author=original.original_author||'Socialish member';
  const username=original.original_username?' · @'+original.original_username:'';
- return note+'<blockquote class="siRepostClipping"><header><strong>'+esc(author)+'</strong><small>'+esc(username)+'</small></header>'+
+ return note+'<blockquote class="siRepostClipping"><div class="siRepostByline"><strong>'+esc(author)+'</strong><small>'+esc(username)+'</small></div>'+
   (original.original_body?'<p>'+esc(siActivityBody(original.original_body))+'</p>':'')+
   '<div class="ahSharedMedia" data-post="'+esc(original.original_id)+'" data-layout="'+esc(original.original_layout||'collage')+'"></div>'+
   '<button type="button" class="siRepostOriginal" data-original="'+esc(original.original_id)+'" onclick="ahOpenWallActivity({reference_id:this.dataset.original},ahUser?.id)">view original post. ›</button></blockquote>';
@@ -5274,3 +5274,14 @@ body[data-ah-theme="light"] #app .siSafetyCenter .siSafetyDanger{color:#9d303b}
 <link rel="stylesheet" href="/wavelength.css">
 <script type="module" src="/wavelength.js"></script>
 <link rel="stylesheet" href="/socialish-first-member.css">
+
+<style id="si-published-compositions-scroll">
+body:is([data-page="My Page"],[data-page="Friend Profile"]) #app>.myprofile.siSharedPublished>.siSharedPublishedPreview:has(>.siComposedProfile){
+ display:block!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior-y:contain;
+ scrollbar-width:thin;scrollbar-color:var(--ah-lt-line) transparent;
+}
+.siSharedPublishedPreview:has(>.siComposedProfile)>.siFixedProfileBackdrop{
+ position:sticky;top:0;height:100dvh;margin-block-end:-100dvh;pointer-events:none;
+}
+.siComposedProfile[data-profile-view=page] .siProfileWorkspace>.siStudioSectionGrid .ahSharedWall[data-feed-home="1"] .siActivityTools{display:none}
+</style>
