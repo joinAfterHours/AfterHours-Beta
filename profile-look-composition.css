@@ -808,3 +808,12 @@ body #app .siComposedProfile .ahSharedRows.siLookSourceRows,
 .siLookDaydreamDesk>.siLookWelcome h3 {font-family:'Parisienne','Brush Script MT',cursive;font-size:23px;font-weight:400;margin:0}
 
 .siComposedProfile[data-look=cover] .siEditorialCover .siApprovedPhotoIdentity>.siStudioHero>.siProfilePhotoColumn{display:grid}
+
+/* The published shell applies its own identity surface and image sizing. */
+.siStudioMock.siComposedProfile:is([data-look=personal],[data-look=hub],[data-look=cover]) .siApprovedPhotoProfile .siApprovedPhotoIdentity{background:#291c18!important;color:#fff4e9!important}
+.siStudioMock.siComposedProfile .siApprovedPhotoIdentity>.siStudioHero{background:transparent!important;color:#fff4e9!important}
+.siStudioMock.siComposedProfile .siApprovedPhotoIdentity .siProfilePersonalContent :is(p,h3,small,span),.siStudioMock.siComposedProfile .siApprovedPhotoIdentity .siProfileIdentityMeta{color:#fff4e9!important}
+.siStudioMock.siComposedProfile .siApprovedPhotoIdentity .siProfileTitleRow h2{color:#fff4e9!important}
+.siStudioMock.siComposedProfile .siApprovedPhotoIdentity .siProfileCoverArt{height:100%!important;opacity:1}
+.siStudioMock.siComposedProfile .siLookTerminalEntries .siLookEntryMedia img{filter:none}
+.siComposedProfile[data-look=daydream] .siLookDesktopEntries .siLookEntry{background:color-mix(in srgb,#fce0d3 78%,transparent)}
