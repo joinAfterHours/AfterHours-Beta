@@ -567,7 +567,7 @@ function renderProfileDesign({preview,settings,profile={},media,mediaPreview,liv
    const about=findSection('about'),music=findSection('music'),favorites=s.look&&!profile.sampleLook&&!slots.favorites?.ahFavoriteIds?.length&&!slots.favorites?.querySelector('.ahTopFriendLink')?(findSection('favorites')?.remove(),null):findSection('favorites'),wall=findSection('wall'),pinned=findSection('pinned');
    const moveSectionWithGraphics=(section,destination)=>{if(!section)return;const after=section.nextElementSibling;destination.append(section);if(after?.classList.contains('siGraphicBetweenSections'))destination.append(after)};
    if(music&&s.musicPlacement==='under name')moveSectionWithGraphics(music,personal);
-   if(about){moveSectionWithGraphics(about,personal);if(slots.aboutExtras)about.append(slots.aboutExtras)}
+   if(about){moveSectionWithGraphics(about,personal);if(slots.aboutExtras&&(s.look!=='hub'||!profile.interests?.length))about.append(slots.aboutExtras)}
    if(music&&s.musicPlacement!=='under name')moveSectionWithGraphics(music,personal);
    if(music&&s.musicPlacement==='mini profile player')music.querySelector('.siStudioMusicMock')?.style.setProperty('--music-player-width','180px');
    if(!personal.childElementCount)hero.classList.add('siProfilePhotoOnly');
@@ -687,6 +687,7 @@ function renderProfileDesign({preview,settings,profile={},media,mediaPreview,liv
        identity,title:titleRow,hero,portrait:frame,personal,actions:slots.actions,dock,workspace,
        featured,support,cover,music,photoColumn:avatarColumn,about,meta:slots.meta,view,
        bio:profile.hideAbout?'':profile.bio,hideMusic:profile.hideMusic,
+       interests:profile.hideAbout||!Array.isArray(profile.interests)?[]:profile.interests.filter(value=>typeof value==='string'&&value.trim()).slice(0,6),
        showMusic:!profile.hideMusic&&graphicSections.some(entry=>entry.kind==='music')
      });
    }

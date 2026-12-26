@@ -817,3 +817,13 @@ body #app .siComposedProfile .ahSharedRows.siLookSourceRows,
 .siStudioMock.siComposedProfile .siApprovedPhotoIdentity .siProfileCoverArt{height:100%!important;opacity:1}
 .siStudioMock.siComposedProfile .siLookTerminalEntries .siLookEntryMedia img{filter:none}
 .siComposedProfile[data-look=daydream] .siLookDesktopEntries .siLookEntry{background:color-mix(in srgb,#fce0d3 78%,transparent)}
+
+.siModularProfile .siApprovedHubWidgets{align-items:start;gap:5px;padding:4px 8px}
+.siApprovedHubWidgets .siStudioMusicMock{display:flex;flex-wrap:wrap;gap:4px;align-items:center;min-height:0}
+.siApprovedHubWidgets .siStudioMusicMock button{max-width:100%}
+.siHubInterests,.siHubCircle{border:1px solid var(--look-rule);border-radius:8px;padding:5px 8px;background:var(--preset-panel);color:var(--shared-ink);min-width:0}
+.siHubInterests h3,.siHubCircle h3{font-size:12px;margin:0 0 3px}
+.siHubInterests span{display:inline-block;font-size:11px;padding:2px 4px;margin:0 2px 2px 0;border:1px solid var(--look-rule);border-radius:4px;overflow-wrap:anywhere}
+.siHubCircle{margin:4px 8px}.siHubCircle .siFriendPortraitRail{justify-content:start;gap:4px}
+.siStudioMock.siComposedProfile[data-look=daydream]{background-image:var(--look-daydream-wallpaper,radial-gradient(ellipse at 32% 26%,#efa98c90 0,transparent 52%),linear-gradient(168deg,#634e79 0%,#a6768d 26%,#e3988e 52%,#f0bb97 68%,#986e87 100%));background-size:cover}
+.siStudioMock.siComposedProfile[data-look=daydream] .siLookWallpaper .siProfileIdentityArea,.siLookDaydreamDesk>.siLookWelcome{background:color-mix(in srgb,#f9d5c6 57%,transparent)!important;backdrop-filter:blur(12px);box-shadow:0 4px 18px #42263b33}

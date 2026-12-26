@@ -34,7 +34,7 @@ function supportPanel(support){
 
 export function composeProfileLook(look,parts){
   const {identity,title,hero,portrait,photoColumn,personal,about,actions,dock,workspace,
-    featured,support,cover,music,meta,view,bio,hideMusic,showMusic}=parts;
+    featured,support,cover,music,meta,view,bio,hideMusic,showMusic,interests=[]}=parts;
   const primary=view==='page';
   const supporting=primary?supportPanel(support):null;
   const centered=()=>{if(hero.dataset.photoSide==='center')identity.prepend(portrait);};
@@ -81,8 +81,14 @@ export function composeProfileLook(look,parts){
           const summary=favorites.querySelector('summary');
           if(summary)summary.setAttribute('aria-label','My Circle favorites');
         }
-        const widgets=music||favorites?region('siApprovedHubWidgets',music,favorites):null;
-        return [region('siApprovedPhotoProfile siModularProfile',identity,dock,widgets,workspace,supporting)];
+        const interestsPanel=interests.length?region('siHubInterests',text('h3','interests.'),...interests.slice(0,6).map(value=>text('span',value))):null;
+        const widgets=music||interestsPanel?region('siApprovedHubWidgets',music,interestsPanel):null;
+        const circle=favorites?region('siHubCircle',text('h3','my circle.'),favorites):null;
+        if(circle){
+          const faces=Array.from(favorites.querySelectorAll('.ahTopFriendLink'));
+          if(faces.length){const rail=region('siFriendPortraitRail',...faces);favorites.remove();circle.append(rail);}
+        }
+        return [region('siApprovedPhotoProfile siModularProfile',identity,dock,widgets,circle,workspace,supporting)];
       }
       return [region('siApprovedPhotoProfile siEditorialCover',identity,dock,workspace,supporting)];
     }
