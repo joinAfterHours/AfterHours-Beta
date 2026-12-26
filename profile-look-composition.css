@@ -546,3 +546,11 @@ body #app .siComposedProfile .ahSharedRows.siLookSourceRows,
  .siLookBriefs{gap:6px}
  .siLookBriefs .siLookEntry:nth-child(2){padding-inline-start:5px}
 }
+
+.siLookDiarySidebar .ahTopFriendLink{display:inline-grid;max-width:100%;justify-items:center;vertical-align:top}
+.siLookDiarySidebar .ahTopFriendLink>img,.siLookDiarySidebar .ahTopFriendLink>.initial{width:26px;height:26px;object-fit:cover;border-radius:50%}
+.siLookDiarySidebar .ahOwnTopFriends .friends,.siLookDiarySidebar .ahOwnTopFriends details{max-width:100%;min-width:0}
+.siLookDiarySidebar .ahOwnTopFriends small{display:block;font-size:9px}
+.siLookDaydreamDesk .siLookWelcome{border-radius:7px 7px 0 0}
+.siLookDesktopEntries .siLookEntry:first-of-type{background:transparent;border-radius:0;border:0;padding:2px 0}
+.siLookPortfolio .siProfileTitleRow h2{text-wrap:balance}
