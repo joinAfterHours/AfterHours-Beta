@@ -57,7 +57,7 @@ function supportPanel(support){
 
 export function composeProfileLook(look,parts){
   const {identity,title,hero,portrait,photoColumn,personal,about,actions,dock,workspace,
-    featured,support,cover,music,meta,view,bio,hideMusic}=parts;
+    featured,support,cover,music,meta,view,bio,hideMusic,showMusic}=parts;
   const primary=view==='page';
   const supporting=primary?supportPanel(support):null;
   const centered=()=>{if(hero.dataset.photoSide==='center')identity.prepend(portrait);};
@@ -83,6 +83,7 @@ export function composeProfileLook(look,parts){
     case 'throwback':
       if(actions?.childElementCount)personal.append(region('siLookContact',text('strong','contacting.'),actions));
       if(music){music.classList.add('siLookRetroMusic');identity.append(music);}
+      else if(showMusic)identity.append(region('siLookRetroTrackStatus',text('span','♫ profile music'),text('small','no track selected')));
       return [region('siLookRetroPage',profileBar(look),identity,dock,rail,workspace,supporting)];
     case 'personal':
       personal.prepend(region('siLookIntro',text('small','hello, i’m'),title));
@@ -138,8 +139,9 @@ export function arrangePrimaryPosts(container){
     delete post.dataset.lookLead;
   }
   if(type==='words'){
-    const lead=items.find(post=>post.dataset.lookEntry==='note')||items[0];
-    if(lead){lead.dataset.lookLead='true';rows.prepend(lead);}
+    const notes=items.filter(post=>post.dataset.lookEntry==='note');
+    const lead=notes[0]||items[0];
+    if(lead){lead.dataset.lookLead='true';rows.prepend(lead,...notes.slice(1,3));}
   }else if(type==='cover'||type==='midnight'){
     const photos=items.filter(post=>post.dataset.lookEntry==='photo'||post.querySelector('.ahSharedMedia img'));
     if(photos.length)rows.prepend(...photos);

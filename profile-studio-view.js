@@ -600,7 +600,7 @@ function renderProfileDesign({preview,settings,profile={},media,mediaPreview,liv
        rail.append(...details.querySelectorAll('.ahTopFriendLink'));
        if(rail.childElementCount){
          if(s.look==='throwback')favorites.querySelector('h3').textContent='friend space.';
-         favorites.classList.add('siLookOpenFavorites');favorites.append(rail);
+         favorites.classList.add('siLookOpenFavorites');details.remove();favorites.append(rail);
        }
      }else compactFavorites(favorites,details);if(slots.favoritesEdit&&!ownerBar){slots.favoritesEdit.classList.add('siFavoritesEdit');favorites.append(slots.favoritesEdit)}}
    if(slots.extras&&!s.plainDefault)sidebar.append(slots.extras);
@@ -655,7 +655,12 @@ function renderProfileDesign({preview,settings,profile={},media,mediaPreview,liv
    if(mock.dataset.look){
      mock.classList.replace('siHomepageLayout','siComposedProfile');
      const cover=node('div');cover.className='siProfileCoverArt';cover.style.setProperty('min-height','var(--look-cover-min, 125px)');
-     const useCover=url=>{if(validProfileImage(url))cover.style.backgroundImage='url('+JSON.stringify(url)+')';};
+     const useCover=url=>{
+       if(!validProfileImage(url))return;
+       const image='url('+JSON.stringify(url)+')';
+       cover.style.backgroundImage=image;
+       if(s.look==='daydream')mock.style.setProperty('--look-daydream-wallpaper',image);
+     };
      if(['cover','lovely','daydream'].includes(s.look)){
        useCover(profile.wallpaperUrl);
        if(s.look==='lovely'&&!profile.wallpaperUrl&&!s.wallpaperPath&&validProfileImage(profile.avatar))useCover(profile.avatar);
@@ -665,7 +670,8 @@ function renderProfileDesign({preview,settings,profile={},media,mediaPreview,liv
      layout=composeProfileLook(s.look,{
        identity,title:titleRow,hero,portrait:frame,personal,actions:slots.actions,dock,workspace,
        featured,support,cover,music,photoColumn:avatarColumn,about,meta:slots.meta,view,
-       bio:profile.hideAbout?'':profile.bio,hideMusic:profile.hideMusic
+       bio:profile.hideAbout?'':profile.bio,hideMusic:profile.hideMusic,
+       showMusic:!profile.hideMusic&&graphicSections.some(entry=>entry.kind==='music')
      });
    }
    mock.replaceChildren(...layout.filter(Boolean));if(ownerBar?.childElementCount)preview.append(ownerBar);preview.append(mock);if(slots.wall)arrangePrimaryPosts(slots.wall);bindProfileDock(preview,live);

@@ -396,3 +396,48 @@
 .siComposedProfile[data-look=cover] .siProfileIdentityArea{grid-template-columns:minmax(0,1fr)}
 .siComposedProfile[data-look=cover] .siProfileCoverArt{box-sizing:border-box;min-width:0;width:100%}
 .siComposedProfile[data-look=cover] .siLookCoverCaption{min-width:0;width:auto}
+
+/* Post interactions in the full feed keep their existing hit areas. The look's
+   landing view decides when to expose that action row. */
+#app .siLookArchive [data-look-primary] article:not([data-expanded=true])>.siWallActionRow,
+.siLookArchive [data-look-primary] article:not([data-expanded=true])>.siWallActionRow,
+.siLookArchive [data-look-primary] article:not([data-expanded=true]) [data-safety-entry],
+.siLookArchive [data-look-primary] article:not([data-expanded=true]) .siRepostByline{display:none!important}
+.siLookArchive [data-look-primary] article:not([data-expanded=true]) img{object-position:center}
+.siLookArchive [data-look-primary] article:not([data-expanded=true]) .ahWallGallery{
+ display:block!important;padding:0!important;margin:0!important;
+}
+.siLookArchive [data-look-primary] article:not([data-expanded=true]) .ahWallGallery>button{
+ display:block!important;border:0!important;padding:0!important;margin:0!important;
+}
+.siLookArchive [data-look-primary] article:not([data-expanded=true]) .ahWallGallery>button:not(:first-child),
+.siLookArchive [data-look-primary] article:not([data-expanded=true]) .ahSlideControls{display:none!important}
+.siLookDiarySidebar .siProfilePersonalContent :is(p,h3){text-wrap:pretty;word-break:normal}
+.siLookDiarySidebar .siProfilePersonalContent h3{font-size:11px!important;line-height:1.15}
+.siLookRetroTrackStatus{
+ display:flex;align-items:center;justify-content:space-between;gap:8px;
+ border:1px solid var(--look-rule);background:color-mix(in srgb,var(--preset-accent) 26%,var(--preset-panel));
+ color:var(--shared-ink);font-size:11px;padding:6px 8px;
+}
+.siLookRetroTrackStatus small{font-size:10px}
+.siLookDashboard .siSharedTabs>button{
+ border:1px solid var(--look-rule)!important;background:var(--preset-panel)!important;
+}
+.siLookDashboard .siSharedTabs>button.active{
+ background:var(--preset-accent)!important;color:var(--si-home-control-panel,var(--preset-panel))!important;
+}
+#app .siLookIndex [data-look-primary] article>.siWallActionRow,
+.siLookIndex [data-look-primary] article>.siWallActionRow{justify-content:flex-start!important;gap:8px!important;margin:2px 0!important}
+#app .siLookIndex [data-look-primary] .siWallActionRow :is(button,.siWallReactGroup),
+.siLookIndex [data-look-primary] .siWallActionRow :is(button,.siWallReactGroup){
+ min-height:24px!important;width:auto!important;min-width:24px!important;flex:0 0 auto!important;padding:2px!important;
+}
+#app .siLookIndex [data-look-primary] .siWallActionRow svg,.siLookIndex [data-look-primary] .siWallActionRow svg{width:13px;height:13px}
+.siComposedProfile[data-look=daydream]{
+ background-image:var(--look-daydream-wallpaper,none);background-size:cover;background-position:center top;
+}
+.siLookDaydreamDesk{background:color-mix(in srgb,var(--preset-outer) 55%,transparent);padding-block-end:4px}
+.siComposedProfile [data-look-primary] article>[data-safety-entry]{
+ background:transparent!important;border:0!important;box-shadow:none!important;color:inherit!important;
+ font-size:10px!important;margin:0!important;padding:3px!important;opacity:.8;
+}
