@@ -2099,10 +2099,14 @@ async function ahWallPrivacyOpen(){
 }
 </script>
 
-<style>.ahActivityDialog{width:min(94vw,470px);max-height:85vh;overflow:auto;background:var(--ah-lt-surface,#151316);color:var(--ah-lt-ink,#f1ede8);border:1px solid var(--ah-lt-line,#393539);border-radius:16px;padding:14px}.ahActivityDialog .ahCommentFocus{outline:1px solid var(--accent,#e98269);border-radius:6px}.ahActivityDialog .ahFeedComposer{display:none!important}</style>
+<style>.ahActivityDialog{width:min(94vw,470px);max-height:85vh;overflow:auto;background:var(--ah-lt-surface,#151316);color:var(--ah-lt-ink,#f1ede8);border:1px solid var(--ah-lt-line,#393539);border-radius:16px;padding:14px}.ahActivityDialog .ahCommentFocus{outline:1px solid var(--accent,#e98269);border-radius:6px}.ahActivityDialog .ahFeedComposer{display:none!important}.ahActivityDialog.siActionSheet[open]{max-height:min(85dvh,var(--si-sheet-vh, 100vh));overflow:auto;overscroll-behavior:contain}.ahActivityDialog>.row:first-child{position:sticky;top:0;z-index:1;background:var(--ah-lt-surface,#151316);padding-block:4px}.ahActivityDialog .siRepostClipping{line-height:1.45;overflow-wrap:anywhere}.ahActivityDialog .siRepostClipping p{margin-block:4px 8px}</style>
 <script>
+let ahWallActivityRequest=0;
 async function ahOpenWallActivity(x,uid){
- const origin=page;
+ if(!uid||uid!==ahUser?.id||!siValidWallId(x.reference_id))return false;
+ if(!x.event_type&&document.querySelector('dialog.ahActivityDialog[open]')?.dataset.activityPost===x.reference_id)return true;
+ const request=++ahWallActivityRequest,origin=page;
+ const current=()=>request===ahWallActivityRequest&&uid===ahUser?.id&&page===origin;
  try{
  let postId=x.reference_id,commentId='';
  if(['wall_comment','wall_reply'].includes(x.event_type)){
@@ -2110,12 +2114,17 @@ async function ahOpenWallActivity(x,uid){
  if(q.error||!q.data)throw Error('Unavailable');postId=q.data.post_id;commentId=q.data.id;
  }
  const q=await ahClient.from('ah_wall_posts').select('id,wall_owner_id').eq('id',postId).maybeSingle();
- if(uid!==ahUser?.id||page!==origin)return;
+ if(!current())return false;
  if(q.error||!q.data)throw Error('Unavailable');
- const d=document.createElement('dialog');d.className='ahActivityDialog siActionSheet';d.innerHTML='<div class="row"><b>wall activity.</b><button class="ahCompactClose" aria-label="Close activity">×</button></div><div class="ahSharedWall" data-owner="'+esc(q.data.wall_owner_id)+'" data-focus-post="'+esc(postId)+'"><small class="ahSharedStatus" role="status"></small><div class="ahSharedRows">Loading post…</div></div>';
- d.querySelector('button').onclick=()=>d.close();document.body.append(d);d.addEventListener('close',()=>{d.remove();if(uid===ahUser?.id&&page==='The Latest')render()});siShowActionSheet(d);
+ const previous=document.querySelector('dialog.ahActivityDialog[open]');
+ if(previous?.dataset.activityPost===postId&&!commentId&&x.event_type!=='wall_reaction')return true;
+ const d=document.createElement('dialog');d.dataset.activityPost=postId;d.className='ahActivityDialog siActionSheet';d.setAttribute('aria-label','Wall activity');d.innerHTML='<div class="row"><b>wall activity.</b><button class="ahCompactClose" aria-label="Close activity">×</button></div><div class="ahSharedWall" data-owner="'+esc(q.data.wall_owner_id)+'" data-focus-post="'+esc(postId)+'"><small class="ahSharedStatus" role="status"></small><div class="ahSharedRows">Loading post…</div></div>';
+ if(previous){previous.dataset.replaced='true';previous.close();}
+ d.querySelector('button').onclick=()=>d.close();
+ d.addEventListener('close',()=>{if(request===ahWallActivityRequest)ahWallActivityRequest++;if(!d.dataset.replaced&&uid===ahUser?.id&&page==='The Latest')render()});
+ siShowActionSheet(d);
  const el=d.querySelector('.ahSharedWall');await ahSharedLoad(el);
- if(!d.isConnected||uid!==ahUser?.id||page!==origin){d.close();return false}
+ if(!d.open||!current()){if(d.open)d.close();return false}
  if(!el.querySelector('[data-wall-post="'+CSS.escape(postId)+'"]')){d.close();return false}
  if(commentId){const details=el.querySelector('.ahSharedComments details');if(details)details.open=true;const target=[...el.querySelectorAll('[data-comment]')].find(n=>n.dataset.comment===commentId);if(target){target.classList.add('ahCommentFocus');target.scrollIntoView({block:'nearest'})}else {d.close();return false}}
  else if(x.event_type==='wall_reaction'){const details=el.querySelector('.ahSharedReactions details');if(details)details.open=true}
