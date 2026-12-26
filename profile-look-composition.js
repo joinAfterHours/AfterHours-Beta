@@ -21,28 +21,6 @@ function profileBar(look){
   return region('siLookSignature',text('span','socialish.'),label&&text('small',label));
 }
 
-function prependShortcut(dock,target,icon,caption,description,position){
-  const tabs=dock?.querySelector('.siSharedTabs');
-  if(!tabs)return;
-  const button=text('button','');
-  const glyph=text('span',icon);
-  glyph.className='siLookSampleIcon';
-  glyph.setAttribute('aria-hidden','true');
-  const label=text('small',caption);
-  button.dataset.profileTile=caption.replace(/[^a-z]/gi,'').toLowerCase();
-  button.type='button';
-  button.dataset.lookShortcut='true';
-  button.append(glyph,label);
-  if(description){
-    const hint=text('span',description);
-    hint.className='siLookTabHint';
-    button.append(hint);
-  }
-  button.disabled=!target;
-  button.onclick=()=>target?.scrollIntoView({block:'nearest'});
-  tabs.insertBefore(button,tabs.children[position]||null);
-}
-
 function welcomePanel(title,bio){
   const heading=text('h3',title);
   return region('siLookWelcome',heading,bio&&text('p',bio));
@@ -87,28 +65,21 @@ export function composeProfileLook(look,parts){
       else if(showMusic)identity.append(region('siLookRetroTrackStatus',text('span','♫ profile music'),text('small','no track selected')));
       return [region('siLookRetroPage',profileBar(look),identity,dock,rail,supporting,workspace)];
     case 'personal':
-      personal.prepend(region('siLookIntro',text('small','hello, i’m'),title));
-      if(dock){
-        prependShortcut(dock,about,'','About me','',1);
-        personal.append(dock);
+    case 'hub':
+    case 'cover': {
+      const isCover=look==='cover';
+      const favorites=supporting?.querySelector('[data-studio-section="favorites"]');
+      if(look==='hub'){
+        personal.prepend(title);
+        if(music)music.remove();
       }
+      if(isCover)cover.append(text('span','cover.'));
+      identity.prepend(cover);
+      identity.classList.add('siApprovedPhotoIdentity');
       hero.classList.remove('siProfilePhotoOnly');
-      return [region('siLookPortfolio',profileBar(look),identity,
-        primary&&region('siLookJournalLabel',text('h3','life, lately.')),workspace,supporting)];
-    case 'hub': {
-      personal.prepend(title);
-      hero.classList.remove('siProfilePhotoOnly');
-      prependShortcut(dock,about,'○','about.','get to know me',1);
-      if(!hideMusic)prependShortcut(dock,music,'♫','music.','on repeat',5);
-      const window=region('siLookWindow',primary&&welcomePanel('hey, you found me.',bio),workspace);
-      return [profileBar(look),identity,region('siLookDashboard',dock,window,supporting)];
+      const widgets=look==='hub'&&(music||favorites)?region('siApprovedHubWidgets',music,favorites):null;
+      return [region('siApprovedPhotoProfile',identity,dock,widgets,look==='personal'&&rail,workspace,supporting)];
     }
-    case 'cover':
-      if(hero.dataset.photoSide==='banner'){
-        cover.append(profileBar(look),region('siLookCoverCaption',title,meta));
-        identity.prepend(cover);
-      }
-      return [identity,dock,workspace,supporting];
     case 'words':
       return [region('siLookMasthead',title,identity),dock,region('siLookJournal',workspace),supporting];
     case 'offline':
@@ -119,7 +90,7 @@ export function composeProfileLook(look,parts){
       centered();
       cover.className='siLookWallpaper';
       cover.append(profileBar(look),identity);
-      const window=region('siLookWindow',primary&&welcomePanel('stay a little while.',bio),workspace);
+      const window=region('siLookWindow',primary&&welcomePanel('stay a little while.',null),workspace);
       return [cover,region('siLookDaydreamDesk',dock,window,supporting)];
     }
     default:
@@ -249,6 +220,11 @@ function magazine(posts,activate){
   );
 }
 
+function photoStrip(posts,title){
+  const photos=posts.filter(post=>post.image).slice(0,5).map(figure);
+  return photos.length?region('siApprovedPhotoShelf',title&&text('h3',title),region('siApprovedPhotoStrip',...photos)):null;
+}
+
 function presentedPosts(look,posts,activate){
   switch(look){
     case 'midnight': return archive(posts,activate);
@@ -259,14 +235,14 @@ function presentedPosts(look,posts,activate){
         ...posts.filter(post=>post!==first).map(post=>entry(post,activate,post.image?'feature':'short')));
     }
     case 'cover': {
-      const ordered=[...posts.filter(post=>post.image),...posts.filter(post=>!post.image)];
-      return region('siLookContactSheet',...ordered.map(post=>entry(post,activate,'feature')));
+      const featured=posts.find(post=>post.image);
+      return region('siLookContactSheet',featured&&region('siApprovedCoverFeature',figure(featured),region('siApprovedFeatureCopy',text('small','featured'),text('strong',featured.title||'life lately…'),openControl(featured,activate))),...posts.map(post=>entry(post,activate,'feature')));
     }
-    case 'personal': return region('siLookPortfolioJournal',...posts.map(post=>entry(post,activate,'feature')));
+    case 'personal': return region('siLookPortfolioJournal',photoStrip(posts),...posts.map(post=>entry(post,activate,'feature')));
     case 'offline': return region('siLookTerminalEntries',...posts.map(post=>entry(post,activate,'terminal')));
     case 'throwback': return region('siLookRetroBulletins',text('h3','recent bulletins.'),...posts.map(post=>entry(post,activate)));
-    case 'hub': return region('siLookDashboardEntries',text('h3','latest activity.'),...posts.slice(0,3).map(post=>entry(post,activate,'short')));
-    case 'daydream': return region('siLookDesktopEntries',text('h3','little moments.'),...posts.slice(0,3).map(post=>entry(post,activate,'feature')));
+    case 'hub': return region('siLookDashboardEntries',photoStrip(posts,'featured photos.'),text('h3','latest posts.'),...posts.map(post=>entry(post,activate,'feature')));
+    case 'daydream': return region('siLookDesktopEntries',text('h3','little moments.'),...posts.map(post=>entry(post,activate,'feature')));
     default: return region('siLookMinimalEntries',...posts.map(post=>entry(post,activate)));
   }
 }

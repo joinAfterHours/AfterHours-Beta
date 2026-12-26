@@ -604,7 +604,7 @@ function renderProfileDesign({preview,settings,profile={},media,mediaPreview,liv
    const support=node('div');support.className='siLookSupport';
    const featured=node('div');featured.className='siLookFeatured';
    const named=LOOKS.some(look=>look.look===s.look);
-   const openFavorites=(!profile.view||profile.view==='page')&&['minimal','throwback'].includes(s.look);
+   const openFavorites=(!profile.view||profile.view==='page')&&['minimal','throwback','personal'].includes(s.look);
    if(favorites){
      const details=slots.favorites||favorites.querySelector('details');
      if(openFavorites&&details){
@@ -677,7 +677,7 @@ function renderProfileDesign({preview,settings,profile={},media,mediaPreview,liv
        cover.style.backgroundImage=image;
        if(s.look==='daydream')mock.style.setProperty('--look-daydream-wallpaper',image);
      };
-     if(['cover','lovely','daydream'].includes(s.look)){
+     if(['cover','lovely','daydream','personal','hub'].includes(s.look)){
        useCover(profile.wallpaperUrl);
        if(s.look==='lovely'&&!profile.wallpaperUrl&&!s.wallpaperPath)useCover(new URL('./profile-lovely-flowers.jpg',location.href).href);
        if(s.wallpaperPath&&media)media.url(s.wallpaperPath).then(useCover).catch(()=>{});

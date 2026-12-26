@@ -735,3 +735,36 @@ body #app .siComposedProfile .ahSharedRows.siLookSourceRows,
  .siLookEditorial .siLookDiarySidebar{grid-row:1}
  .siLookDiarySidebar .siProfileIdentityArea .siStudioHero{grid-template-columns:minmax(64px,28%) minmax(0,1fr)}
 }
+
+/* Final approved scrapbook, modular, editorial, terminal and Sunset haze looks. */
+.siApprovedPhotoProfile{min-width:0}
+.siComposedProfile .siApprovedPhotoIdentity{position:relative;isolation:isolate;overflow:hidden;padding:16px 12px 8px!important;gap:7px!important}
+.siApprovedPhotoIdentity>.siProfileCoverArt{position:absolute!important;inset:0;z-index:-1;width:100%;height:100%;min-height:0!important;background-color:#50352f;background-size:cover;background-position:center}
+.siApprovedPhotoIdentity>.siProfileCoverArt::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent,#231510f5)}
+.siApprovedPhotoIdentity>.siProfileCoverArt>span{z-index:1;position:absolute;top:6px;left:8px;font:bold 20px Georgia,serif;color:#fff4e9}
+.siComposedProfile .siApprovedPhotoIdentity .siStudioHero{grid-template-columns:minmax(64px,28%) minmax(0,1fr);align-items:end;color:#fff4e9;gap:10px}
+.siComposedProfile .siApprovedPhotoIdentity .siProfilePhotoColumn{display:grid}
+.siApprovedPhotoIdentity .siProfileTitleRow h2,.siApprovedPhotoIdentity .siProfileIdentityMeta,.siApprovedPhotoIdentity .siProfilePersonalContent{color:#fff4e9!important;overflow-wrap:anywhere}
+.siApprovedPhotoIdentity .siStudioPortrait{height:auto!important;aspect-ratio:1}
+.siComposedProfile:is([data-look=personal],[data-look=cover]) .siApprovedPhotoIdentity .siStudioPortrait{border:4px solid #f7e2d2!important;border-bottom-width:10px!important;border-radius:2px!important;rotate:-6deg}
+.siComposedProfile[data-look=cover] .siApprovedPhotoIdentity{padding-top:72px!important}
+.siComposedProfile[data-look=cover] .siApprovedPhotoIdentity .siProfileTitleRow h2{font-family:Georgia,serif!important;font-size:clamp(24px,8cqw,48px)!important;line-height:.97}
+.siApprovedPhotoProfile .siProfileDock .siSharedTabs{background:var(--preset-outer);color:#fff4e9}
+.siApprovedPhotoShelf,.siApprovedPhotoStrip{min-width:0;grid-column:1/-1}
+.siApprovedPhotoShelf h3{margin:0 0 4px;font-size:13px}
+.siApprovedPhotoStrip{display:grid;grid-template-columns:repeat(auto-fit,minmax(42px,1fr));gap:4px}
+.siApprovedPhotoStrip img{aspect-ratio:1.23;object-fit:cover;border-radius:4px}
+.siApprovedHubWidgets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:5px 8px}
+.siApprovedHubWidgets>:only-child{grid-column:1/-1}
+.siApprovedPhotoProfile .siLookDashboardEntries,.siComposedProfile[data-look=daydream] .siLookDesktopEntries{grid-template-columns:minmax(0,1fr)}
+.siApprovedPhotoProfile :is(.siLookPortfolioJournal,.siLookContactSheet,.siLookDashboardEntries) .siLookEntry{background:var(--preset-panel);border-radius:7px;padding:9px}
+.siApprovedCoverFeature{display:grid;grid-template-columns:3fr 2fr;align-items:center;gap:8px;background:#54372e;color:#fff4e9;border-radius:8px;overflow:hidden}
+.siApprovedCoverFeature img{aspect-ratio:2}
+.siApprovedFeatureCopy{display:grid;gap:3px;font-family:Georgia,serif}
+.siComposedProfile[data-look=offline] .siStudioPortrait img{filter:none!important}
+.siComposedProfile[data-look=offline] .siLookTerminalEntries .siLookEntry{border:1px dotted var(--look-rule);padding:7px;margin-block-end:6px}
+.siComposedProfile[data-look=daydream]{background-image:var(--look-daydream-wallpaper,linear-gradient(160deg,#805d83,#bb7c89 45%,#f0ae8c));background-attachment:local}
+.siComposedProfile[data-look=daydream] .siLookWallpaper .siProfileIdentityArea,.siLookDaydreamDesk .siLookWindow{background:color-mix(in srgb,var(--preset-panel) 86%,transparent)!important;backdrop-filter:blur(9px);border:1px solid #fff5;border-radius:12px}
+.siComposedProfile[data-look=daydream] .siStudioPortrait{border-radius:12px!important}
+.siLookDaydreamDesk .siLookWelcome::before{content:none}
+@media(max-width:460px){.siComposedProfile[data-look=offline] .siLookIndex{grid-template-columns:minmax(0,1fr)}.siLookIndexRail .siSharedTabs{grid-template-columns:repeat(auto-fit,minmax(44px,1fr))}.siLookIndexRail>h3{display:none}}
