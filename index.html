@@ -663,6 +663,7 @@ const songTitle=legacyLabel?Array.from(legacyLabel.childNodes).filter(n=>n.nodeT
 const legacyId=legacyMusic?.querySelector('.ahProfileMusic button')?.getAttribute('onclick')?.match(/'([A-Za-z0-9]{22})'/)?.[1];
 const songUrl=legacyId?'https://open.spotify.com/track/'+legacyId:'';
 const profile=siProfileData(p,{view,name,avatar,bio,songTitle:songTitle||p.profileSong||'',songUrl:songUrl||p.profileMusicUrl||''},!visitor&&!ahGuestPreview);if(saved&&!style.defaultProfile&&!['cover','lovely','daydream'].includes(style.look))profile.wallpaperUrl='';
+profile.openLookPost=id=>{if(siValidWallId(id)&&ahUser)void ahOpenWallActivity({reference_id:id},ahUser.id);};
 const mock=mod.renderProfileDesign({preview,settings:style,profile,media,mediaPreview,live:true,slots});
 if(!root.isConnected)return;
 const tabs=slots.tabs;

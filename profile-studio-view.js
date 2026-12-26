@@ -66,7 +66,7 @@ const lookNavigation={
  offline:[['feed','feed'],['page','about'],['photos','photos'],['circle','circle'],['answers','answers']],
  daydream:[['page','home.'],['feed','posts.'],['photos','photos.'],['circle','circle.']]
 };
-export function lookStartsWithPosts(look){return ['lovely','midnight','words','cover','offline','personal','hub','daydream','throwback'].includes(look);}
+export function lookStartsWithPosts(look){return ['minimal','lovely','midnight','words','cover','offline','personal','hub','daydream','throwback'].includes(look);}
 export function profileLookTab(look,route){return lookNavigation[look]?.find(tab=>tab[0]===route);}
 function styleSharedControls(slots,look){
  const actions=slots.actions,tabs=slots.tabs;
@@ -674,7 +674,7 @@ function renderProfileDesign({preview,settings,profile={},media,mediaPreview,liv
        showMusic:!profile.hideMusic&&graphicSections.some(entry=>entry.kind==='music')
      });
    }
-   mock.replaceChildren(...layout.filter(Boolean));if(ownerBar?.childElementCount)preview.append(ownerBar);preview.append(mock);if(slots.wall)arrangePrimaryPosts(slots.wall);bindProfileDock(preview,live);
+   mock.replaceChildren(...layout.filter(Boolean));if(ownerBar?.childElementCount)preview.append(ownerBar);preview.append(mock);if(slots.wall){slots.wall.siLookOpenPost=profile.openLookPost;arrangePrimaryPosts(slots.wall);}bindProfileDock(preview,live);
    const backdrop=node('div');backdrop.className='siFixedProfileBackdrop';backdrop.setAttribute('aria-hidden','true');const syncBackground=()=>{backdrop.style.background=preview.style.background;backdrop.style.backgroundSize=preview.style.backgroundSize;backdrop.style.backgroundPosition=preview.style.backgroundPosition;};syncBackground();preview.prepend(backdrop);if(!s.wallpaperPath&&(s.defaultProfile&&!s.plainDefault||s.look==='daydream')&&validProfileImage(profile.wallpaperUrl)){const paper=node('img');paper.src=profile.wallpaperUrl;paper.alt='';paper.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover';paper.style.opacity=clamp(profile.wallpaperOpacity,0,1,.35);paper.style.objectPosition=['top','center','bottom'].includes(profile.wallpaperPosition)?profile.wallpaperPosition:'center';backdrop.append(paper)}if(s.wallpaperPath)media.url(s.wallpaperPath).then(url=>{if(backdrop.isConnected&&preview.dataset.wallpaperPath===s.wallpaperPath){const layer=node('div');layer.className='siStudioWallpaperLayer';
  const fit=['contain','repeat'].includes(s.wallpaperFit)?s.wallpaperFit:'cover';
  layer.style.backgroundImage='url('+JSON.stringify(url)+')';

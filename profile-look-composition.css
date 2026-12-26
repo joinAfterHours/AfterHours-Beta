@@ -441,3 +441,108 @@
  background:transparent!important;border:0!important;box-shadow:none!important;color:inherit!important;
  font-size:10px!important;margin:0!important;padding:3px!important;opacity:.8;
 }
+
+/* The landing looks present authorized post data independently of the full feed. */
+body #app .siComposedProfile .ahSharedRows.siLookSourceRows,
+.siComposedProfile .ahSharedRows.siLookSourceRows {display:none!important}
+.siLookPostPresentation,.siLookPostPresentation article,.siLookEntryMedia,.siLookMemberSections{min-inline-size:0}
+.siLookPostPresentation article{overflow-wrap:break-word;word-break:normal}
+.siLookEntry h3,.siLookEntry h4,.siLookEntry p{margin:0}
+.siLookEntry h4{font-size:1.05em;line-height:1.22}
+.siLookEntry p{line-height:1.41;white-space:pre-line}
+.siLookEntry time{font-size:.78em;opacity:.76;font-variant-numeric:tabular-nums}
+.siLookEntry cite{display:block;font-size:.82em;margin-block-end:.35em}
+.siLookEntryMedia img{display:block;width:100%;height:auto;object-fit:cover}
+.siLookClipping{margin:0;padding:6px 9px;border-inline-start:1px solid var(--look-rule)}
+.siLookPostPresentation .siLookPostLink{min-height:30px;max-width:100%;width:fit-content;border:0!important;background:transparent!important;padding:2px 0!important;color:inherit!important;text-decoration:underline;text-underline-offset:3px;font:inherit;font-size:11px}
+.siLookMemberSections{padding:0 10px 10px;display:grid;gap:8px}
+.siLookMemberSections:not(:has(section,.siLegacyExtras,.siCustomProfile,[role=status])){display:none}
+.siLookMemberSections .siProfileSidebar:empty{display:none}
+.siLookMemberSections .siStudioSectionGrid{gap:8px}
+.siLookMinimalPage .siProfileIdentityArea{padding:8px 8px 4px!important;gap:4px!important}
+.siLookMinimalPage .siProfileIdentityArea>.siStudioPortrait{max-width:58px!important;height:58px!important}
+.siLookMinimalPage .siProfileDock{margin:0 10px}
+.siLookMinimalPage .siProfileDock .siSharedTabs button{min-height:28px!important}
+.siLookMinimalPage .siLookFeatured{padding:1px 0 6px}
+.siLookMinimalEntries{display:grid;border-top:1px solid var(--look-rule)}
+.siLookMinimalEntries .siLookEntry{display:grid;gap:3px;padding:8px 0;border-bottom:1px solid var(--look-rule);font-size:13px}
+.siLookMinimalEntries .siLookEntryMedia img{max-height:168px}
+.siLookEditorial{grid-template-columns:minmax(0,5fr) minmax(91px,2fr)!important;gap:7px!important;padding-inline:8px!important}
+.siLookDiaryEntries{display:grid;gap:6px}
+.siLookDiaryEntries .siLookEntry{display:grid;gap:5px;padding:7px;border:1px solid var(--look-rule);font-size:13px}
+.siLookDiaryEntries .siLookEntry-feature .siLookEntryMedia img{aspect-ratio:4/3}
+.siLookDiaryEntries .siLookEntry-short{border-inline:0}
+.siLookDiarySidebar .siProfileIdentityArea .siStudioPortrait{width:100%!important;aspect-ratio:4/5!important;height:auto!important}
+.siLookDiarySidebar .siProfileIdentityArea{margin:0!important;padding:6px!important}
+.siLookDiarySidebar .siProfileTitleRow h2{overflow-wrap:break-word;font-size:clamp(15px,4.4cqw,23px)!important}
+.siLookDiarySidebar .siProfilePersonalContent p{font-size:11px;line-height:1.35}
+.siLookPhotoArchive{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+.siLookPhotoArchive .siLookArchiveTile{
+ aspect-ratio:1;min-width:0;overflow:hidden;display:grid!important;place-items:center;position:relative;
+ font:inherit;font-size:11px;line-height:1.22;text-align:start;color:inherit!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;background:var(--preset-panel)!important;padding:0!important;
+}
+.siLookArchiveTile p{margin:0;padding:6px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.siLookArchiveTile .siLookEntryMedia{position:absolute;inset:0}
+.siLookArchiveTile .siLookEntryMedia img{width:100%;height:100%;filter:grayscale(1)}
+.siLookArchive .siProfileWorkspace{padding:0 4px!important}
+.siComposedProfile[data-look=midnight] .siProfileIdentityArea{padding-block:5px 8px!important;gap:3px!important}
+.siComposedProfile[data-look=midnight] .siProfileIdentityArea>.siStudioPortrait{width:50px!important;height:50px!important}
+.siLookRetroBulletins{display:grid;gap:5px;color:var(--shared-ink)}
+.siLookRetroBulletins>h3,.siLookRetroPage .siLookFeatured h3{padding:4px 6px!important;background:color-mix(in srgb,var(--preset-accent) 55%,var(--preset-panel));margin:0;font-size:13px}
+.siLookRetroBulletins .siLookEntry{display:grid;gap:4px;border:1px solid var(--look-rule);padding:6px;font-size:12px}
+.siLookRetroBulletins .siLookEntryMedia img{max-height:145px}
+.siLookRetroPage .siProfileIdentityArea{padding:6px!important}
+.siLookRetroPage .siProfileIdentityArea>.siStudioHero{gap:6px}
+.siLookRetroPage .siProfileIdentityArea .siStudioPortrait{height:auto!important;aspect-ratio:1}
+.siLookPortfolio .siProfileIdentityArea{padding:8px!important}
+.siLookPortfolio .siProfileIdentityArea>.siStudioHero{grid-template-columns:minmax(90px,44%) minmax(0,1fr);gap:9px}
+.siLookPortfolio .siProfileDock .siSharedTabs button{min-height:24px!important}
+.siLookPortfolioJournal{display:grid;gap:8px}
+.siLookPortfolioJournal .siLookEntry{display:grid;gap:5px;padding:8px 0;border-block-end:1px solid var(--look-rule);font-size:13px}
+.siLookPortfolioJournal .siLookEntryMedia img{aspect-ratio:3/2}
+.siLookDashboard .siSharedTabs{gap:5px!important}
+.siLookDashboard .siSharedTabs>button{min-height:49px!important;align-content:start!important}
+.siLookDashboardEntries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.siLookDashboardEntries>h3{grid-column:1/-1;margin:0;font-size:13px}
+.siLookDashboardEntries .siLookEntry{display:grid;align-content:start;gap:4px;padding:6px;border:1px solid var(--look-rule);border-radius:6px;font-size:11px}
+.siLookDashboardEntries .siLookEntry:first-of-type{grid-column:1/-1}
+.siLookDashboardEntries .siLookEntryMedia img{aspect-ratio:3/2;max-height:186px}
+.siLookContactSheet{display:grid;gap:9px}
+.siLookContactSheet .siLookEntry{display:grid;gap:4px;font-size:13px}
+.siLookContactSheet .siLookEntryMedia{order:-2}
+.siLookContactSheet .siLookEntryMedia img{aspect-ratio:5/3}
+.siComposedProfile[data-look=cover] .siProfileIdentityArea>.siStudioHero{padding:2px 10px!important}
+.siComposedProfile[data-look=cover] .siProfileIdentityArea .siProfilePersonalContent h3{display:none}
+.siComposedProfile[data-look=cover] .siSharedActions{margin-block:3px!important}
+.siLookMagazine{display:grid;gap:9px;padding:4px 4px 8px}
+.siLookLeadStory>small,.siLookBriefs>h3{font-size:9px;text-transform:uppercase;letter-spacing:.12em}
+.siLookLeadStory{display:grid;gap:4px;border-block-end:1px solid var(--look-rule);padding-block-end:10px}
+.siLookLeadStory .siLookEntry h3{font-size:clamp(20px,6.4cqw,34px);line-height:1.08;text-wrap:balance}
+.siLookMagazine .siLookEntry{display:grid;align-content:start;gap:4px;font-size:13px}
+.siLookBriefs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.siLookBriefs .siLookEntry{padding-inline-end:4px}
+.siLookBriefs .siLookEntry:nth-child(2){border-inline-start:1px solid var(--look-rule);padding-inline-start:8px}
+.siLookFeatures{display:grid;gap:10px}
+.siLookFeatures .siLookEntry{border-block-start:1px solid var(--look-rule);padding-block:7px}
+.siLookFeatures .siLookEntryMedia img{aspect-ratio:3/2}
+.siLookTerminalEntries{font-family:"Courier Prime",monospace;font-size:12px;line-height:1.3}
+.siLookTerminalEntries .siLookEntry{display:grid;gap:3px;padding:5px 0;border-block-end:1px dotted var(--look-rule)}
+.siLookTerminalEntries .siLookPostLink{font-size:10px;min-height:24px}
+.siLookTerminalEntries .siLookEntryMedia img{aspect-ratio:4/3;filter:grayscale(1)}
+.siLookIndex{grid-template-columns:minmax(65px,24%) minmax(0,1fr)}
+.siLookIndexRail .siSharedTabs button{min-height:30px!important}
+.siComposedProfile[data-look=offline] .siProfileIdentityArea{padding:7px!important}
+.siLookDesktopEntries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.siLookDesktopEntries>h3{grid-column:1/-1;margin:0;font-size:12px}
+.siLookDesktopEntries .siLookEntry{display:grid;align-content:start;gap:4px;border:1px solid var(--look-rule);background:var(--preset-panel);padding:6px;border-radius:6px;font-size:11px}
+.siLookDesktopEntries .siLookEntry:first-of-type{grid-column:1/-1}
+.siLookDesktopEntries .siLookEntryMedia{order:-2}
+.siLookDesktopEntries .siLookEntryMedia img{aspect-ratio:4/3;max-height:168px}
+.siLookDaydreamDesk .siLookWindow{box-shadow:0 4px 16px #26362536}
+.siLookDaydreamDesk .siLookWelcome{padding:9px 10px;border-block-end:1px solid var(--look-rule)}
+@media(max-width:330px){
+ .siLookEditorial{grid-template-columns:minmax(0,1fr) minmax(76px,34%)!important;gap:4px!important}
+ .siLookBriefs{gap:6px}
+ .siLookBriefs .siLookEntry:nth-child(2){padding-inline-start:5px}
+}

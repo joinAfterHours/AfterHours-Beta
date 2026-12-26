@@ -49,10 +49,8 @@ function welcomePanel(title,bio){
 
 function supportPanel(support){
   if(!support.childElementCount)return null;
-  const details=document.createElement('details');
-  details.className='siLookSupporting';
-  details.append(text('summary','more on this page.'),support);
-  return details;
+  support.classList.add('siLookMemberSections');
+  return support;
 }
 
 export function composeProfileLook(look,parts){
@@ -75,7 +73,9 @@ export function composeProfileLook(look,parts){
       photoColumn.append(title);
       if(actions?.childElementCount)personal.append(actions);
       const diary=region('siLookDiary',primary&&text('h3','the diary.'),workspace);
-      return [profileBar(look),cover,dock,region('siLookEditorial',diary,region('siLookDiarySidebar',identity)),supporting];
+      const favorites=supporting?.querySelector('[data-studio-section="favorites"]');
+      return [profileBar(look),cover,dock,region('siLookEditorial',diary,
+        region('siLookDiarySidebar',identity,favorites)),supporting];
     }
     case 'midnight':
       centered();
@@ -84,7 +84,7 @@ export function composeProfileLook(look,parts){
       if(actions?.childElementCount)personal.append(region('siLookContact',text('strong','contacting.'),actions));
       if(music){music.classList.add('siLookRetroMusic');identity.append(music);}
       else if(showMusic)identity.append(region('siLookRetroTrackStatus',text('span','♫ profile music'),text('small','no track selected')));
-      return [region('siLookRetroPage',profileBar(look),identity,dock,rail,workspace,supporting)];
+      return [region('siLookRetroPage',profileBar(look),identity,dock,rail,supporting,workspace)];
     case 'personal':
       personal.prepend(region('siLookIntro',text('small','hello, i’m'),title));
       if(dock){
@@ -100,7 +100,7 @@ export function composeProfileLook(look,parts){
       prependShortcut(dock,about,'○','about.','get to know me',1);
       if(!hideMusic)prependShortcut(dock,music,'♫','music.','on repeat',5);
       const window=region('siLookWindow',primary&&welcomePanel('hey, you found me.',bio),workspace);
-      return [profileBar(look),identity,region('siLookDashboard',dock,window),supporting];
+      return [profileBar(look),identity,region('siLookDashboard',dock,window,supporting)];
     }
     case 'cover':
       if(hero.dataset.photoSide==='banner'){
@@ -109,7 +109,7 @@ export function composeProfileLook(look,parts){
       }
       return [identity,dock,workspace,supporting];
     case 'words':
-      return [dock,region('siLookJournal',workspace),region('siLookMasthead',title,identity),supporting];
+      return [dock,region('siLookJournal',workspace),supporting,region('siLookMasthead',title,identity)];
     case 'offline':
       hero.prepend(title);
       if(music)identity.append(music);
@@ -119,31 +119,154 @@ export function composeProfileLook(look,parts){
       cover.className='siLookWallpaper';
       cover.append(profileBar(look),identity);
       const window=region('siLookWindow',primary&&welcomePanel('stay a little while.',bio),workspace);
-      return [cover,region('siLookDaydreamDesk',dock,window),supporting];
+      return [cover,region('siLookDaydreamDesk',dock,window,supporting)];
     }
     default:
       throw new Error('Unsupported profile composition');
   }
 }
 
+
+function postData(article){
+  const clip=article.querySelector('.siRepostClipping');
+  const image=article.querySelector('.ahSharedMedia img, :scope > img');
+  const copy=article.querySelector(':scope > p')?.textContent.trim()||'';
+  const title=article.querySelector(':scope > strong, :scope > h3')?.textContent.trim()||'';
+  const stamp=article.querySelector('time')?.getAttribute('datetime');
+  const date=stamp?new Date(stamp):null;
+  return {
+    id:article.dataset.wallPost, kind:clip?'clipping':image?'photo':'note',
+    image, copy, title, date:date&&Number.isFinite(date.getTime())?date:null, clip
+  };
+}
+
+function writeDate(post,terminal=false){
+  if(!post.date)return null;
+  const date=post.date.toLocaleDateString(undefined,terminal?
+    {year:'2-digit',month:'2-digit',day:'2-digit'}:{month:'short',day:'numeric'});
+  const el=text('time',date);
+  el.dateTime=post.date.toISOString();
+  return el;
+}
+
+function splitHeadline(post){
+  if(post.title)return [post.title,post.copy];
+  const sentence=post.copy.match(/^(.{12,82}?[.!?])(?:\s|$)/)?.[1];
+  if(sentence)return [sentence,post.copy.slice(sentence.length).trim()];
+  const words=post.copy.split(/\s+/);
+  if(words.length<=9)return [post.copy,''];
+  return [words.slice(0,9).join(' ')+'…',post.copy];
+}
+
+function figure(post){
+  if(!post.image?.getAttribute('src'))return null;
+  const image=document.createElement('img');
+  image.src=post.image.getAttribute('src');
+  image.alt=post.image.alt||'Profile photograph';
+  return region('siLookEntryMedia',image);
+}
+
+function clipping(post){
+  if(!post.clip)return null;
+  const author=post.clip.querySelector('.siRepostByline')?.textContent.trim();
+  const copy=post.clip.querySelector('p')?.textContent.trim()||post.clip.textContent.trim();
+  const quote=text('blockquote',copy);
+  quote.className='siLookClipping';
+  if(author)quote.prepend(text('cite',author));
+  return quote;
+}
+
+function openControl(post,activate,caption='read post.'){
+  if(!post.id||!activate)return null;
+  const button=text('button',caption);
+  button.type='button';
+  button.className='siLookPostLink';
+  button.onclick=()=>activate(post.id);
+  return button;
+}
+
+function entry(post,activate,mode='standard'){
+  const article=document.createElement('article');
+  article.className='siLookEntry siLookEntry-'+mode;
+  article.dataset.kind=post.kind;
+  const [headline,remainder]=splitHeadline(post);
+  const editorial=mode==='lead'||mode==='short';
+  const heading=editorial&&headline?text(mode==='lead'?'h3':'h4',headline):post.title?text('h4',post.title):null;
+  const copy=editorial?remainder:post.copy;
+  const media=figure(post);
+  const content=mode==='feature'?[media,heading]:[heading,media];
+  article.append(...[writeDate(post,mode==='terminal'),...content,
+    copy&&text('p',copy),clipping(post),openControl(post,activate,mode==='terminal'?'open ↗':undefined)].filter(Boolean));
+  return article;
+}
+
+function archive(posts,activate){
+  const photos=posts.filter(post=>post.image);
+  const notes=posts.filter(post=>!post.image);
+  const queue=[];
+  while(photos.length||notes.length){
+    queue.push(...[photos.shift(),notes.shift(),photos.shift()].filter(Boolean));
+  }
+  return region('siLookPhotoArchive',...queue.map(post=>{
+    const media=figure(post);
+    const label=post.title||post.copy||'Open photograph';
+    if(!post.id||!activate)return region('siLookArchiveTile',media||text('p',label));
+    const button=text('button','');
+    button.type='button';
+    button.className='siLookArchiveTile';
+    button.setAttribute('aria-label',label);
+    button.append(media||text('p',label));
+    button.onclick=()=>activate(post.id);
+    return button;
+  }));
+}
+
+function magazine(posts,activate){
+  const notes=posts.filter(post=>post.kind==='note');
+  const lead=notes[0]||posts[0];
+  const briefs=notes.slice(1,3);
+  const features=posts.filter(post=>post!==lead&&!briefs.includes(post));
+  return region('siLookMagazine',
+    region('siLookLeadStory',text('small','from the editor'),entry(lead,activate,'lead')),
+    briefs.length&&region('siLookBriefs',...briefs.map(post=>entry(post,activate,'short'))),
+    region('siLookFeatures',...features.map(post=>entry(post,activate,'feature')))
+  );
+}
+
+function presentedPosts(look,posts,activate){
+  switch(look){
+    case 'midnight': return archive(posts,activate);
+    case 'words': return magazine(posts,activate);
+    case 'lovely': {
+      const first=posts.find(post=>post.image)||posts[0];
+      return region('siLookDiaryEntries',entry(first,activate,'feature'),
+        ...posts.filter(post=>post!==first).map(post=>entry(post,activate,post.image?'feature':'short')));
+    }
+    case 'cover': {
+      const ordered=[...posts.filter(post=>post.image),...posts.filter(post=>!post.image)];
+      return region('siLookContactSheet',...ordered.map(post=>entry(post,activate,'feature')));
+    }
+    case 'personal': return region('siLookPortfolioJournal',...posts.map(post=>entry(post,activate,'feature')));
+    case 'offline': return region('siLookTerminalEntries',...posts.map(post=>entry(post,activate,'terminal')));
+    case 'throwback': return region('siLookRetroBulletins',text('h3','recent bulletins.'),...posts.map(post=>entry(post,activate)));
+    case 'hub': return region('siLookDashboardEntries',text('h3','latest activity.'),...posts.slice(0,3).map(post=>entry(post,activate,'short')));
+    case 'daydream': return region('siLookDesktopEntries',text('h3','little moments.'),...posts.slice(0,3).map(post=>entry(post,activate,'feature')));
+    default: return region('siLookMinimalEntries',...posts.map(post=>entry(post,activate)));
+  }
+}
+
 export function arrangePrimaryPosts(container){
   const rows=container.querySelector('.ahSharedRows');
   if(!rows)return;
-  const type=container.closest('[data-look-primary]')?.dataset.lookPrimary;
-  if(!['midnight','words','cover','lovely'].includes(type))return;
-  const items=Array.from(rows.querySelectorAll(':scope > article'));
-  for(const post of items){
-    const clipping=post.querySelector('.siRepostClipping');
-    const photo=post.querySelector('.ahWallGallery img, :scope > img, .ahSharedMedia img');
-    post.dataset.lookEntry=clipping?'clipping':photo?'photo':'note';
-    delete post.dataset.lookLead;
+  container.querySelector(':scope > .siLookPostPresentation')?.remove();
+  const look=container.closest('[data-look-primary]')?.dataset.lookPrimary;
+  if(!look){
+    rows.classList.remove('siLookSourceRows');
+    return;
   }
-  if(type==='words'){
-    const notes=items.filter(post=>post.dataset.lookEntry==='note');
-    const lead=notes[0]||items[0];
-    if(lead){lead.dataset.lookLead='true';rows.prepend(lead,...notes.slice(1,3));}
-  }else if(type==='cover'||type==='midnight'){
-    const photos=items.filter(post=>post.dataset.lookEntry==='photo'||post.querySelector('.ahSharedMedia img'));
-    if(photos.length)rows.prepend(...photos);
-  }
+  const posts=Array.from(rows.querySelectorAll(':scope > article'),postData);
+  rows.classList.toggle('siLookSourceRows',posts.length>0);
+  if(!posts.length)return;
+  const presentation=region('siLookPostPresentation',presentedPosts(look,posts,container.siLookOpenPost));
+  rows.after(presentation);
 }
