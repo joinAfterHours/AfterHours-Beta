@@ -1,4 +1,4 @@
-import {composeProfileLook} from './profile-look-composition.js';
+import {arrangePrimaryPosts,composeProfileLook} from './profile-look-composition.js';
 import {customProfilePanel} from './profile-studio-custom.js';
 import {createStudioMedia} from './profile-studio-media.js';
 import {FONT_CATALOG,TYPOGRAPHY_DEFAULTS} from './profile-studio-fonts.js';
@@ -60,13 +60,13 @@ const lookNavigation={
  midnight:[['page','All'],['photos','Photos'],['feed','Posts']],
  throwback:[['page','home'],['feed','blog'],['photos','photos'],['circle','friends']],
  personal:[['page','Home'],['feed','Journal'],['photos','Photography'],['circle','My people']],
- hub:[['page','home.','welcome in'],['feed','posts.','my thoughts'],['photos','photos.','little moments'],['circle','circle.','my people'],['answers','ask me.','your questions']],
+ hub:[['page','home.','welcome in'],['feed','posts.','my thoughts'],['photos','photos.','little moments'],['circle','circle.','my people']],
  cover:[['feed','posts.'],['page','about.'],['photos','photos.'],['circle','circle.']],
  words:[['page','The latest'],['feed','Journal'],['photos','Photos']],
  offline:[['feed','feed'],['page','about'],['photos','photos'],['circle','circle'],['answers','answers']],
  daydream:[['page','home.'],['feed','posts.'],['photos','photos.'],['circle','circle.']]
 };
-export function lookStartsWithPosts(look){return ['lovely','midnight','words','cover','offline'].includes(look);}
+export function lookStartsWithPosts(look){return ['lovely','midnight','words','cover','offline','personal','hub','daydream','throwback'].includes(look);}
 export function profileLookTab(look,route){return lookNavigation[look]?.find(tab=>tab[0]===route);}
 function styleSharedControls(slots,look){
  const actions=slots.actions,tabs=slots.tabs;
@@ -79,6 +79,9 @@ function styleSharedControls(slots,look){
    actions.dataset.owner=String(actions.dataset.owner==='true'||!!actions.querySelector('[onclick="siOpenStudio()"]')||Array.from(actions.querySelectorAll('button')).some(el=>el.textContent.trim()==='edit profile.'));
  }
  if(tabs){
+   const previous=tabs.querySelector('.siLookMore');
+   if(previous){tabs.append(...previous.querySelectorAll('button[data-profile-route]'));previous.remove();}
+   for(const shortcut of tabs.querySelectorAll('[data-look-shortcut]'))shortcut.remove();
    tabs.classList.remove('myshortcuts','profiletabs');tabs.classList.add('siSharedTabs');
    for(const el of [tabs,...tabs.querySelectorAll('button,small,svg')])el.removeAttribute('style');
    for(const [route,label,description] of lookNavigation[look]||[]){
@@ -91,8 +94,6 @@ function styleSharedControls(slots,look){
      if(description){const hint=node('span',description);hint.className='siLookTabHint';button.append(hint);}
      tabs.append(button);
    }
-   const previous=tabs.querySelector('.siLookMore');
-   if(previous){tabs.append(...previous.querySelectorAll('button[data-profile-route]'));previous.remove();}
    const supplemental=[...tabs.children].filter(button=>button.dataset.profileRoute&&!profileLookTab(look,button.dataset.profileRoute));
    if(look&&supplemental.length){
      const more=node('details');more.className='siLookMore';
@@ -588,7 +589,20 @@ function renderProfileDesign({preview,settings,profile={},media,mediaPreview,liv
    if(slots.actions&&!slots.actions.childElementCount)slots.actions.remove();
    const workspace=node('div');workspace.className='siProfileWorkspace';
    const sidebar=node('aside');sidebar.className='siProfileSidebar';
-   if(favorites){compactFavorites(favorites,slots.favorites||favorites.querySelector('details'));if(slots.favoritesEdit&&!ownerBar){slots.favoritesEdit.classList.add('siFavoritesEdit');favorites.append(slots.favoritesEdit)}}
+   const support=node('div');support.className='siLookSupport';
+   const featured=node('div');featured.className='siLookFeatured';
+   const named=LOOKS.some(look=>look.look===s.look);
+   const openFavorites=(!profile.view||profile.view==='page')&&['minimal','throwback'].includes(s.look);
+   if(favorites){
+     const details=slots.favorites||favorites.querySelector('details');
+     if(openFavorites&&details){
+       const rail=node('div');rail.className='siFriendPortraitRail';
+       rail.append(...details.querySelectorAll('.ahTopFriendLink'));
+       if(rail.childElementCount){
+         if(s.look==='throwback')favorites.querySelector('h3').textContent='friend space.';
+         favorites.classList.add('siLookOpenFavorites');favorites.append(rail);
+       }
+     }else compactFavorites(favorites,details);if(slots.favoritesEdit&&!ownerBar){slots.favoritesEdit.classList.add('siFavoritesEdit');favorites.append(slots.favoritesEdit)}}
    if(slots.extras&&!s.plainDefault)sidebar.append(slots.extras);
    if(slots.notice)sidebar.append(slots.notice);
    if(slots.wallHeading&&wall){wall.querySelector('h3')?.replaceWith(slots.wallHeading)}
@@ -609,14 +623,15 @@ function renderProfileDesign({preview,settings,profile={},media,mediaPreview,liv
     const hasFeedTab=mock.dataset.look&&slots.tabs?.querySelector('[data-profile-route="feed"]');
     if(slots.feedLink&&!hasFeedTab&&!(lookStartsWithPosts(s.look)&&slots.wall))workspace.append(slots.feedLink);
     if(pinned)moveSectionWithGraphics(pinned,sidebar);
-    if(favorites)moveSectionWithGraphics(favorites,sidebar);
-    if(sidebar.childElementCount)workspace.append(sidebar);
+    if(favorites)moveSectionWithGraphics(favorites,openFavorites?featured:sidebar);
+    if(named&&sidebar.childElementCount)support.append(sidebar);
+    if(!named&&sidebar.childElementCount)workspace.append(sidebar);
     if(!profile.customPreviewOff&&!new URLSearchParams(location.search).has('safe-profile')){
      for(const section of customSections(s)){
        if(!section.html)continue;
        const custom=node('section');custom.className='siCustomProfile';
        custom.append(node('h3',section.title||'custom section'),node('small','member-designed section'),customProfilePanel(section.html,section.css).frame);
-       sectionGrid.append(custom);
+       (named?support:sectionGrid).append(custom);
      }
     }
     if(sectionGrid.childElementCount){
@@ -624,7 +639,10 @@ function renderProfileDesign({preview,settings,profile={},media,mediaPreview,liv
         wall.querySelector(':scope > h3')?.remove();
         sectionGrid.prepend(wall);
       }
-      workspace.append(sectionGrid);
+      if(named){
+        moveSectionWithGraphics(wall,workspace);
+        if(sectionGrid.childElementCount)support.append(sectionGrid);
+      }else workspace.append(sectionGrid);
     }
    }else if(view==='feed'){
     if(wall){wall.classList.add('siHomeActivitySection');wall.querySelector(':scope > h3')?.remove();workspace.append(wall)}
@@ -640,12 +658,17 @@ function renderProfileDesign({preview,settings,profile={},media,mediaPreview,liv
      const useCover=url=>{if(validProfileImage(url))cover.style.backgroundImage='url('+JSON.stringify(url)+')';};
      if(['cover','lovely','daydream'].includes(s.look)){
        useCover(profile.wallpaperUrl);
+       if(s.look==='lovely'&&!profile.wallpaperUrl&&!s.wallpaperPath&&validProfileImage(profile.avatar))useCover(profile.avatar);
        if(s.wallpaperPath&&media)media.url(s.wallpaperPath).then(useCover).catch(()=>{});
-       if(!profile.wallpaperUrl&&!s.wallpaperPath){if(s.look==='lovely')cover.hidden=true;else cover.classList.add('siLookNoPhoto');}
+       if(!profile.wallpaperUrl&&!s.wallpaperPath)cover.classList.add('siLookNoPhoto');
      }
-     layout=composeProfileLook(s.look,{identity,title:titleRow,hero,portrait:frame,personal,actions:slots.actions,dock,workspace,sidebar,cover,music,photoColumn:avatarColumn,about});
+     layout=composeProfileLook(s.look,{
+       identity,title:titleRow,hero,portrait:frame,personal,actions:slots.actions,dock,workspace,
+       featured,support,cover,music,photoColumn:avatarColumn,about,meta:slots.meta,view,
+       bio:profile.hideAbout?'':profile.bio,hideMusic:profile.hideMusic
+     });
    }
-   mock.replaceChildren(...layout.filter(Boolean));if(ownerBar?.childElementCount)preview.append(ownerBar);preview.append(mock);bindProfileDock(preview,live);
+   mock.replaceChildren(...layout.filter(Boolean));if(ownerBar?.childElementCount)preview.append(ownerBar);preview.append(mock);if(slots.wall)arrangePrimaryPosts(slots.wall);bindProfileDock(preview,live);
    const backdrop=node('div');backdrop.className='siFixedProfileBackdrop';backdrop.setAttribute('aria-hidden','true');const syncBackground=()=>{backdrop.style.background=preview.style.background;backdrop.style.backgroundSize=preview.style.backgroundSize;backdrop.style.backgroundPosition=preview.style.backgroundPosition;};syncBackground();preview.prepend(backdrop);if(!s.wallpaperPath&&(s.defaultProfile&&!s.plainDefault||s.look==='daydream')&&validProfileImage(profile.wallpaperUrl)){const paper=node('img');paper.src=profile.wallpaperUrl;paper.alt='';paper.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover';paper.style.opacity=clamp(profile.wallpaperOpacity,0,1,.35);paper.style.objectPosition=['top','center','bottom'].includes(profile.wallpaperPosition)?profile.wallpaperPosition:'center';backdrop.append(paper)}if(s.wallpaperPath)media.url(s.wallpaperPath).then(url=>{if(backdrop.isConnected&&preview.dataset.wallpaperPath===s.wallpaperPath){const layer=node('div');layer.className='siStudioWallpaperLayer';
  const fit=['contain','repeat'].includes(s.wallpaperFit)?s.wallpaperFit:'cover';
  layer.style.backgroundImage='url('+JSON.stringify(url)+')';

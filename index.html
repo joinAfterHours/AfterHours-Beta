@@ -513,6 +513,17 @@ function siVisitorFavorites(profile){
   const label=document.createElement('small');
   label.textContent=name;
   button.append(initial,label);
+  const viewer=ahUser?.id;
+  const loadPortrait=async()=>{
+   try{
+    const portrait=favorite.id===viewer?s.avatar:(await fcFetch(favorite.id))?.images?.avatar;
+    if(ahUser?.id!==viewer||!portrait||!/^https:\/\//i.test(portrait))return;
+    const img=document.createElement('img');img.alt='';img.src=portrait;
+    img.onerror=()=>img.replaceWith(initial);
+    initial.replaceWith(img);
+   }catch{}
+  };
+  void loadPortrait();
   button.onclick=()=>favorite.id===ahUser?.id?go('My Page'):fcOpen(favorite.id);
   list.append(button);
  }
@@ -650,7 +661,7 @@ const legacyLabel=legacyMusic?.querySelector('.ahProfileMusic > span:last-child'
 const songTitle=legacyLabel?Array.from(legacyLabel.childNodes).filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim():'';
 const legacyId=legacyMusic?.querySelector('.ahProfileMusic button')?.getAttribute('onclick')?.match(/'([A-Za-z0-9]{22})'/)?.[1];
 const songUrl=legacyId?'https://open.spotify.com/track/'+legacyId:'';
-const profile=siProfileData(p,{view,name,avatar,bio,songTitle:songTitle||p.profileSong||'',songUrl:songUrl||p.profileMusicUrl||''},!visitor&&!ahGuestPreview);if(saved&&!style.defaultProfile&&!['cover','daydream'].includes(style.look))profile.wallpaperUrl='';
+const profile=siProfileData(p,{view,name,avatar,bio,songTitle:songTitle||p.profileSong||'',songUrl:songUrl||p.profileMusicUrl||''},!visitor&&!ahGuestPreview);if(saved&&!style.defaultProfile&&!['cover','lovely','daydream'].includes(style.look))profile.wallpaperUrl='';
 const mock=mod.renderProfileDesign({preview,settings:style,profile,media,mediaPreview,live:true,slots});
 if(!root.isConnected)return;
 const tabs=slots.tabs;
@@ -1977,7 +1988,12 @@ async function ahSharedLoad(el){
  const posts=await siAttachReposts(r.data);
  if(!el.isConnected||uid!==ahUser?.id||el.dataset.seq!==seq)return;
  const sig=JSON.stringify(posts),same=el.ahFeedSignature===sig&&el.ahFeedMediaReady;if(!same){el.ahFeedSignature=sig;el.ahFeedMediaReady=false;out.innerHTML=posts.map(p=>'<article data-report-post="'+esc(p.id)+'" data-wall-post="'+esc(p.id)+'" data-kind="'+siActivityType(p)+'">'+ahSharedPostHeader(p,uid)+siWallPostContent(p)+'<div class="ahSharedMedia" data-post="'+esc(p.id)+'" data-layout="'+esc(p.media_layout)+'"></div><div class="ahSharedReactions" data-post="'+esc(p.id)+'"></div><div class="ahSharedComments" data-post="'+esc(p.id)+'" data-owner="'+esc(p.wall_owner_id)+'"></div></article>').join('')||'<p class="muted">No visible posts yet.</p>';}if(el.dataset.compactReady&&!el.dataset.focusPost&&siProfileViewFor()==='feed')await siProfileFeedAnswers(el,uid,seq,r.data||[]);if(el.dataset.compactReady)siFeedSetFilter(el,el.dataset.filter||'all',false);await Promise.all([same?Promise.resolve():ahSharedMediaLoad(el,uid,seq),ahSharedReactionLoad(el,uid,seq),ahSharedCommentLoad(el,uid,seq),ahSharedAuthorLoad(el,uid,seq)]);if(el.dataset.seq===seq)el.ahFeedMediaReady=!out.querySelector('[aria-busy=true]')&&![...out.querySelectorAll('.ahSharedMedia')].some(n=>/unavailable/i.test(n.textContent));if(el.isConnected&&uid===ahUser?.id&&el.dataset.seq===seq&&!el.ahCanWrite){for(const b of el.querySelectorAll('.ahRxButtons button,.ahSharedComments textarea,.ahSharedComments button[onclick="ahSharedCommentSend(this)"],.ahSharedComments button[onclick="ahSharedReply(this)"]'))b.disabled=b.getAttribute('aria-pressed')!=='true';}
- if(el.closest('.siHomepageLayout[data-post-display="tiles"]')){
+ if(el.closest('[data-look-primary]')){
+  const {arrangePrimaryPosts}=await import('./profile-look-composition.js');
+  if(!el.isConnected||uid!==ahUser?.id||el.dataset.seq!==seq)return;
+  arrangePrimaryPosts(el);
+ }
+ if(el.closest('.siHomepageLayout[data-post-display="tiles"],.siLookArchive')){
   for(const article of out.querySelectorAll(':scope > article[data-wall-post]')){
    if(article.querySelector('.siExpandTile'))continue;
    const button=document.createElement('button');

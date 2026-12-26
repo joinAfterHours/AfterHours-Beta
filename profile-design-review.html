@@ -44,18 +44,12 @@ const navigation={
   lovely:[['posts','diary.'],['photos','photos.'],['about','about.']],
   midnight:[['posts','All'],['photos','Photos'],['words','Words'],['about','About']],
   throwback:[['home','home'],['posts','blog'],['photos','photos'],['circle','friends']],
-  personal:[['home','Home'],['about','About me'],['posts','Journal'],['photos','Photography'],['circle','My people']],
-  hub:[['home','home.','welcome in'],['about','about.','get to know me'],['posts','posts.','my thoughts'],['photos','photos.','little moments'],['circle','circle.','my people'],['music','music.','on repeat']],
+  personal:[['home','Home'],['posts','Journal'],['photos','Photography'],['circle','My people']],
+  hub:[['home','home.','welcome in'],['posts','posts.','my thoughts'],['photos','photos.','little moments'],['circle','circle.','my people']],
   cover:[['posts','posts.'],['about','about.'],['photos','photos.'],['circle','circle.']],
   words:[['posts','The latest'],['words','Words'],['photos','Photos'],['shared','The clippings']],
   offline:[['posts','feed'],['about','about'],['photos','photos'],['circle','circle'],['shared','archive']],
   daydream:[['home','home.'],['posts','posts.'],['photos','photos.'],['about','about.']]
-};
-const homeCopy={
-  throwback:['Alex’s Blurbs','Collecting little moments, old records, and photos worth printing.'],
-  personal:['My personal space','A little corner for my photography and journal.'],
-  hub:['hey, you found me.','Make yourself at home. Here’s a little bit of what’s happening in my world.'],
-  daydream:['stay a little while.','Welcome to my little corner of the world. These are a few things that make me happy.']
 };
 let selected='';
 function node(tag,copy){const el=document.createElement(tag);el.textContent=copy;return el;}
@@ -69,9 +63,9 @@ function render(){
   settings.sections=[
     {id:'pinned',visible:false},
     {id:'about',visible:true},
-    {id:'music',visible:current==='music'||['throwback','offline'].includes(settings.look)},
+    {id:'music',visible:['throwback','offline','hub'].includes(settings.look)},
     {id:'favorites',visible:true},
-    {id:'wall',visible:['posts','photos','words','shared'].includes(current)}
+    {id:'wall',visible:['posts','photos','words','shared','home'].includes(current)}
   ];
   if(photo.value)settings.photoSide=photo.value;
   if(posts.value)settings.postDisplay=posts.value;
@@ -142,20 +136,14 @@ function render(){
   const favoriteHeading=document.createElement('summary');favoriteHeading.textContent='favorite people.';favorites.append(favoriteHeading);
   for(const name of ['jules.','sam.','milo.','liv.']){
     const person=document.createElement('span');person.className='ahTopFriendLink';
-    const initial=node('span',name[0].toUpperCase());initial.className='initial';
-    person.append(initial,node('small',name));favorites.append(person);
+    const portrait=document.createElement('img');portrait.src=photos.portrait;portrait.alt='';
+    person.append(portrait,node('small',name));favorites.append(person);
   }
   const actions=document.createElement('div');actions.className='ahProfileButtons';
   for(const label of ['Add friend','Message','Ask me']){
     const action=document.createElement('button');action.type='button';action.textContent=label;action.disabled=true;actions.append(action);
   }
-  const content=current==='home'?node('section',''):null;
-  if(content){
-    content.className='siReviewWelcome';
-    const [title,copy]=homeCopy[settings.look];
-    const image=node('img','');image.src=photos.journal;image.alt='Coffee and flowers on a sunlit table';
-    content.append(node('h3',title),node('p',copy),image);
-  }
+  const content=null;
   const mock=renderProfileDesign({preview:sample,settings,profile:{name:'Alex Morgan',avatar:photos.portrait,wallpaperUrl:photos.coast,sampleLook:true,songTitle:'songs for insomniacs',bio:'late-night playlists, rain on the windows, and ten library books due on the same day.',view:'page'},slots:{wall,tabs,meta,favorites,actions,content}});
   mock.dataset.reviewSection=current;
 
