@@ -768,3 +768,43 @@ body #app .siComposedProfile .ahSharedRows.siLookSourceRows,
 .siComposedProfile[data-look=daydream] .siStudioPortrait{border-radius:12px!important}
 .siLookDaydreamDesk .siLookWelcome::before{content:none}
 @media(max-width:460px){.siComposedProfile[data-look=offline] .siLookIndex{grid-template-columns:minmax(0,1fr)}.siLookIndexRail .siSharedTabs{grid-template-columns:repeat(auto-fit,minmax(44px,1fr))}.siLookIndexRail>h3{display:none}}
+
+/* Layouts from the final member-profile references. */
+.siComposedProfile .siApprovedPhotoIdentity {display:block;padding:0!important;background:none!important;border:0;isolation:isolate}
+.siComposedProfile .siApprovedPhotoIdentity>.siProfileCoverArt {display:block;position:absolute!important;inset:0;aspect-ratio:auto!important}
+.siComposedProfile .siApprovedPhotoIdentity>.siStudioHero {display:grid;grid-template-columns:minmax(72px,26%) minmax(0,1fr);align-items:center;padding:42px 12px 9px!important;gap:12px}
+.siComposedProfile .siApprovedPhotoIdentity>.siStudioHero>.siProfilePhotoColumn {display:grid;align-self:center}
+.siApprovedPhotoIdentity .siProfileTitleRow,.siApprovedPhotoIdentity .siProfilePersonalContent {display:block}
+.siApprovedPhotoIdentity .siProfilePersonalContent section[data-studio-section] {background:transparent!important;color:inherit!important;border:0!important;box-shadow:none!important;margin:0!important;padding:0!important}
+.siApprovedPhotoIdentity .siProfilePersonalContent section :is(p,h3,span),.siApprovedPhotoIdentity .siProfileIdentityMeta :is(span,small) {color:inherit!important}
+.siApprovedPhotoIdentity .siProfilePersonalContent [data-studio-section=about]>h3 {display:none}
+.siApprovedPhotoIdentity .siProfilePersonalContent p {margin:3px 0;line-height:1.35}
+.siApprovedPhotoIdentity .siProfileIdentityMeta {font-size:11px;display:flex;flex-wrap:wrap;gap:3px 7px}
+.siScrapbookProfile .siProfileTitleRow h2 {font-family:Georgia,serif!important;letter-spacing:.015em}
+.siComposedProfile[data-look=cover] .siEditorialCover .siApprovedPhotoIdentity {padding-top:0!important}
+.siComposedProfile[data-look=cover] .siEditorialCover .siApprovedPhotoIdentity>.siStudioHero {grid-template-columns:minmax(80px,33%) minmax(0,1fr);padding-top:82px!important}
+.siEditorialCover .siProfileTitleRow h2 {overflow-wrap:anywhere;text-wrap:balance}
+.siComposedProfile :is(.siApprovedPhotoProfile,.siLookWallpaper) .siSharedTabs {display:flex!important;flex-wrap:nowrap;overflow-x:auto;gap:3px!important;padding:2px 4px}
+.siComposedProfile :is(.siApprovedPhotoProfile,.siLookWallpaper) .siSharedTabs>button {flex:1 0 44px;min-width:44px;min-height:44px!important;padding:3px!important;justify-content:center}
+.siComposedProfile :is(.siApprovedPhotoProfile,.siLookWallpaper) .siSharedTabs>button::before {content:none}
+.siComposedProfile :is(.siApprovedPhotoProfile,.siLookWallpaper) .siSharedTabs>button>svg {display:block;width:16px;height:16px}
+.siComposedProfile :is(.siApprovedPhotoProfile,.siLookWallpaper) .siSharedTabs .siLookTabHint {display:none}
+.siApprovedHubWidgets [data-studio-section=music] {min-width:0;padding:4px!important}
+.siApprovedHubWidgets .siStudioMusicMock {max-width:100%;min-height:42px;padding:3px!important}
+.siComposedProfile[data-look=offline] :is(.siProfileTitleRow h2,.siLookIndex,.siProfileIdentityArea,.siStudioMusicMock) {font-family:'Courier Prime',monospace!important}
+.siComposedProfile[data-look=offline] .siProfileIdentityArea>.siStudioHero {grid-template-columns:72px minmax(0,1fr);align-items:center}
+.siComposedProfile[data-look=offline] .siProfileIdentityArea>.siStudioHero>.siProfilePhotoColumn {grid-area:1/1}
+.siComposedProfile[data-look=offline] .siProfileIdentityArea>.siStudioHero>.siProfilePersonalContent {grid-area:1/2}
+.siComposedProfile[data-look=offline] .siProfileTitleRow h2 {font-size:clamp(16px,5cqw,28px)!important}
+.siComposedProfile[data-look=offline] .siStudioMusicMock,.siComposedProfile[data-look=offline] .siStudioMusicMock :is(span,small,strong) {color:#f5ecd6!important;background-color:#24251d}
+.siComposedProfile[data-look=daydream] .siLookWallpaper {padding:10px 12px 4px}
+.siLookWallpaper>span {font:20px Georgia,serif;color:#fff8f3;text-shadow:0 1px 4px #312239}
+.siComposedProfile[data-look=daydream] .siLookWallpaper .siProfileIdentityArea {margin-top:59px;padding:0 7px 6px!important;background:color-mix(in srgb,#f9d6c6 72%,transparent)!important;color:#3e2b35}
+.siComposedProfile[data-look=daydream] .siLookWallpaper .siProfileIdentityArea>.siStudioPortrait {width:88px!important;height:88px!important;margin-top:-43px;position:relative}
+.siComposedProfile[data-look=daydream] .siLookWallpaper .siProfileTitleRow h2 {font-family:Georgia,serif!important;color:#3e2b35}
+.siComposedProfile[data-look=daydream] .siLookWallpaper .siProfileDock {margin:0;width:100%;border:0}
+.siLookDaydreamDesk {background:transparent}
+.siLookDaydreamDesk>.siLookWelcome {margin:5px 12px;padding:9px 12px;background:color-mix(in srgb,#f8d3c4 74%,transparent);backdrop-filter:blur(9px);color:#3e2b35;border:1px solid #fff6;border-radius:12px}
+.siLookDaydreamDesk>.siLookWelcome h3 {font-family:'Parisienne','Brush Script MT',cursive;font-size:23px;font-weight:400;margin:0}
+
+.siComposedProfile[data-look=cover] .siEditorialCover .siApprovedPhotoIdentity>.siStudioHero>.siProfilePhotoColumn{display:grid}

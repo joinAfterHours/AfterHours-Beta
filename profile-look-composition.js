@@ -67,31 +67,39 @@ export function composeProfileLook(look,parts){
     case 'personal':
     case 'hub':
     case 'cover': {
-      const isCover=look==='cover';
       const favorites=supporting?.querySelector('[data-studio-section="favorites"]');
-      if(look==='hub'){
-        personal.prepend(title);
-        if(music)music.remove();
-      }
-      if(isCover)cover.append(text('span','cover.'));
-      identity.prepend(cover);
-      identity.classList.add('siApprovedPhotoIdentity');
+      personal.prepend(title);
+      if(meta)title.after(meta);
+      if(look==='cover')cover.append(text('span','cover.'));
+      if(look==='hub'&&music)music.remove();
       hero.classList.remove('siProfilePhotoOnly');
-      const widgets=look==='hub'&&(music||favorites)?region('siApprovedHubWidgets',music,favorites):null;
-      return [region('siApprovedPhotoProfile',identity,dock,widgets,look==='personal'&&rail,workspace,supporting)];
+      identity.classList.add('siApprovedPhotoIdentity');
+      identity.prepend(cover);
+      if(look==='personal')return [region('siApprovedPhotoProfile siScrapbookProfile',identity,dock,rail,workspace,supporting)];
+      if(look==='hub'){
+        if(favorites){
+          const summary=favorites.querySelector('summary');
+          if(summary)summary.setAttribute('aria-label','My Circle favorites');
+        }
+        const widgets=music||favorites?region('siApprovedHubWidgets',music,favorites):null;
+        return [region('siApprovedPhotoProfile siModularProfile',identity,dock,widgets,workspace,supporting)];
+      }
+      return [region('siApprovedPhotoProfile siEditorialCover',identity,dock,workspace,supporting)];
     }
     case 'words':
       return [region('siLookMasthead',title,identity),dock,region('siLookJournal',workspace),supporting];
     case 'offline':
-      hero.prepend(title);
+      personal.prepend(title);
+      if(meta)title.after(meta);
       if(music)identity.append(music);
       return [identity,region('siLookIndex',region('siLookIndexRail',text('h3','/ index'),dock),workspace),supporting];
     case 'daydream': {
       centered();
       cover.className='siLookWallpaper';
-      cover.append(profileBar(look),identity);
-      const window=region('siLookWindow',primary&&welcomePanel('stay a little while.',null),workspace);
-      return [cover,region('siLookDaydreamDesk',dock,window,supporting)];
+      identity.append(dock);
+      cover.append(text('span','daydream.'),identity);
+      const welcome=primary&&welcomePanel('stay a little while.',null);
+      return [cover,region('siLookDaydreamDesk',welcome,workspace,supporting)];
     }
     default:
       throw new Error('Unsupported profile composition');
