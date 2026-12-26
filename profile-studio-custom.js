@@ -4,7 +4,7 @@ const allowedProperties = new Set([
   'margin','padding','font-size','font-style','font-weight','line-height','letter-spacing','text-align'
 ]);
 
-function customDocument(html,css) {
+function customDocument(html,css,ink) {
   // Parse inertly and rebuild only static content in a fresh document.
   const doc=document.implementation.createHTMLDocument('');
   const template=doc.createElement('template');
@@ -50,13 +50,13 @@ function customDocument(html,css) {
   policy.httpEquiv='Content-Security-Policy';
   policy.content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'";
   const style=doc.createElement('style');
-  style.textContent='html{overflow:auto}body{margin:0;padding:10px;overflow-wrap:anywhere;font:15px system-ui}'+rules.join('');
+  style.textContent='html{overflow:auto}body{margin:0;padding:10px;overflow-wrap:anywhere;font:15px system-ui'+(/^#[0-9a-f]{6}$/i.test(ink||'')?';color:'+ink:'')+'}'+rules.join('');
   doc.head.append(policy,style);
   return {srcdoc:'<!doctype html>'+doc.documentElement.outerHTML,notes:[...notes]};
 }
 
-export function customProfilePanel(html,css) {
-  const {srcdoc,notes}=customDocument(html,css);
+export function customProfilePanel(html,css,ink) {
+  const {srcdoc,notes}=customDocument(html,css,ink);
   const frame=document.createElement('iframe');
   frame.title='Member-designed profile section';
   frame.setAttribute('sandbox','');

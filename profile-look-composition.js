@@ -21,11 +21,6 @@ function profileBar(look){
   return region('siLookSignature',text('span','socialish.'),label&&text('small',label));
 }
 
-function welcomePanel(title,bio){
-  const heading=text('h3',title);
-  return region('siLookWelcome',heading,bio&&text('p',bio));
-}
-
 function supportPanel(support){
   if(!support.childElementCount)return null;
   support.classList.add('siLookMemberSections');
@@ -77,17 +72,15 @@ export function composeProfileLook(look,parts){
       identity.prepend(cover);
       if(look==='personal')return [region('siApprovedPhotoProfile siScrapbookProfile',identity,dock,rail,workspace,supporting)];
       if(look==='hub'){
-        if(favorites){
-          const summary=favorites.querySelector('summary');
-          if(summary)summary.setAttribute('aria-label','My Circle favorites');
-        }
-        const interestsPanel=interests.length?region('siHubInterests',text('h3','interests.'),...interests.slice(0,6).map(value=>text('span',value))):null;
+        const tags=interests.map(value=>text('li',value));
+        const interestsPanel=tags.length?region('siHubInterests',text('h3','interests.'),
+          Object.assign(text('ul',''),{className:'siHubTags'})):null;
+        interestsPanel?.lastElementChild.append(...tags);
         const widgets=music||interestsPanel?region('siApprovedHubWidgets',music,interestsPanel):null;
-        const circle=favorites?region('siHubCircle',text('h3','my circle.'),favorites):null;
-        if(circle){
-          const faces=Array.from(favorites.querySelectorAll('.ahTopFriendLink'));
-          if(faces.length){const rail=region('siFriendPortraitRail',...faces);favorites.remove();circle.append(rail);}
-        }
+        const faces=Array.from(favorites?.querySelectorAll('.ahTopFriendLink')||[]);
+        const circle=faces.length?region('siHubCircle',text('h3','my circle.'),
+          region('siFriendPortraitRail',...faces),favorites.querySelector('.siFavoritesEdit')):null;
+        if(circle)favorites.remove();
         return [region('siApprovedPhotoProfile siModularProfile',identity,dock,widgets,circle,workspace,supporting)];
       }
       return [region('siApprovedPhotoProfile siEditorialCover',identity,dock,workspace,supporting)];
@@ -102,10 +95,10 @@ export function composeProfileLook(look,parts){
     case 'daydream': {
       centered();
       cover.className='siLookWallpaper';
-      identity.append(dock);
       cover.append(text('span','daydream.'),identity);
-      const welcome=primary&&welcomePanel('stay a little while.',null);
-      return [cover,region('siLookDaydreamDesk',welcome,workspace,supporting)];
+      const welcome=primary?text('p','stay a little while.'):null;
+      if(welcome)welcome.className='siDaydreamWelcome';
+      return [cover,dock,region('siLookDaydreamDesk',welcome,workspace,supporting)];
     }
     default:
       throw new Error('Unsupported profile composition');
@@ -250,7 +243,11 @@ function presentedPosts(look,posts,activate){
     }
     case 'cover': {
       const featured=posts.find(post=>post.image);
-      return region('siLookContactSheet',featured&&region('siApprovedCoverFeature',figure(featured),region('siApprovedFeatureCopy',text('small','featured'),text('strong',featured.title||'life lately…'),openControl(featured,activate))),...posts.map(post=>entry(post,activate,'feature')));
+      const feature=featured&&region('siApprovedCoverFeature',figure(featured),
+        region('siApprovedFeatureCopy',text('small','featured'),text('h3','life lately…'),
+          (featured.title||featured.copy)&&text('p',featured.title||featured.copy),openControl(featured,activate)));
+      return region('siLookContactSheet',feature,
+        ...posts.filter(post=>post!==featured).map(post=>entry(post,activate,'feature')));
     }
     case 'personal': return region('siLookPortfolioJournal',photoStrip(posts),...posts.map(post=>entry(post,activate,'feature')));
     case 'offline': return region('siLookTerminalEntries',...posts.map(post=>entry(post,activate,'terminal')));

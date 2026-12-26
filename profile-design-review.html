@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Socialish profile design review</title>
-<link rel="stylesheet" href="./profile-studio.css">
+<link rel="stylesheet" href="./profile-studio.css?v=profile-refinement-1">
 <style>
 body{margin:0;padding:18px;background:#17171b;color:#f6eef3;font:16px Urbanist,system-ui,sans-serif}
 main{max-width:1050px;margin:auto}h1{font-size:clamp(25px,6vw,41px)}label{display:inline-grid;gap:4px;margin:4px 6px 8px 0}select{font:inherit;padding:7px;border-radius:7px}.reviewCanvas{height:70vh;max-width:none!important}article{background:var(--preset-panel);padding:9px;margin-bottom:8px;border-radius:8px}article p{margin:.4em 0}
@@ -145,7 +145,7 @@ function render(){
     const action=document.createElement('button');action.type='button';action.textContent=label;action.disabled=true;actions.append(action);
   }
   const content=null;
-  const mock=renderProfileDesign({preview:sample,settings,profile:{name:'Alex Morgan',avatar:referencePhotos[settings.look==='throwback'?'retro':settings.look]||photos.portrait,wallpaperUrl:settings.look==='lovely'?referencePhotos['lovely-flowers']:settings.look==='daydream'?referencePhotos['daydream-meadow']:photos.coast,sampleLook:true,songTitle:'songs for insomniacs',bio:'late-night playlists, rain on the windows, and ten library books due on the same day.',view:'page'},slots:{wall,tabs,meta,favorites,actions,content}});
+  const mock=renderProfileDesign({preview:sample,settings,profile:{name:'Alex Morgan',avatar:referencePhotos[settings.look==='throwback'?'retro':settings.look]||photos.portrait,wallpaperUrl:settings.look==='lovely'?referencePhotos['lovely-flowers']:settings.look==='daydream'?referencePhotos['daydream-meadow']:photos.coast,sampleLook:true,songTitle:'songs for insomniacs',songArtist:'Alex Morgan',interests:['film photography','record shops','late-night reads','hiking'],bio:'late-night playlists, rain on the windows, and ten library books due on the same day.',view:'page'},slots:{wall,tabs,meta,favorites,actions,content}});
   mock.dataset.reviewSection=current;
 
 }

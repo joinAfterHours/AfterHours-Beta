@@ -1,4 +1,4 @@
-@import url('./profile-look-composition.css');
+@import url('./profile-look-composition.css?v=profile-refinement-1');
 /* Scoped to the new studio; does not alter site navigation or existing editor. */
 .siStudioShell{--studio-bg:#f1ede5;--studio-ink:#282828;--studio-line:#d8d0c4;position:fixed;inset:0;z-index:1000;width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;background:var(--studio-bg);color:var(--studio-ink);font:14px Urbanist,system-ui,sans-serif;overflow:hidden}
 .siStudioShell[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}

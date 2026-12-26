@@ -763,8 +763,6 @@ body #app .siComposedProfile .ahSharedRows.siLookSourceRows,
 .siApprovedFeatureCopy{display:grid;gap:3px;font-family:Georgia,serif}
 .siComposedProfile[data-look=offline] .siStudioPortrait img{filter:none!important}
 .siComposedProfile[data-look=offline] .siLookTerminalEntries .siLookEntry{border:1px dotted var(--look-rule);padding:7px;margin-block-end:6px}
-.siComposedProfile[data-look=daydream]{background-image:var(--look-daydream-wallpaper,linear-gradient(160deg,#805d83,#bb7c89 45%,#f0ae8c));background-attachment:local}
-.siComposedProfile[data-look=daydream] .siLookWallpaper .siProfileIdentityArea,.siLookDaydreamDesk .siLookWindow{background:color-mix(in srgb,var(--preset-panel) 86%,transparent)!important;backdrop-filter:blur(9px);border:1px solid #fff5;border-radius:12px}
 .siComposedProfile[data-look=daydream] .siStudioPortrait{border-radius:12px!important}
 .siLookDaydreamDesk .siLookWelcome::before{content:none}
 @media(max-width:460px){.siComposedProfile[data-look=offline] .siLookIndex{grid-template-columns:minmax(0,1fr)}.siLookIndexRail .siSharedTabs{grid-template-columns:repeat(auto-fit,minmax(44px,1fr))}.siLookIndexRail>h3{display:none}}
@@ -799,7 +797,6 @@ body #app .siComposedProfile .ahSharedRows.siLookSourceRows,
 .siComposedProfile[data-look=offline] .siStudioMusicMock,.siComposedProfile[data-look=offline] .siStudioMusicMock :is(span,small,strong) {color:#f5ecd6!important;background-color:#24251d}
 .siComposedProfile[data-look=daydream] .siLookWallpaper {padding:10px 12px 4px}
 .siLookWallpaper>span {font:20px Georgia,serif;color:#fff8f3;text-shadow:0 1px 4px #312239}
-.siComposedProfile[data-look=daydream] .siLookWallpaper .siProfileIdentityArea {margin-top:59px;padding:0 7px 6px!important;background:color-mix(in srgb,#f9d6c6 72%,transparent)!important;color:#3e2b35}
 .siComposedProfile[data-look=daydream] .siLookWallpaper .siProfileIdentityArea>.siStudioPortrait {width:88px!important;height:88px!important;margin-top:-43px;position:relative}
 .siComposedProfile[data-look=daydream] .siLookWallpaper .siProfileTitleRow h2 {font-family:Georgia,serif!important;color:#3e2b35}
 .siComposedProfile[data-look=daydream] .siLookWallpaper .siProfileDock {margin:0;width:100%;border:0}
@@ -825,5 +822,160 @@ body #app .siComposedProfile .ahSharedRows.siLookSourceRows,
 .siHubInterests h3,.siHubCircle h3{font-size:12px;margin:0 0 3px}
 .siHubInterests span{display:inline-block;font-size:11px;padding:2px 4px;margin:0 2px 2px 0;border:1px solid var(--look-rule);border-radius:4px;overflow-wrap:anywhere}
 .siHubCircle{margin:4px 8px}.siHubCircle .siFriendPortraitRail{justify-content:start;gap:4px}
-.siStudioMock.siComposedProfile[data-look=daydream]{background-image:var(--look-daydream-wallpaper,radial-gradient(ellipse at 32% 26%,#efa98c90 0,transparent 52%),linear-gradient(168deg,#634e79 0%,#a6768d 26%,#e3988e 52%,#f0bb97 68%,#986e87 100%));background-size:cover}
-.siStudioMock.siComposedProfile[data-look=daydream] .siLookWallpaper .siProfileIdentityArea,.siLookDaydreamDesk>.siLookWelcome{background:color-mix(in srgb,#f9d5c6 57%,transparent)!important;backdrop-filter:blur(12px);box-shadow:0 4px 18px #42263b33}
+
+/* Member profile refinements */
+.siStudioMock.siComposedProfile:is([data-look=personal],[data-look=hub]) .siApprovedPhotoIdentity>.siStudioHero {
+  padding: 14px 12px 10px !important;
+}
+.siApprovedPhotoIdentity>.siProfileCoverArt::after {
+  background: linear-gradient(90deg,#23181055,#231810b8 40%,#231810cf);
+}
+.siApprovedPhotoIdentity .siProfileIdentityMeta {font-size: 12px;opacity:1}
+.siApprovedPhotoProfile .siSharedTabs>button:not(.active) {color:var(--si-control-ink,var(--shared-ink))}
+.siApprovedPhotoStrip {grid-auto-flow:column;grid-auto-columns:clamp(100px,29%,180px);grid-template-columns:none;overflow-x:auto;scroll-snap-type:x proximity;padding-block-end:5px}
+.siApprovedPhotoStrip>.siLookEntryMedia {scroll-snap-align:start}
+.siScrapbookProfile .siLookPortfolioJournal .siLookEntry {
+  border-inline-start: 2px solid var(--look-border,var(--preset-accent));
+  border-radius: 2px;
+  padding: 12px;
+}
+.siScrapbookProfile .siLookEntry :is(h4,time) {font-family:Georgia,serif}
+.siScrapbookProfile .siLookEntryMedia {padding:4px 4px 10px;background:var(--preset-accent)}
+
+.siModularProfile {container-type:inline-size}
+.siModularProfile .siApprovedHubWidgets {gap:8px;padding:8px;align-items:stretch}
+.siModularProfile .siApprovedHubWidgets>[data-studio-section=music],
+.siModularProfile :is(.siHubInterests,.siHubCircle) {
+  background:color-mix(in srgb,var(--preset-panel) 87%,#829c98) !important;
+  color:var(--shared-ink);
+  border:1px solid var(--look-rule) !important;
+  padding:8px !important;
+}
+.siModularProfile [data-studio-section=music]>h3 {font-size:12px !important;margin:0 0 4px}
+.siHubTags {display:flex;flex-wrap:wrap;gap:4px;list-style:none;margin:0;padding:0}
+.siHubTags li {font-size:12px;padding:2px 6px;border:1px solid var(--look-rule);border-radius:12px;overflow-wrap:anywhere}
+.siModularProfile .siHubCircle>.siFriendPortraitRail {display:flex;justify-content:flex-start;overflow-x:auto}
+.siModularProfile .siHubCircle .ahTopFriendLink {flex:0 0 auto}
+.siModularProfile .siLookDashboardEntries>h3 {padding-block-start:10px;border-block-start:1px solid var(--look-rule)}
+@container (max-width:310px) {
+  .siModularProfile .siApprovedHubWidgets {grid-template-columns:minmax(0,1fr)}
+}
+
+.siStudioMock.siComposedProfile[data-look=cover] .siEditorialCover .siApprovedPhotoIdentity>.siStudioHero {
+  grid-template-columns:minmax(90px,40%) minmax(0,1fr);
+  padding:34px 12px 12px !important;
+}
+.siStudioMock.siComposedProfile[data-look=cover] .siEditorialCover .siApprovedPhotoIdentity .siStudioPortrait {
+  width:100% !important;height:auto !important;aspect-ratio:4/5;
+  rotate:none;border:1px solid #f7e2d2 !important;border-radius:48% 48% 3px 3px !important;
+}
+.siEditorialCover .siApprovedCoverFeature {grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:0}
+.siEditorialCover .siApprovedCoverFeature img {aspect-ratio:4/3;object-fit:cover}
+.siApprovedFeatureCopy {padding:10px;color:#fff4e9}
+.siApprovedFeatureCopy :is(h3,p) {margin:0;color:inherit}
+.siEditorialCover .siLookContactSheet .siLookEntry {border-block-start:1px solid var(--look-rule);border-radius:0}
+.siEditorialCover .siLookEntry :is(h4,p) {font-family:Georgia,serif}
+
+.siStudioMock.siComposedProfile[data-look=offline] .siProfileIdentityArea>.siStudioHero {
+  grid-template-columns:minmax(76px,22%) minmax(0,1fr);
+  padding:8px !important;
+}
+.siStudioMock.siComposedProfile[data-look=offline] .siProfileIdentityArea .siStudioPortrait {
+  border:2px double #aaad8e !important;border-radius:5px !important;
+}
+.siComposedProfile[data-look=offline] .siProfilePersonalContent,
+.siComposedProfile[data-look=offline] .siLookTerminalEntries {font-family:inherit;line-height:1.45}
+.siLookTerminalEntries {counter-reset:offline-post}
+.siLookTerminalEntries .siLookEntry {counter-increment:offline-post}
+.siLookTerminalEntries .siLookEntry::before {
+  content:counter(offline-post,decimal-leading-zero);
+  font:12px 'Courier Prime',monospace;
+  color:var(--look-body,var(--shared-ink));
+}
+.siStudioMock.siComposedProfile[data-look=offline] .siLookTerminalEntries .siLookEntry {border-style:solid}
+
+.siStudioMock.siComposedProfile :is(.siApprovedHubWidgets,.siLookIndex) .siStudioMusicMock,
+.siStudioMock.siComposedProfile[data-look=offline] .siProfileIdentityArea .siStudioMusicMock {
+  display:grid !important;grid-template-columns:auto minmax(0,1fr) auto;
+  gap:5px !important;padding:5px !important;align-items:center;
+  color:#faf2df !important;background:#292c27 !important;
+}
+.siStudioMock.siComposedProfile :is(.siApprovedHubWidgets,.siProfileIdentityArea) .siStudioMusicMock .siMusicInfo {min-width:0}
+.siStudioMock.siComposedProfile[data-look=offline] .siProfileIdentityArea .siStudioMusicMock .siMusicArt,
+.siApprovedHubWidgets .siStudioMusicMock .siMusicArt {width:28px !important;height:28px !important}
+.siStudioMock.siComposedProfile :is(.siApprovedHubWidgets,.siLookIndex) .siStudioMusicMock iframe {grid-column:1/-1;width:100%;min-width:0}
+.siApprovedHubWidgets .siStudioMusicMock .siMusicClose {grid-column:1/-1}
+.siApprovedHubWidgets .siMusicInfo :is(strong,small) {color:inherit;overflow-wrap:anywhere}
+
+.siStudioMock.siComposedProfile[data-look=daydream] {
+  --daydream-glass:#eee2ed;
+  --daydream-ink:#35283d;
+  background-color:#d9c3d7;
+  background-image:
+    radial-gradient(ellipse at 11% 16%,#f7d2b8 0%,transparent 64%),
+    radial-gradient(ellipse at 82% 32%,#e4b6c8 0%,transparent 62%),
+    linear-gradient(155deg,#b4b8d6 3%,#dec2d7 48%,#aebdd6 100%);
+  background-size:cover;
+}
+.siStudioMock.siComposedProfile[data-look=daydream] .siLookWallpaper {
+  padding:10px max(10px,5%) 6px;
+}
+.siStudioMock.siComposedProfile[data-look=daydream] .siLookWallpaper>span {
+  color:var(--daydream-ink);
+  text-shadow:0 1px 4px #fff;
+}
+.siStudioMock.siComposedProfile[data-look=daydream] .siLookWallpaper .siProfileIdentityArea {
+  margin:4px 0 0;padding:11px !important;border-radius:12px;
+}
+.siStudioMock.siComposedProfile[data-look=daydream] .siLookWallpaper .siProfileIdentityArea>.siStudioPortrait {
+  width:clamp(100px,var(--si-portrait-size,100px),180px) !important;
+  height:auto !important;aspect-ratio:1;margin:0;border:1px solid #fff !important;
+}
+.siStudioMock.siComposedProfile[data-look=daydream] .siStudioPortrait img {filter:none !important}
+.siStudioMock.siComposedProfile[data-look=daydream] :is(.siProfileIdentityArea,.siLookWindow,.siLookEntry,.siProfileDock,.siCustomProfile) {
+  background:var(--daydream-glass) !important;
+  color:var(--daydream-ink);
+  border:1px solid #fff9 !important;
+  box-shadow:0 2px 12px #46345019;
+}
+@supports ((backdrop-filter:blur(10px)) or (-webkit-backdrop-filter:blur(10px))) {
+  .siStudioMock.siComposedProfile[data-look=daydream] :is(.siProfileIdentityArea,.siLookWindow,.siLookEntry,.siProfileDock,.siCustomProfile) {
+    background:#f9f1f9a6 !important;
+    -webkit-backdrop-filter:blur(10px);
+    backdrop-filter:blur(10px);
+  }
+}
+.siStudioMock.siComposedProfile[data-look=daydream] :is(.siLookDaydreamDesk,.siProfileWorkspace,.siLookDesktopEntries) {background:transparent}
+.siStudioMock.siComposedProfile[data-look=daydream] .siSharedTabs {background:transparent}
+.siStudioMock.siComposedProfile[data-look=daydream] :is(.siProfileIdentityMeta,.siProfileIdentityMeta span,.siProfileIdentityMeta small,.siSharedTabs button:not(.active)) {
+  color:var(--look-username,var(--daydream-ink)) !important;opacity:1;
+}
+.siDaydreamWelcome {
+  margin:8px 12px 0;color:var(--daydream-ink);text-shadow:0 1px 5px #fff;
+  font:25px 'Parisienne','Brush Script MT',cursive;
+}
+.siStudioMock.siComposedProfile:is([data-look=personal],[data-look=hub],[data-look=cover],[data-look=offline]) .siCustomProfile {
+  background:var(--preset-panel);color:var(--look-body,var(--shared-ink));
+  padding:10px;border:1px solid var(--look-rule);border-radius:var(--profile-radius);
+}
+.siStudioMock.siComposedProfile:is([data-look=personal],[data-look=hub],[data-look=cover],[data-look=offline],[data-look=daydream]) .siCustomProfile iframe {
+  background:transparent;border-color:var(--look-rule);
+}
+.siStudioMock.siComposedProfile[data-look=daydream][data-member-wallpaper=true] {
+  background-color:transparent;
+  background-image:linear-gradient(155deg,#f7d2b880,#dec2d777,#aebdd680);
+}
+.siStudioMock.siComposedProfile[data-look=daydream] .siProfileIdentityArea>.siStudioHero,
+.siStudioMock.siComposedProfile[data-look=daydream] .siProfilePersonalContent,
+.siStudioMock.siComposedProfile[data-look=daydream] .siProfilePersonalContent [data-studio-section=about] {background:transparent !important;border:0 !important;box-shadow:none !important}
+.siStudioMock.siComposedProfile[data-look=daydream] .siProfilePersonalContent [data-studio-section=about] {padding:4px !important}
+.siStudioMock.siComposedProfile[data-look=daydream] .siLookDesktopEntries .siLookEntry :is(h4,p,time) {color:var(--look-body,var(--daydream-ink))}
+.siScrapbookProfile .siLookOpenFavorites :is(h3,small,.ahTopFriendLink) {color:#fff4e9 !important}
+.siScrapbookProfile .siSharedTabs>button::before {white-space:nowrap}
+.siStudioMock.siComposedProfile[data-look=offline] .siProfileIdentityArea .siProfilePersonalContent {font-family:Urbanist,system-ui,sans-serif !important}
+.siStudioMock.siComposedProfile[data-look=daydream]>.siProfileDock .siSharedTabs {
+  display:flex;overflow-x:auto;gap:3px;
+}
+.siStudioMock.siComposedProfile[data-look=daydream]>.siProfileDock .siSharedTabs>button {
+  flex:1 0 44px;min-height:44px !important;
+}
